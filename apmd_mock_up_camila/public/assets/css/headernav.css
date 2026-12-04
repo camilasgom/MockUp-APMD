@@ -1,0 +1,101 @@
+header {
+	background-color: var(--ast-global-color-primary);
+	display: flex;
+	height: var(--ast-num-6em);
+	width: 100%;
+	justify-content: center;
+	align-items: center;
+}
+
+nav {
+	height: var(--ast-num-5em);
+	justify-content: center;
+	background-color: var(--ast-global-color-secondary);
+	top: 0;
+}
+
+nav, .dropdown-menu, .dropdown-menu-1 {
+	display: flex;
+	align-items: center;
+}
+
+nav ul {
+	list-style: none;
+	display: flex;
+	gap: var(--ast-num-3em);
+}
+
+nav ul li {
+	display: flex;
+	height: var(--ast-num-5em);
+	width: max-content;
+	align-items: center;
+	justify-content: center;
+	position: relative;
+}
+
+nav ul li a {
+	text-decoration: none;
+	color: var(--ast-global-color-text-alternative);
+}
+
+.fas {
+	margin-left: 0.6em;
+	float: right;
+}
+
+.dropdown-menu, .dropdown-menu-1 {
+	display: block;
+	width: var(--ast-num-17em);
+	position: absolute;
+	background-color: var(--ast-global-color-dropdown-background-1);
+}
+
+.dropdown-menu-1 {
+	background-color: var(--ast-global-color-dropdown-background-2);
+}
+
+.dropdown-menu ul {
+	display: block;
+}
+
+.dropdown-menu ul li {
+	display: flex;
+	min-height: var(--ast-num-3em);
+	width: var(--ast-num-17em);
+	height: var(--ast-num-3em);
+	align-items: center;
+}
+
+.dropdown-menu ul li a {
+	display: flex;
+	width: var(--ast-num-14em);
+	height: var(--ast-num-3em);
+	align-items: center;
+	justify-content: space-between;
+}
+
+.dropdown-menu {
+	top: 100%;
+	left: 0;
+}
+
+.budget, .contracts, .people {
+	top: 0;
+	left: var(--ast-num-17em);
+}
+
+.dropdown-menu, .budget, .contracts, .people {
+	display: none;
+}
+
+#dropdown-apps:hover .dropdown-menu ,
+#dropdown-budget:hover .budget,
+#dropdown-contracts:hover .contracts,
+#dropdown-people:hover .people {
+	display: block;
+}
+
+.dropdown-menu ul li:hover {
+	background-color: var(--ast-global-color-dropdown-hover);
+}

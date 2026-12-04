@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>APMD - Componentes</title>
+
+    <link rel="icon" href="https://apmdsolucoes.social.mg.gov.br/wp-content/uploads/2026/05/cropped-logologo-32x32.png"
+        sizes="32x32">
+    <link rel="icon"
+        href="https://apmdsolucoes.social.mg.gov.br/wp-content/uploads/2026/05/cropped-logologo-192x192.png"
+        sizes="192x192">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@100..900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="/apmd_mock_up_camila/public/assets/css/global.css" media="all">
+    <link rel="stylesheet" href="/apmd_mock_up_camila/public/assets/css/headernav.css" media="all">
+    <link rel="stylesheet" href="/apmd_mock_up_camila/public/assets/css/footer.css" media="all">
+    <link rel="stylesheet" href="/apmd_mock_up_camila/public/assets/css/outOfOrder.css" media="all">
+
+    <script src="/apmd_mock_up_camila/public/assets/js/cmpChat.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/4.1.0/jquery.min.js"
+        integrity="sha512-LAwtVcZXPhBWVFQr9JK27ozsjKIZWJ6Y811gxInOV82L55pvK12upCcTye8dhlVJ5iIllnd4LO0zq9Ue80vxbQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+</head>
+
+<body>
+    <div id="head_content"></div>
+
+    <main>
+        <article class="main_content">
+            <div>
+                <h1>Componente</h1>
+                <h2>cmpChat</h2>
+            </div>
+
+            <section>
+                <div class="mc-text">
+                    <p>
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
+                        labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
+                        laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in
+                        voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat
+                        non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                    </p>
+                </div>
+            </section>
+
+            <section class="preview-content">
+                <div class="preview-text">
+                    <div>
+                        <button class="btn-preview btnShowPreview active">Preview</button>
+                        <button class="btn-preview btnShowYaml">Componente YAML</button>
+                    </div>
+                </div>
+
+                <div class="component-card componentPreview">
+                    <cmp-chat
+                        title="de um Processo X"
+                        primary="#9470D8"
+                        radius="15"
+                    ></cmp-chat>
+                </div>
+
+                <div class="componentYaml display-none">
+                    <button id="btnCopy">Copiar</button>
+                    <div class="component-card">
+                        <pre>
+                            <code id="code">
+                                ComponentDefinitions:
+                                    cmpChat:
+                                        DefinitionType: CanvasComponent
+                                        AllowCustomization: true
+                                        CustomProperties:
+                                        DesignConfigs:
+                                            PropertyKind: Input
+                                            DisplayName: DesignConfigs
+                                            Description: Uma propriedade personalizada
+                                            DataType: Record
+                                            Default: |-
+                                            ={
+                                                Primary: Color.MediumPurple,
+                                                LighterBackground: Color.White,
+                                                colorFont: Color.White,
+                                                colorAcessarAgora: Color.RoyalBlue,
+                                                radiusCtnLayout: 15,
+                                                radiusCtrlsInCtn: 10,
+                                                shadowCtnHighlight: DropShadow.Regular,
+                                                shadowCtnDetail: DropShadow.Light,
+                                                SizeTxtInGal: 11,
+                                                SizeSubtitle: 15,
+                                                SizeBtnIconOnly: 15,
+                                                font: Font.'Segoe UI'
+                                            }
+                                        ExibirBtnInfoCmp:
+                                            PropertyKind: Input
+                                            DisplayName: ExibirBtnInfoCmp
+                                            Description: Exibe o botão de ativar o popup de infos sobre como configurar este componente. Deve ser desativado antes de publicar o App!
+                                            DataType: Boolean
+                                            Default: =true
+                                        ativarTelaCarregamentoLocal:
+                                            PropertyKind: Event
+                                            DisplayName: ativarTelaCarregamentoLocal
+                                            Description: Propriedade para definir como true uma variável local de tela de carregamento.
+                                            ReturnType: None
+                                            Default: =//UpdateContext({visLoading:true})
+                                        atualizarBaseOriginal:
+                                            PropertyKind: Event
+                                            DisplayName: atualizarBaseOriginal
+                                            Description: Propriedade para atualizar base de dados original com os valores atualizados e novas da coleção interna do componente.
+                                            ReturnType: None
+                                            Default: |-
+                                            =If(
+                                                addNovo = true,
+                                                Patch(
+                                                    colCmpObsSample, //GestaoApps_Chats alterar a base de dados
+                                                    Defaults(colCmpObsSample), //Defaults(GestaoApps_Chats) alterar a base de dados
+                                                    Self.conteudoPatch(true)
+                                                ),
+                                                UpdateIf(
+                                                    colCmpObsSample, //GestaoApps_Chats alterar a base de dados
+                                                    ID = Self.idComentarioSelecionado,
+                                                    Self.conteudoPatch(false)
+                                                )
+                                            );
+                                            //Refresh(GestaoApps_Chats) só retirar a tag de comentário
+                                            Parameters:
+                                            - addNovo:
+                                                Description: Define se trata de adição de um novo item ou da atualização de um existente.
+                                                DataType: Boolean
+                                                Default: =true
+                                        baseObservacoes:
+                                            PropertyKind: Input
+                                            DisplayName: baseObservacoes
+                                            Description: Tabela Observacoes que contenha as colunas Title (armazena o ID do processo),  DataComentario (DateTime), Comentario (Multiline Text),  Responsavel (Person Column), Editado (DateTime) e Permissao (Single Line Text)
+                                            DataType: Table
+                                            Default: =colCmpObsSample //GestaoApps_Chats
+                                        clearCollectSample:
+                                            PropertyKind: Event
+                                            DisplayName: clearCollectSample
+                                            Description: Uma propriedade personalizada
+                                            ReturnType: None
+                                            Default: |-
+                                            =If(
+                                                Self.desativarCriacaoCollectionSample = true,
+                                                "",
+                                                    ClearCollect(
+                                                    colCmpObsSample,
+                                                    {
+                                                        ID: 0,
+                                                        Title: "1_"&cmpChat.idItemSelecionado,
+                                                        DataComentario: Now(),
+                                                        Comentario: "",
+                                                        ImagemAnexada: {
+                                                            Value: SampleImage,
+                                                            Full: SampleImage,
+                                                            Large: SampleImage,
+                                                            Medium: SampleImage,
+                                                            Small: SampleImage
+                                                        },
+                                                        Responsavel: {
+                                                            Claims: "SAMPLE",
+                                                            Department: "SAMPLE",
+                                                            DisplayName: "SAMPLE",
+                                                            Email: "SAMPLE",
+                                                            JobTitle: "SAMPLE",
+                                                            Picture: SampleImage
+                                                        },
+                                                        Editado: Now(),
+                                                        PerfilLookUp: {
+                                                            Id: 1,
+                                                            Value: "SAMPLE"
+                                                        },
+                                                        AppLookUp: {
+                                                            Id: 1,
+                                                            Value: "SAMPLE"
+                                                        }
+                                                    }
+                                                )
+                                            );
+                                            /*
+                                            Set(
+                                                gblComentarioSelecionado;
+                                                First(cmpChat.baseObservacoes)
+                                            )
+                                            */
+                                        comentarioDigitado:
+                                            PropertyKind: Output
+                                            DisplayName: comentarioDigitado
+                                            Description: Propriedade que retorna o comentário digitado.
+                                            DataType: Text
+                                        conteudoPatch:
+                                            PropertyKind: OutputFunction
+                                            DisplayName: conteudoPatch
+                                            Description: Propriedade para guardar o conteúdo, record, que será enviado via Patch e UpdateIf para a base de dados.
+                                            DataType: Record
+                                            Parameters:
+                                            - addNovo:
+                                                Description: Define se o conteúdo a ser obtido é para adicionar novo comentário ou atualizar um existente.
+                                                DataType: Boolean
+                                                Default: =true
+                                        desativarCriacaoCollectionSample:
+                                            PropertyKind: Input
+                                            DisplayName: desativarCriacaoCollectionSample
+                                            Description: Desativa a criação da coleção sample de uso interno para funcionamento em bibliotecas.
+                                            DataType: Boolean
+                                            Default: =false
+                                        desativarTelaCarregamentoLocal:
+                                            PropertyKind: Event
+                                            DisplayName: desativarTelaCarregamentoLocal
+                                            Description: Propriedade para definir como false uma variável local de tela de carregamento.
+                                            ReturnType: None
+                                            Default: =//UpdateContext({visLoading:false})
+                                        galItems:
+                                            PropertyKind: Output
+                                            DisplayName: galItems
+                                            Description: Uma propriedade personalizada
+                                            DataType: Table
+                                        idComentarioSelecionado:
+                                            PropertyKind: Output
+                                            DisplayName: idComentarioSelecionado
+                                            Description: É o ID do comentário selecionado para edição da baseObservacoes,
+                                            DataType: Number
+                                        idItemSelecionado:
+                                            PropertyKind: Input
+                                            DisplayName: idItemSelecionado
+                                            Description: ID do item (processo) selecionado, o qual servirá para identificar os comentários pertencentes a ele.
+                                            DataType: Text
+                                            Default: ="0"
+                                        rcrdAcessoUsuario:
+                                            PropertyKind: Input
+                                            DisplayName: rcrdAcessoUsuario
+                                            Description: Uma propriedade personalizada
+                                            DataType: Record
+                                            Default: |-
+                                            =// é importante não ser "" nem nada semelhante a blank, pois o Record ignora as propriedades (como se não existissem) e quebra tudo
+                                            {
+                                                Usuario: {
+                                                        Claims: "i:0#.f|membership|" & User().Email, // UsuáriosdoOffice365.MyProfile().Mail;
+                                                        Department: "SAMPLE",
+                                                        DisplayName: "SAMPLE",
+                                                        Email: "SAMPLE", // UsuáriosdoOffice365.MyProfile().Mail;
+                                                        JobTitle: "SAMPLE",
+                                                        Picture: SampleImage
+                                                    },
+                                                PerfilLookUp: {Id: 1, Value: "SAMPLE"},
+                                                AppLookUp: {Id: 1, Value: "SAMPLE"}
+                                            }
+                                        removerComentario:
+                                            PropertyKind: Event
+                                            DisplayName: removerComentario
+                                            Description: Propriedade que serve como função de remover o comentário. Basta alterar a referência à conexão da base de dados no With().
+                                            ReturnType: None
+                                            Default: |-
+                                            =RemoveIf(
+                                                colCmpObsSample, //GestaoApps_Chats só alterar a base de dados
+                                                ID = idComentarioParaRemover
+                                            )
+                                            Parameters:
+                                            - idComentarioParaRemover:
+                                                Description: ID do comentário da galeria que será removido da base de dados.
+                                                DataType: Number
+                                                Default: =100
+                                        tituloDoChat:
+                                            PropertyKind: Input
+                                            DisplayName: tituloDoChat
+                                            Description: 'Um título curto que distingue o chat de outros. Ex: Chat {do Processo 13.45.50}'
+                                            DataType: Text
+                                            Default: =" de um Processo X"
+                                        tornarInvisivel:
+                                            PropertyKind: Event
+                                            DisplayName: tornarInvisivel
+                                            Description: Uma propriedade personalizada
+                                            ReturnType: None
+                                            Default: =
+                                        tornarVisivel:
+                                            PropertyKind: Event
+                                            DisplayName: tornarVisivel
+                                            Description: Uma propriedade personalizada
+                                            ReturnType: None
+                                            Default: =
+                                        variavelGlobalVisible:
+                                            PropertyKind: Output
+                                            DisplayName: variavelGlobalVisible
+                                            Description: Nome da variável global que torna o componente visível.
+                                            DataType: Text
+                                        Properties:
+                                        Height: =App.Height
+                                        OnReset: =Self.clearCollectSample()
+                                        Width: =App.Width
+                                        comentarioDigitado: =PlainText(TextInputCanvas1_11.HtmlText)
+                                        conteudoPatch: |-
+                                            =If(
+                                                addNovo = true,
+                                                {
+                                                    Title:  cmpChat.rcrdAcessoUsuario.AppLookUp.Id & "_" & cmpChat.idItemSelecionado,
+                                                    DataComentario: Now(),
+                                                    Comentario: TextInputCanvas1_11.HtmlText,
+                                                    ImagemAnexada: {
+                                                        Value: "",
+                                                        Full: "",
+                                                        Large: "",
+                                                        Medium: "",
+                                                        Small: ""
+                                                    },
+                                                    Responsavel: {
+                                                        '@odata.type': "#Microsoft.Azure.Connectors.SharePoint.SPListExpandedUser",
+                                                        Claims: "i:0#.f|membership|" & cmpChat.rcrdAcessoUsuario.Usuario.Email,
+                                                        Department: "",
+                                                        DisplayName: "",
+                                                        Email: cmpChat.rcrdAcessoUsuario.Usuario.Email,
+                                                        JobTitle: "",
+                                                        Picture: ""
+                                                    },
+                                                    Editado: Blank(),
+                                                    AppLookUp: {Id: cmpChat.rcrdAcessoUsuario.AppLookUp.Id, Value:  cmpChat.rcrdAcessoUsuario.AppLookUp.Value},
+                                                    PerfilLookUp: {Id: cmpChat.rcrdAcessoUsuario.PerfilLookUp.Id, Value:  cmpChat.rcrdAcessoUsuario.PerfilLookUp.Value}
+                                                },
+                                                {
+                                                    Comentario: TextInputCanvas1_11.HtmlText,
+                                                    ImagemAnexada: {
+                                                        Value: "",
+                                                        Full: "",
+                                                        Large: "",
+                                                        Medium: "",
+                                                        Small: ""
+                                                    },
+                                                    Editado: Now()
+                                                }
+                                            )
+                                        galItems: =Gallery8_19.AllItems
+                                        idComentarioSelecionado: =gblComentarioSelecionado.ID
+                                        variavelGlobalVisible: ="gblVisibleCmpObservacoes"
+                                        Children:
+                                        - Rectangle9_48:
+                                            Control: Rectangle@2.3.0
+                                            Properties:
+                                                BorderColor: =RGBA(0, 18, 107, 1)
+                                                Fill: =RGBA(214, 221, 224, 0.54)
+                                                Height: =Parent.Height
+                                                OnSelect: =Select(btnDismiss_3)
+                                                Width: =Parent.Width
+                                        - cntCmpObservacoesPrincipal:
+                                            Control: GroupContainer@1.5.0
+                                            Variant: ManualLayout
+                                            Properties:
+                                                DropShadow: =DropShadow.Regular
+                                                Fill: =RGBA(255, 255, 255, 1)
+                                                Height: =Parent.Height*90%
+                                                RadiusBottomLeft: =cmpChat.DesignConfigs.radiusCtnLayout
+                                                RadiusBottomRight: =cmpChat.DesignConfigs.radiusCtnLayout
+                                                RadiusTopLeft: =cmpChat.DesignConfigs.radiusCtnLayout
+                                                RadiusTopRight: =cmpChat.DesignConfigs.radiusCtnLayout
+                                                Width: =Parent.Width*80%
+                                                X: =Parent.Width/2 - Self.Width/2
+                                                Y: =Parent.Height/2 - Self.Height/2
+                                            Children:
+                                                - TextCanvas1_87:
+                                                    Control: ModernText@1.0.0
+                                                    Properties:
+                                                    Align: =Align.Center
+                                                    Color: =cmpChat.DesignConfigs.colorFont
+                                                    Fill: =cmpChat.DesignConfigs.Primary
+                                                    Font: =Font.'Segoe UI'
+                                                    FontWeight: =FontWeight.Semibold
+                                                    Height: =30
+                                                    PaddingBottom: =0
+                                                    PaddingLeft: =0
+                                                    PaddingRight: =0
+                                                    PaddingTop: =0
+                                                    RadiusBottomLeft: =0
+                                                    RadiusBottomRight: =0
+                                                    RadiusTopLeft: =0
+                                                    RadiusTopRight: =0
+                                                    Size: =cmpChat.DesignConfigs.SizeSubtitle
+                                                    Text: ="Chat" & cmpChat.tituloDoChat
+                                                    Width: =Parent.Width
+                                                - Gallery8_19:
+                                                    Control: Gallery@2.15.0
+                                                    Variant: VariableHeight
+                                                    Properties:
+                                                    BorderColor: =RGBA(255, 255, 255, 1)
+                                                    BorderThickness: =1
+                                                    Default: |-
+                                                        =First(Sort(
+                                                            Filter(
+                                                                cmpChat.baseObservacoes,
+                                                                Title = cmpChat.rcrdAcessoUsuario.AppLookUp.Id & "_" & cmpChat.idItemSelecionado
+                                                            ),
+                                                            DataComentario,
+                                                            SortOrder.Descending
+                                                        ))
+                                                    Height: =Rectangle6_60.Y -  Self.Y
+                                                    Items: |-
+                                                        =Sort(
+                                                            Filter(
+                                                                cmpChat.baseObservacoes,
+                                                                Title = cmpChat.rcrdAcessoUsuario.AppLookUp.Id & "_" & cmpChat.idItemSelecionado
+                                                            ),
+                                                            DataComentario,
+                                                            SortOrder.Ascending
+                                                        )
+                                                    ShowScrollbar: =false
+                                                    TemplateSize: =Rectangle3.Y+Rectangle3.Height //Label98_20.Height + 60
+                                                    Width: =Parent.Width
+                                                    Y: =30
+                                                    Children:
+                                                    - Image10_20:
+                                                        Control: Image@2.2.3
+                                                        Properties:
+                                                            BorderColor: =RGBA(0, 18, 107, 1)
+                                                            Height: =47
+                                                            Image: =Coalesce(ThisItem.Responsavel.Picture, noProfilePic)
+                                                            ImagePosition: =ImagePosition.Fill
+                                                            OnSelect: =Select(Parent)
+                                                            RadiusBottomLeft: =50
+                                                            RadiusBottomRight: =50
+                                                            RadiusTopLeft: =50
+                                                            RadiusTopRight: =50
+                                                            Width: =Self.Height
+                                                            X: =If(ThisItem.Responsavel.Email <> cmpChat.rcrdAcessoUsuario.Usuario.Email, 2, Parent.TemplateWidth - Self.Width - 2)
+                                                            Y: =2
+                                                    - Button9_2:
+                                                        Control: ModernButton@1.0.0
+                                                        Properties:
+                                                            Appearance: =ButtonAppearance.Transparent
+                                                            Color: =RGBA(0, 0, 0, 1)
+                                                            Height: =25
+                                                            Icon: ="Edit"
+                                                            IconStyle: =IconStyle.Filled
+                                                            Layout: =ButtonLayout.IconOnly
+                                                            OnSelect: =Select(Parent); Set(gblComentarioSelecionado, ThisItem); Set(gblVisibleBloqueioTela, true)
+                                                            PaddingBottom: =5
+                                                            PaddingLeft: =5
+                                                            PaddingRight: =5
+                                                            PaddingTop: =5
+                                                            RadiusBottomLeft: =Self.Width/2
+                                                            RadiusBottomRight: =Self.Width/2
+                                                            RadiusTopLeft: =Self.Width/2
+                                                            RadiusTopRight: =Self.Width/2
+                                                            Size: =cmpChat.DesignConfigs.SizeBtnIconOnly
+                                                            Text: =
+                                                            Tooltip: ="Editar comentário"
+                                                            Visible: |-
+                                                            =(
+                                                                (
+                                                                    (Minute(Now()) - Minute(ThisItem.DataComentario)) <= 5 And 
+                                                                    (ThisItem.Responsavel.Email = cmpChat.rcrdAcessoUsuario.Usuario.Email Or cmpChat.rcrdAcessoUsuario.PerfilLookUp.Value = "Dev")
+                                                                ) Or 
+                                                                cmpChat.rcrdAcessoUsuario.PerfilLookUp.Value = "Dev"
+                                                            ) And 
+                                                            Gallery8_19.AllItemsCount > 0
+                                                            Width: =25
+                                                            X: =If(ThisItem.Responsavel.Email = cmpChat.rcrdAcessoUsuario.Usuario.Email, Label98_20.X -  Self.Width - 4, Label98_20.X + Label98_20.Width + 4)
+                                                            Y: =If(Label98_20.Height >= Self.Height*2, Label98_20.Y, Label98_20.Y - ((Self.Height*2) - Label98_20.Height)/2)
+                                                    - Button9_3:
+                                                        Control: ModernButton@1.0.0
+                                                        Properties:
+                                                            Appearance: =ButtonAppearance.Transparent
+                                                            Color: =RGBA(255, 0, 0, 1)
+                                                            Height: =Button9_2.Height
+                                                            Icon: ="Delete"
+                                                            IconStyle: =IconStyle.Filled
+                                                            Layout: =ButtonLayout.IconOnly
+                                                            OnSelect: |-
+                                                            =If(
+                                                                Confirm(
+                                                                    $"• Responsável: {ThisItem.Responsavel.DisplayName}{Char(10)}• Comentário: {PlainText(ThisItem.Comentario)}",
+                                                                    {
+                                                                        Title: "Excluir Comentário",
+                                                                        Subtitle: "Tem certeza que deseja excluir este comentário? Esta ação não pode ser desfeita."
+                                                                    }
+                                                                ),
+                                                                cmpChat.ativarTelaCarregamentoLocal();
+                                                                cmpChat.removerComentario(Value(ThisItem.ID));
+                                                                cmpChat.ativarTelaCarregamentoLocal();
+                                                                Notify(
+                                                                    "Registro excluído com sucesso!",
+                                                                    NotificationType.Success,
+                                                                    1000
+                                                                ),
+                                                                Notify(
+                                                                    "Exclusão cancelada!",
+                                                                    NotificationType.Information,
+                                                                    500
+                                                                )
+                                                            )
+                                                            PaddingBottom: =5
+                                                            PaddingLeft: =5
+                                                            PaddingRight: =5
+                                                            PaddingTop: =5
+                                                            RadiusBottomLeft: =Self.Width/2
+                                                            RadiusBottomRight: =Self.Width/2
+                                                            RadiusTopLeft: =Self.Width/2
+                                                            RadiusTopRight: =Self.Width/2
+                                                            Size: =Button9_2.Size
+                                                            Text: =
+                                                            Tooltip: ="Excluir comentário"
+                                                            Visible: |-
+                                                            =(
+                                                                (
+                                                                    (Minute(Now()) - Minute(ThisItem.DataComentario)) <= 15 And 
+                                                                    (ThisItem.Responsavel.Email = cmpChat.rcrdAcessoUsuario.Usuario.Email Or cmpChat.rcrdAcessoUsuario.PerfilLookUp.Value = "Dev")
+                                                                ) Or 
+                                                                cmpChat.rcrdAcessoUsuario.PerfilLookUp.Value = "Dev"
+                                                            ) And 
+                                                            Gallery8_19.AllItemsCount > 0
+                                                            Width: =Button9_2.Width
+                                                            X: =Button9_2.X
+                                                            Y: =Button9_2.Y+ Self.Height
+                                                    - Label94_41:
+                                                        Control: ModernText@1.0.0
+                                                        Properties:
+                                                            Align: =If(ThisItem.Responsavel.Email = cmpChat.rcrdAcessoUsuario.Usuario.Email, Align.Left, Align.Right)
+                                                            AutoHeight: =true
+                                                            Color: =Color.Black
+                                                            Fill: =Color.Transparent
+                                                            Font: =cmpChat.DesignConfigs.font
+                                                            FontWeight: =Label94_40.FontWeight
+                                                            OnSelect: =Select(Parent)
+                                                            PaddingBottom: =3
+                                                            PaddingLeft: =3
+                                                            PaddingRight: =2
+                                                            PaddingTop: =3
+                                                            RadiusBottomLeft: =cmpChat.DesignConfigs.radiusCtrlsInCtn
+                                                            RadiusBottomRight: =cmpChat.DesignConfigs.radiusCtrlsInCtn
+                                                            RadiusTopLeft: =cmpChat.DesignConfigs.radiusCtrlsInCtn
+                                                            RadiusTopRight: =0
+                                                            Size: =cmpChat.DesignConfigs.SizeTxtInGal
+                                                            Text: "=If(IsBlank(ThisItem.Editado),Text(ThisItem.DataComentario),Concatenate(Text(ThisItem.DataComentario), \" - Editado: \",Text(ThisItem.Editado))) "
+                                                            VerticalAlign: =VerticalAlign.Bottom
+                                                            Visible: =Parent.AllItemsCount <> 0
+                                                            Width: '=If(IsBlank(ThisItem.Editado),110,245) '
+                                                            X: =If(ThisItem.Responsavel.Email = cmpChat.rcrdAcessoUsuario.Usuario.Email, Label98_20.X + Label98_20.RadiusBottomLeft, Label98_20.X + Label98_20.Width - Self.Width - Label98_20.RadiusBottomLeft)
+                                                            Y: =Label94_40.Y
+                                                    - Label94_40:
+                                                        Control: ModernText@1.0.0
+                                                        Properties:
+                                                            Align: =If(ThisItem.Responsavel.Email = cmpChat.rcrdAcessoUsuario.Usuario.Email, Align.Right, Align.Left)
+                                                            AutoHeight: =true
+                                                            Color: =Color.Black
+                                                            Fill: =Color.Transparent
+                                                            Font: =cmpChat.DesignConfigs.font
+                                                            FontWeight: =If(ThisItem.Responsavel.Email = cmpChat.rcrdAcessoUsuario.Usuario.Email, FontWeight.Semibold, FontWeight.Normal)
+                                                            OnSelect: =Select(Parent)
+                                                            PaddingBottom: =3
+                                                            PaddingLeft: =3
+                                                            PaddingRight: =2
+                                                            PaddingTop: =3
+                                                            RadiusBottomLeft: =cmpChat.DesignConfigs.radiusCtrlsInCtn
+                                                            RadiusBottomRight: =cmpChat.DesignConfigs.radiusCtrlsInCtn
+                                                            RadiusTopLeft: =cmpChat.DesignConfigs.radiusCtrlsInCtn
+                                                            RadiusTopRight: =0
+                                                            Size: =cmpChat.DesignConfigs.SizeTxtInGal
+                                                            Text: =$"{ThisItem.PerfilLookUp.Value} {If(!IsBlank(ThisItem.PerfilLookUp.Value), "-")} {ThisItem.Responsavel.DisplayName}"
+                                                            VerticalAlign: =VerticalAlign.Bottom
+                                                            Visible: =Parent.AllItemsCount <> 0
+                                                            Width: =Label98_20.Width - Label94_41.Width
+                                                            X: =If(ThisItem.Responsavel.Email = cmpChat.rcrdAcessoUsuario.Usuario.Email, Image10_20.X - Self.Width -8 /*Parent.TemplateWidth - Self.Width - 2*/, 56)
+                                                    - Label98_20:
+                                                        Control: GroupContainer@1.5.0
+                                                        Variant: ManualLayout
+                                                        Properties:
+                                                            BorderStyle: =BorderStyle.None
+                                                            DropShadow: =DropShadow.None
+                                                            Height: =HtmlText3.Height
+                                                            RadiusBottomLeft: =cmpChat.DesignConfigs.radiusCtrlsInCtn
+                                                            RadiusBottomRight: =cmpChat.DesignConfigs.radiusCtrlsInCtn
+                                                            RadiusTopLeft: =If(ThisItem.Responsavel.Email = cmpChat.rcrdAcessoUsuario.Usuario.Email, cmpChat.DesignConfigs.radiusCtrlsInCtn, 0)
+                                                            RadiusTopRight: =If(ThisItem.Responsavel.Email = cmpChat.rcrdAcessoUsuario.Usuario.Email, 0, cmpChat.DesignConfigs.radiusCtrlsInCtn)
+                                                            Width: =HtmlText3.Width
+                                                            X: =If(ThisItem.Responsavel.Email = cmpChat.rcrdAcessoUsuario.Usuario.Email, Image10_20.X - Self.Width - 8, Image10_20.X + Image10_20.Width + 8)
+                                                            Y: =Label94_40.Y + Label94_40.Height
+                                                        Children:
+                                                            - HtmlText3:
+                                                                Control: HtmlViewer@2.1.0
+                                                                Properties:
+                                                                AutoHeight: =true
+                                                                BorderColor: =Color.Transparent
+                                                                Color: =Color.Black
+                                                                Fill: |-
+                                                                    =If(ThisItem.Responsavel.Email = cmpChat.rcrdAcessoUsuario.Usuario.Email,
+                                                                    ColorFade(cmpChat.DesignConfigs.Primary, 65%),
+                                                                    Color.LightGray)
+                                                                Font: =cmpChat.DesignConfigs.font
+                                                                Height: =39
+                                                                HtmlText: =ThisItem.Comentario
+                                                                OnSelect: |-
+                                                                    =Copy($"{Label94_41.Text} | Remetente: {Label94_40.Text}{Char(10)}'{PlainText(Self.HtmlText)}'");
+                                                                    Notify("Comentário copiado!", NotificationType.Information, 1500)
+                                                                PaddingLeft: =8
+                                                                PaddingRight: =8
+                                                                Size: =cmpChat.DesignConfigs.SizeTxtInGal - 3
+                                                                Tooltip: ="Clique para copiar o comentário"
+                                                                Width: =Gallery8_19.TemplateWidth*80%
+                                                                X: |+
+                                                                    =0
+                                                    - Rectangle3:
+                                                        Control: Rectangle@2.3.0
+                                                        Properties:
+                                                            BorderColor: =RGBA(0, 0, 0, 0)
+                                                            BorderStyle: =BorderStyle.None
+                                                            Fill: =RGBA(0, 0, 0, 0)
+                                                            Height: =1
+                                                            OnSelect: =Select(Parent)
+                                                            Y: =Label98_20.Y + Label98_20.Height + Self.Height + 20
+                                                - Rectangle6_60:
+                                                    Control: Rectangle@2.3.0
+                                                    Properties:
+                                                    Fill: =ColorFade(cmpChat.DesignConfigs.Primary,50%)
+                                                    Height: =170
+                                                    Width: =Parent.Width
+                                                    Y: =Parent.Height - Self.Height
+                                                - ButtonCanvas24_11:
+                                                    Control: ModernButton@1.0.0
+                                                    Properties:
+                                                    Align: =Align.Center
+                                                    BasePaletteColor: =cmpChat.DesignConfigs.Primary
+                                                    Color: =cmpChat.DesignConfigs.colorFont
+                                                    FontWeight: =FontWeight.Normal
+                                                    Height: =30
+                                                    Icon: ="Send"
+                                                    Layout: =ButtonLayout.IconOnly
+                                                    OnSelect: |-
+                                                        =If(
+                                                            IsBlank(Trim(TextInputCanvas1_11.HtmlText)),
+                                                            Notify(
+                                                                "Não é possível enviar um comentário vazio!",
+                                                                NotificationType.Error,
+                                                                1000
+                                                            ),
+                                                            cmpChat.ativarTelaCarregamentoLocal();
+                                                            If(
+                                                                IsBlank(gblComentarioSelecionado),
+                                                                cmpChat.atualizarBaseOriginal(true);
+                                                                Notify(
+                                                                    "Comentário enviado com sucesso!",
+                                                                    NotificationType.Success,
+                                                                    500
+                                                                );
+                                                                Reset(TextInputCanvas1_11),
+                                                                cmpChat.atualizarBaseOriginal(false);
+                                                                Notify(
+                                                                    "Comentário editado com sucesso!",
+                                                                    NotificationType.Success,
+                                                                    500
+                                                                );
+                                                                Set(
+                                                                    gblComentarioSelecionado,
+                                                                    Blank()
+                                                                );
+                                                                Set(gblVisibleBloqueioTela, false);
+                                                                Reset(TextInputCanvas1_11);
+                                                            )
+                                                        );
+                                                        cmpChat.desativarTelaCarregamentoLocal()
+                                                    PaddingBottom: =5
+                                                    PaddingLeft: =5
+                                                    PaddingRight: =5
+                                                    PaddingTop: =5
+                                                    RadiusBottomLeft: =cmpChat.DesignConfigs.radiusCtrlsInCtn
+                                                    RadiusBottomRight: =cmpChat.DesignConfigs.radiusCtrlsInCtn
+                                                    RadiusTopLeft: =cmpChat.DesignConfigs.radiusCtrlsInCtn
+                                                    RadiusTopRight: =cmpChat.DesignConfigs.radiusCtrlsInCtn
+                                                    Size: =cmpChat.DesignConfigs.SizeBtnIconOnly
+                                                    Tooltip: ="Enviar comentário"
+                                                    VerticalAlign: =VerticalAlign.Middle
+                                                    Width: =40
+                                                    X: =Parent.Width - Self.Width - 15
+                                                    Y: =Rectangle6_60.Y + Rectangle6_60.Height/2 - Self.Height/2
+                                                - Text9_1:
+                                                    Control: ModernText@1.0.0
+                                                    Properties:
+                                                    Align: =Align.Center
+                                                    Font: =Font.'Segoe UI'
+                                                    FontWeight: =FontWeight.Semibold
+                                                    Size: =15
+                                                    Text: ="Sem comentários"
+                                                    Visible: =Gallery8_19.AllItemsCount = 0
+                                                    X: =Gallery8_19.Width/2 - Self.Width/2
+                                                    Y: =Gallery8_19.Height/2 - Self.Height/2
+                                                - btnDismiss_3:
+                                                    Control: ModernButton@1.0.0
+                                                    Properties:
+                                                    Appearance: =ButtonAppearance.Transparent
+                                                    Color: =cmpChat.DesignConfigs.colorFont
+                                                    Height: =TextCanvas1_87.Height
+                                                    Icon: ="DismissCircle"
+                                                    Layout: =ButtonLayout.IconOnly
+                                                    OnSelect: =Reset(TextInputCanvas1_11); cmpChat.tornarInvisivel()
+                                                    PaddingBottom: =5
+                                                    PaddingLeft: =5
+                                                    PaddingRight: =5
+                                                    PaddingTop: =5
+                                                    Size: =cmpChat.DesignConfigs.SizeBtnIconOnly
+                                                    Text: =
+                                                    Width: =Self.Height
+                                                    X: =Parent.Width - Self.Width
+                                                - Text5_1:
+                                                    Control: ModernText@1.0.0
+                                                    Properties:
+                                                    Align: =Align.Center
+                                                    Fill: =RGBA(214, 221, 224, 0.54)
+                                                    Font: =cmpChat.DesignConfigs.font
+                                                    FontWeight: =FontWeight.Semibold
+                                                    Height: =Gallery8_19.Height
+                                                    OnSelect: =Set(gblVisibleBloqueioTela, false); Set(gblComentarioSelecionado, Blank())
+                                                    Size: =cmpChat.DesignConfigs.SizeSubtitle
+                                                    Text: ="Editando comentário. Clique para cancelar."
+                                                    Visible: =gblVisibleBloqueioTela = true
+                                                    Width: =Gallery8_19.Width
+                                                    X: =Gallery8_19.X
+                                                    Y: =Gallery8_19.Y
+                                                - Container5:
+                                                    Control: GroupContainer@1.5.0
+                                                    Variant: ManualLayout
+                                                    Properties:
+                                                    DropShadow: =DropShadow.None
+                                                    Height: =150
+                                                    RadiusBottomLeft: =cmpChat.DesignConfigs.radiusCtrlsInCtn
+                                                    RadiusBottomRight: =cmpChat.DesignConfigs.radiusCtrlsInCtn
+                                                    RadiusTopLeft: =cmpChat.DesignConfigs.radiusCtrlsInCtn
+                                                    RadiusTopRight: =cmpChat.DesignConfigs.radiusCtrlsInCtn
+                                                    Width: =ButtonCanvas24_11.X - Self.X - 15
+                                                    X: =15
+                                                    Y: =Rectangle6_60.Y + Rectangle6_60.Height/2 - Self.Height/2
+                                                    Children:
+                                                    - TextInputCanvas1_11:
+                                                        Control: RichTextEditor@2.7.1
+                                                        Properties:
+                                                            BorderColor: =Color.Transparent
+                                                            Default: =Coalesce(gblComentarioSelecionado.Comentario, "Insira seu <strong>comentário</strong> aqui.")
+                                                            Height: =Parent.Height - Self.Y*2
+                                                            Size: =cmpChat.DesignConfigs.SizeTxtInGal - 3
+                                                            Width: =Parent.Width - Self.X*2
+                                                            X: =-4
+                                                            Y: =-4
+                                        - Button6:
+                                            Control: ModernButton@1.0.0
+                                            Properties:
+                                                Appearance: =ButtonAppearance.Transparent
+                                                Color: =RGBA(255, 0, 0, 1)
+                                                Height: =30
+                                                Icon: ="Info"
+                                                OnSelect: |-
+                                                =Confirm(
+                                                    $"⚠️Configurações obrigatórias:{Char(10)}1️⃣ Alterar a propriedade baseObservacoes para a base de dados do Chat.{Char(10)}2️⃣ Alterar as referências à base de dados do Chat nas propriedades atualizarBaseOriginal e removerComentario.{Char(10)}3️⃣ Informar as informações do usuário da base de Acessos completando os campos da propriedade rcrdAcessoUsuario, sendo que os campos que recebem um Record, devem ser preenchidos pelo Record e não completado! É importante não usar o User().Email, pois pode ser diferente do E-mail do Office.{Char(10)}4️⃣ A base do Chat deve possuir pelo menos as colunas presentes na estrutura da coleção da propriedade clearCollectSample.{Char(10)}5️⃣ A propriedade idItemSelecionado deve ser preenchida pelo valor TEXTUAL identificador da conversa.{Char(10)}6️⃣ Por questões estéticas, a propriedade tituloDoChat também deve ser alterada.{Char(10)}7️⃣ As propriedades tornarVisivel e tornarInvisivel devem ser alteradas pelas funções utilizadas para tornar a variável de visibilidade do cmpChat true ou false e isso faz com que seja importante usar essa variável na propridade Visible do componente.{Char(10)}{Char(10)}💡 Configurações Opcionais:{Char(10)}1️⃣ As propriedades desativarCriacaoCollectionSample, DesignConfigs, ativarTelaCarregamentoLocal e desativarTelaCarregamentoLocal não precisam ser alteradas, mas é recomendado.{Char(10)}{Char(10)}‼️Desative ExibirBtnInfoCmp antes de publicar o App‼️",
+                                                    {
+                                                        Title: "Configurações do Componente de Chat",
+                                                        Subtitle: "Lembre-se de desativar a propriedade ExibirBtnInfoCmp antes de publicar o seu App!",
+                                                        ConfirmButton: "OK",
+                                                        CancelButton: "Fechar"
+                                                    }
+                                                )
+                                                Text: =
+                                                Tooltip: ="Exibir informações sobre a configuração deste componente"
+                                                Visible: =cmpChat.ExibirBtnInfoCmp
+                                                Width: =30
+                                                X: =Parent.X + 10
+                                                Y: =Self.X
+
+                            </code>
+                        </pre>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <div class="mc-text">
+                    <p>
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
+                        labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
+                        laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in
+                        voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat
+                        non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                    </p>
+                </div>
+            </section>
+        </article>
+    </main>
+
+    <div id="foot_content"></div>
+
+    <script type="text/javascript">
+        $("#head_content").load("/apmd_mock_up_camila/public/assets/php/headernav.html");
+        $("#foot_content").load("/apmd_mock_up_camila/public/assets/php/footer.html");
+    </script>
+    <script src="/apmd_mock_up_camila/public/assets/js/preview.js"></script>
+</body>
+
+</html>

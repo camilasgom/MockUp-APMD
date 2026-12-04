@@ -1,0 +1,22 @@
+.mc-page-out-grid img {
+    width: 100%;
+}
+
+.mc-page-out-grid {
+    display: grid;
+    grid-template-columns: auto auto;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ast-num-3em);
+    padding: 10em 0;
+}
+
+.mc-page-out-text-grid {
+    display: grid;
+}
+
+@media(max-width: 56em) {
+    .mc-page-out-grid {
+        grid-template-columns: auto;
+    }
+}
