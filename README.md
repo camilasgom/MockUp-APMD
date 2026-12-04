@@ -4,7 +4,9 @@
 
 [![JavaScript](https://img.shields.io/badge/JavaScript-Js-F7DF1E)](https://code.visualstudio.com/)
 
-Este projeto tem o intuito de criar o preview dos componentes utilizados na biblioteca de componentes do PowerApps pela SEDESE.
+`Este projeto é sobre a primeira demanda no estágio da SEDESE`
+
+O mockup tem o intuito de criar o preview dos componentes utilizados na biblioteca de componentes do PowerApps pela SEDESE.
 
 ## Links
 
