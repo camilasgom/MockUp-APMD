@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>APMD - Gestão de Pessoas</title>
+
+    <link rel="icon" href="https://apmdsolucoes.social.mg.gov.br/wp-content/uploads/2026/05/cropped-logologo-32x32.png"
+        sizes="32x32">
+    <link rel="icon"
+        href="https://apmdsolucoes.social.mg.gov.br/wp-content/uploads/2026/05/cropped-logologo-192x192.png"
+        sizes="192x192">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@100..900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="/MockUp-APMD/src/public/assets/css/global.css" media="all">
+    <link rel="stylesheet" href="/MockUp-APMD/src/public/assets/css/headernav.css" media="all">
+    <link rel="stylesheet" href="/MockUp-APMD/src/public/assets/css/footer.css" media="all">
+    <link rel="stylesheet" href="/MockUp-APMD/src/public/assets/css/outOfOrder.css" media="all">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/4.1.0/jquery.min.js"
+        integrity="sha512-LAwtVcZXPhBWVFQr9JK27ozsjKIZWJ6Y811gxInOV82L55pvK12upCcTye8dhlVJ5iIllnd4LO0zq9Ue80vxbQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+</head>
+
+<body>
+    <div id="head_content"></div>
+
+    <main>
+        <section class="main_content mc-text">
+            <div class="mc-text">
+                <div>
+                    <h1>Gestão de Pessoas</h1>
+                    <h2>Visão Geral</h2>
+                </div>
+            </div>
+
+            <div class="mc-text-grid-gap">
+                <div id="outOfOrder_content"></div>
+
+                <div class="mc-btn-flex">
+                    <div class="display-none mc-btn-flex-gap mc-btn-flex-justify">
+                        <a href="#">
+                            <button type="button" class="btn btn-last-page"></button>
+                        </a>
+                    </div>
+
+                    <div class="mc-btn-flex-gap">
+                        <a href="./howImplement.html">
+                            <button type="button" class="btn btn-next-page">
+                                Como implementar
+                            </button>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="foot_content"></div>
+
+    <script type="text/javascript">
+        $("#head_content").load("/MockUp-APMD/src/public/assets/php/headernav.html");
+        $("#foot_content").load("/MockUp-APMD/src/public/assets/php/footer.html");
+        $("#outOfOrder_content").load("/MockUp-APMD/src/public/assets/php/outOfOrder.html");
+    </script>
+</body>
+
+</html>
