@@ -38,6 +38,7 @@ nav ul li {
 nav ul li a {
 	text-decoration: none;
 	color: var(--ast-global-color-text-alternative);
+	font-weight: var(--ast-global-weight-text);
 }
 
 .fas {

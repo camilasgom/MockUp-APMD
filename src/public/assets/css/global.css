@@ -109,6 +109,10 @@ body h3 {
 	font-weight: var(--ast-global-weight-h3);
 }
 
+body h4, body h5 {
+	font-size: 1.2em;
+}
+
 pre {
 	position: absolute;
 	width: 100%;
@@ -127,14 +131,15 @@ pre code {
 }
 
 ul,
-ul li ul {
+ul li {
 	list-style-type: none;
 	display: grid;
-	gap: var(--ast-num-0_25em);
+	line-height: 1.5;
 }
 
 ul li {
 	padding-left: var(--ast-num-1_25em);
+	display: inline-block;
 }
 
 .gap-8px {
@@ -215,7 +220,7 @@ ul li {
 	text-decoration: underline;
 }
 
-.mc-text-weight-400 {
+p a, ul li a {
 	font-weight: var(--ast-global-weight-text-alternative);
 }
 
@@ -372,26 +377,13 @@ ul li {
 	background-color: var(--ast-global-color-dropdown-background-1);
 }
 
-.mc-howUse-nav {
-	display: grid;
-	grid-template-columns: repeat(auto-fit, 8ch);
-	gap: calc(100% - 98.5%);
-	border-bottom: var(--ast-num-0_1em) solid var(--ast-global-color-11);
-}
-
-.mc-howUse-nav a {
-	width: 100%;
-	text-align: center;
-	text-decoration: none;
-	border-bottom: var(--ast-num-0_1em) solid var(--ast-global-color-06);
-}
-
 .mc-box-attention {
 	background: var(--ast-global-color-secondary);
 	padding: var(--ast-padding-2em);
 }
 
 .mc-box-attention p,
+.mc-box-attention a,
 .mc-box-attention div h3,
 .mc-box-attention div p,
 .mc-box-attention div .mc-text-weight-400,
@@ -403,7 +395,6 @@ ul li {
 	display: grid;
 	grid-template-columns: auto 1fr;
 	align-items: flex-start;
-	gap: var(--ast-num-5em);
 }
 
 .mc-text-howUse-content img {
@@ -504,10 +495,6 @@ ul li {
 	.mc-btn-flex-justify {
 		justify-content: center;
 	}
-
-	.mc-howUse-nav {
-		display: none;
-	}
 }
 
 .position-relative {
@@ -522,9 +509,7 @@ ul li {
 	display: none;
 }
 
-.active,
-.btn-preview:hover,
-.mc-howUse-nav a:hover {
+.btn-preview:hover {
 	border-bottom: var(--ast-num-0_1em) solid var(--ast-global-color-secondary);
 	color: var(--ast-global-color-secondary);
 }

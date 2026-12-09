@@ -17,10 +17,12 @@
     <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@100..900&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="/MockUp-APMD/src/public/assets/css/global.css" media="all">
-    <link rel="stylesheet" href="/MockUp-APMD/src/public/assets/css/headernav.css" media="all">
-    <link rel="stylesheet" href="/MockUp-APMD/src/public/assets/css/footer.css" media="all">
-    <link rel="stylesheet" href="/MockUp-APMD/src/public/assets/css/outOfOrder.css" media="all">
+    <link rel="stylesheet" href="/src/public/assets/css/global.css" media="all">
+    <link rel="stylesheet" href="/src/public/assets/css/headernav.css" media="all">
+    <link rel="stylesheet" href="/src/public/assets/css/footer.css" media="all">
+    <link rel="stylesheet" href="/src/public/assets/css/outOfOrder.css" media="all">
+
+    <script src="/src/public/assets/js/howUse.js" defer></script>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/4.1.0/jquery.min.js"
         integrity="sha512-LAwtVcZXPhBWVFQr9JK27ozsjKIZWJ6Y811gxInOV82L55pvK12upCcTye8dhlVJ5iIllnd4LO0zq9Ue80vxbQ=="
@@ -30,26 +32,18 @@
 <body>
     <div id="head_content"></div>
 
-    <main>
-        <section class="main_content gap-81px">
-            <div class="gap-27px">
+    <main class="main_content">
+        <article class="gap-81px">
+            <section class="gap-27px">
                 <div>
                     <h1>Gestão Orçamentária</h1>
                     <h2>Como Usar</h2>
                 </div>
 
-                <div class="mc-howUse-nav">
-                    <a href="./howUseUnity1.html">Unidade 1</a>
-                    <a href="./howUseUnity2.html" class="active">Unidade 2</a>
-                    <a href="./howUseUnity3.html">Unidade 3</a>
-                    <a href="./howUseUnity4.html">Unidade 4</a>
-                    <a href="./howUseUnity5.html">Unidade 5</a>
-                    <a href="./howUseUnity6.html">Unidade 6</a>
-                    <a href="./howUseUnity7.html">Unidade 7</a>
-                </div>
-            </div>
+                <mc-unity-nav value="1"></mc-unity-nav>
+            </section>
 
-            <div class="gap-50px">
+            <section class="gap-50px">
                 <div class="gap-27px">
                     <h2>Unidade 2 - Página Inicial</h2>
                     <p>
@@ -58,126 +52,165 @@
                     </p>
                 </div>
 
-                <div class="gap-81px">
+                <div class="gap-50px">
                     <div class="gap-27px">
-                        <h3>Página Inicial</h3>
-                        <div class="mc-text-howUse-content">
-                            <img fetchpriority="high" decoding="async" width="768" height="432"
-                                src="https://apmdsolucoes.social.mg.gov.br/wp-content/uploads/2026/05/capagtoATUALIZADA-768x432.png">
+                        <h4 class="line-break">Página Principal</h4>
 
+                        <div class="gap-27px">
                             <div class="gap-16px">
-                                <p>A interface conta com os seguintes recursos:</p>
-                                <p><a class="mc-text-underline">Botões da parte superior:</a></p>
-                                <p><a class="mc-text-weight-400">Botão “Histórico 2025”</a> - Direciona para a versão de
-                                    2025
-                                    do aplicativo. É muito utilizado no início do exercício para auxiliar no
-                                    planejamento e
-                                    na
-                                    consulta de objetos já executados no ano anterior.</p>
-                                <p><a class="mc-text-weight-400">Botão “Versão xxxx.x.x.x”</a> - Abre uma página no
-                                    SharePoint
-                                    contendo o histórico de versões do aplicativo.</p>
-                                <p><a class="mc-text-weight-400">Botão “Configurações”</a> - Abre a tela de preferências
-                                    do
-                                    usuário.</p>
-                                <p><a class="mc-text-weight-400">Botão “Parâmetros"</a> - Abre a tela Parâmetros.</p>
-                                </p>
+                                <!-- <h5>...</h5> -->
+
+                                <div class="mc-text-howUse-content gap-27px">
+                                    <img fetchpriority="high" decoding="async" width="768" height="432"
+                                        src="https://apmdsolucoes.social.mg.gov.br/wp-content/uploads/2026/05/capagtoATUALIZADA-768x432.png">
+
+                                    <div class="gap-16px">
+                                        <p>A interface conta com os seguintes recursos:</p>
+                                        <p><a class="mc-text-underline">Botões da parte superior:</a></p>
+                                        <p><b>Botão “Histórico 2025”</b> - Direciona para a
+                                            versão de
+                                            2025
+                                            do aplicativo. É muito utilizado no início do exercício para auxiliar no
+                                            planejamento e
+                                            na
+                                            consulta de objetos já executados no ano anterior.</p>
+                                        <p><b>Botão “Versão xxxx.x.x.x”</b> - Abre uma página
+                                            no
+                                            SharePoint
+                                            contendo o histórico de versões do aplicativo.</p>
+                                        <p><b>Botão “Configurações”</b> - Abre a tela de
+                                            preferências
+                                            do
+                                            usuário.</p>
+                                        <p><b>Botão “Parâmetros"</b> - Abre a tela
+                                            Parâmetros.</p>
+                                        </p>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
 
                     <div class="gap-27px">
-                        <h3>Preferências do Usuário</h3>
-                        <div class="mc-text-howUse-content">
-                            <img decoding="async" width="768" height="431"
-                                src="https://apmdsolucoes.social.mg.gov.br/wp-content/uploads/2026/05/configusu-768x431.png"
-                                class="attachment-medium_large size-medium_large wp-image-917" alt="">
+                        <h4 class="line-break">Preferências do Usuário</h4>
 
+                        <div class="gap-27px">
                             <div class="gap-16px">
-                                <p>
-                                    A página de preferências segue o mesmo padrão visual das demais páginas do
-                                    aplicativo.
-                                </p>
-                                <p>Nela, é possível:</p>
-                                <ul>
-                                    <li>- Selecionar a cor de fundo do menu;</li>
-                                    <li>- Alterar a cor do texto entre branco e preto;</li>
-                                    <li>- Salvar as alterações realizadas.</li>
-                                </ul>
+                                <!-- <h5>...</h5> -->
+
+                                <div class="mc-text-howUse-content gap-27px">
+                                    <img decoding="async" width="768" height="431"
+                                        src="https://apmdsolucoes.social.mg.gov.br/wp-content/uploads/2026/05/configusu-768x431.png"
+                                        class="attachment-medium_large size-medium_large wp-image-917" alt="">
+
+                                    <div class="gap-16px">
+                                        <p>
+                                            A página de preferências segue o mesmo padrão visual das demais páginas do
+                                            aplicativo.
+                                        </p>
+                                        <p>Nela, é possível:</p>
+                                        <ul>
+                                            <li>- Selecionar a cor de fundo do menu;</li>
+                                            <li>- Alterar a cor do texto entre branco e preto;</li>
+                                            <li>- Salvar as alterações realizadas.</li>
+                                        </ul>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
 
                     <div class="gap-27px">
-                        <h3>Parâmetros</h3>
-                        <div class="mc-text-howUse-content">
-                            <img loading="lazy" decoding="async" width="768" height="433"
-                                src="https://apmdsolucoes.social.mg.gov.br/wp-content/uploads/2026/05/paramt-1-768x433.png"
-                                class="attachment-medium_large size-medium_large wp-image-1731" alt="">
+                        <h4 class="line-break">Parâmetros</h4>
 
+                        <div class="gap-27px">
                             <div class="gap-16px">
-                                <p>A página de parâmetros é utilizada para controle de variáveis do aplicativo.</p>
-                                <p>Nela, é possível visualizar, adicionar e remover opções relacionadas a:</p>
-                                <ul>
-                                    <li>- Unidades Administrativas;</li>
-                                    <li>- Ações;</li>
-                                    <li>- Acompanhamento e classificação.</li>
-                                </ul>
-                                <p>Também existe a possibilidade de ocultar a caixa de seleção da coluna <a
-                                        class="mc-text-weight-400">Acompanhamento e classificação</a>.</p>
+                                <!-- <h5>...</h5> -->
+
+                                <div class="mc-text-howUse-content gap-27px">
+                                    <img loading="lazy" decoding="async" width="768" height="433"
+                                        src="https://apmdsolucoes.social.mg.gov.br/wp-content/uploads/2026/05/paramt-1-768x433.png"
+                                        class="attachment-medium_large size-medium_large wp-image-1731" alt="">
+
+                                    <div class="gap-16px">
+                                        <p>A página de parâmetros é utilizada para controle de variáveis do aplicativo.
+                                        </p>
+                                        <p>Nela, é possível visualizar, adicionar e remover opções relacionadas a:</p>
+                                        <ul>
+                                            <li>- Unidades Administrativas;</li>
+                                            <li>- Ações;</li>
+                                            <li>- Acompanhamento e classificação.</li>
+                                        </ul>
+                                        <p>Também existe a possibilidade de ocultar a caixa de seleção da coluna
+                                            <b>Acompanhamento e classificação</b>.
+                                        </p>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
+                </div>
 
-                    <div class="line-break"></div>
+                <div class="gap-27px">
+                    <h4 class="line-break">Acesso às Páginas</h4>
 
                     <div class="gap-27px">
-                        <h3>Acesso às páginas</h3>
                         <div class="gap-16px">
-                            <p>A página inicial também permite acesso às principais funcionalidades do aplicativo:</p>
-                            <ul>
-                                <li><a class="mc-text-weight-400">Programação</a> – Controle geral da programação
-                                    orçamentária da SEDESE.</li>
-                                <li><a class="mc-text-weight-400">Demandas Orçamentárias</a> – Controle de pleitos
-                                    orçamentários.</li>
-                                <li><a class="mc-text-weight-400">Controle de DDO</a> – Geração de novas DDOs e controle
-                                    dos documentos emitidos.</li>
-                                <li><a class="mc-text-weight-400">Cotas Orçamentárias</a> – Análise, solicitação e
-                                    aprovação de cotas.</li>
-                                <li><a class="mc-text-weight-400">Transferências</a> – Remanejamentos de crédito
-                                    orçamentário. Nas próximas unidades, cada uma dessas páginas será detalhada
-                                    individualmente.</li>
-                            </ul>
+
+                            <div class="mc-text-howUse-content gap-27px">
+                                <div class="gap-16px">
+                                    <p>A página inicial também permite acesso às principais funcionalidades do
+                                        aplicativo:</p>
+                                    <ul>
+                                        <li><b>Programação</b> – Controle geral da programação
+                                            orçamentária da SEDESE.</li>
+                                        <li><b>Demandas Orçamentárias</b> – Controle de pleitos
+                                            orçamentários.</li>
+                                        <li><b>Controle de DDO</b> – Geração de novas DDOs e controle
+                                            dos documentos emitidos.</li>
+                                        <li><b>Cotas Orçamentárias</b> – Análise, solicitação e
+                                            aprovação de cotas.</li>
+                                        <li><b>Transferências</b> – Remanejamentos de crédito
+                                            orçamentário. Nas próximas unidades, cada uma dessas páginas será detalhada
+                                            individualmente.</li>
+                                    </ul>
+                                </div>
+                            </div>
+
                         </div>
                     </div>
                 </div>
-            </div>
 
-            <div class="mc-btn-flex">
-                <div class="mc-btn-flex-gap mc-btn-flex-justify">
-                    <a href="./howUseUnity1.html">
-                        <button type="button" class="btn btn-last-page">
-                            Unidade anterior
-                        </button>
-                    </a>
-                </div>
+            </section>
 
-                <div class="mc-btn-flex-gap">
-                    <a href="./howUseUnity3.html">
-                        <button type="button" class="btn btn-next-page">
-                            Próxima unidade
-                        </button>
-                    </a>
+            <section>
+                <div class="mc-btn-flex">
+                    <div class="mc-btn-flex-gap mc-btn-flex-justify">
+                        <a href="./howUse.html">
+                            <button type="button" class="btn btn-last-page">
+                                Unidade anterior
+                            </button>
+                        </a>
+                    </div>
+
+                    <div class="mc-btn-flex-gap">
+                        <a href="./howUseUnity3.html">
+                            <button type="button" class="btn btn-next-page">
+                                Próxima unidade
+                            </button>
+                        </a>
+                    </div>
                 </div>
-            </div>
-        </section>
+            </section>
+        </article>
     </main>
 
     <div id="foot_content"></div>
 
     <script type="text/javascript">
-        $("#head_content").load("/MockUp-APMD/src/public/assets/php/headernav.html");
-        $("#foot_content").load("/MockUp-APMD/src/public/assets/php/footer.html");
+        $("#head_content").load("/src/public/assets/php/headernav.html");
+        $("#foot_content").load("/src/public/assets/php/footer.html");
+        $("#outOfOrder_content").load("/src/public/assets/php/outOfOrder.html");
     </script>
 </body>
 

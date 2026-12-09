@@ -87,7 +87,7 @@ class CmpLoading extends HTMLElement {
     const randomImage =
       theme.images[Math.floor(Math.random() * theme.images.length)];
 
-    const imagePath = `/MockUp-APMD/src/public/assets/img/cmpLoading/${randomImage}`;
+    const imagePath = `/src/public/assets/img/cmpLoading/${randomImage}`;
 
     this.shadowRoot.innerHTML = `
       <style>

@@ -17,10 +17,12 @@
     <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@100..900&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="/MockUp-APMD/src/public/assets/css/global.css" media="all">
-    <link rel="stylesheet" href="/MockUp-APMD/src/public/assets/css/headernav.css" media="all">
-    <link rel="stylesheet" href="/MockUp-APMD/src/public/assets/css/footer.css" media="all">
-    <link rel="stylesheet" href="/MockUp-APMD/src/public/assets/css/outOfOrder.css" media="all">
+    <link rel="stylesheet" href="/src/public/assets/css/global.css" media="all">
+    <link rel="stylesheet" href="/src/public/assets/css/headernav.css" media="all">
+    <link rel="stylesheet" href="/src/public/assets/css/footer.css" media="all">
+    <link rel="stylesheet" href="/src/public/assets/css/outOfOrder.css" media="all">
+
+    <script src="/src/public/assets/js/howUse.js" defer></script>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/4.1.0/jquery.min.js"
         integrity="sha512-LAwtVcZXPhBWVFQr9JK27ozsjKIZWJ6Y811gxInOV82L55pvK12upCcTye8dhlVJ5iIllnd4LO0zq9Ue80vxbQ=="
@@ -30,673 +32,847 @@
 <body>
     <div id="head_content"></div>
 
-    <main>
-        <section class="main_content gap-81px">
-            <div class="gap-27px">
+    <main class="main_content">
+        <article class="gap-81px">
+            <section class="gap-27px">
                 <div>
                     <h1>Gestão Orçamentária</h1>
                     <h2>Como Usar</h2>
                 </div>
 
-                <div class="mc-howUse-nav">
-                    <a href="./howUseUnity1.html">Unidade 1</a>
-                    <a href="./howUseUnity2.html">Unidade 2</a>
-                    <a href="./howUseUnity3.html" class="active">Unidade 3</a>
-                    <a href="./howUseUnity4.html">Unidade 4</a>
-                    <a href="./howUseUnity5.html">Unidade 5</a>
-                    <a href="./howUseUnity6.html">Unidade 6</a>
-                    <a href="./howUseUnity7.html">Unidade 7</a>
+                <mc-unity-nav value="2"></mc-unity-nav>
+            </section>
+
+            <section class="gap-50px">
+                <div class="gap-27px">
+                    <h2>Unidade 3 – Programação Controle</h2>
+                    <p>
+                        A página Programação Controle tem como objetivo realizar o controle geral da programação
+                        orçamentária da SEDESE.
+                    </p>
                 </div>
-            </div>
 
-            <div class="gap-50px">
-                <h2>Unidade 3 - Programação Controle</h2>
-
-                <div id="outOfOrder_content"></div>
-
-                <!--
-                    <div class="gap-50px">
-                        <div class="gap-27px">
-                            <h3>Página principal</h3>
-                            <div class="mc-text-howUse-content">
-                                <img fetchpriority="high" decoding="async" width="768" height="428"
-                                    src="https://apmdsolucoes.social.mg.gov.br/wp-content/uploads/2026/05/pc-1-768x428.png">
-
-                                <div class="gap-27px">
-                                    <p>
-                                        A página <a class="mc-text-weight-400">Programação Controle</a> tem como objetivo
-                                        realizar o controle geral da programação orçamentária da SEDESE.
-                                    </p>
-                                    <p>
-                                        A interface é composta por diferentes áreas e funcionalidades que auxiliam no
-                                        gerenciamento das informações orçamentárias.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
+                <div class="gap-50px">
+                    <div class="gap-27px">
+                        <h4 class="line-break">Página Principal</h4>
 
                         <div class="gap-27px">
-                            <h3>Menu lateral</h3>
-                            <div class="mc-text-howUse-content">
-                                <div class="gap-27px">
-                                    <p>O menu lateral contém:</p>
-                                    <ul>
-                                        <li>
-                                            - Acesso à página Programação Controle, iniciando automaticamente na
-                                            visualização <a class="mc-text-weight-400">Objetos Programados</a>;
-                                        </li>
-                                        <li>
-                                            - Caminhos para as demais funcionalidades do aplicativo, como:
-                                            <ul class="mc-text-list-list">
-                                                <li>- Demandas Orçamentárias;</li>
-                                                <li>- Controle de DDOs;</li>
-                                                <li>- Cotas;</li>
-                                                <li>- Transferências;</li>
-                                            </ul>
-                                        </li>
-                                        <li>
-                                            - GIF personalizado de acordo com a época do ano (na imagem apresentada, a
-                                            temática é Copa do Mundo);
-                                        </li>
-                                        <li>- Botão de preferências do usuário;</li>
-                                        <li>- Botão de parâmetros, representado por uma engrenagem.</li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="gap-27px">
-                            <h3>Menu superior</h3>
-                            <div class="mc-text-howUse-content">
-                                <div class="gap-27px">
-                                    <p>
-                                        O menu superior contém o botão <a class="mc-text-weight-400">“Menu Inicial”</a>,
-                                        utilizado para retornar à página inicial do aplicativo.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="gap-27px">
-                            <h3>Filtros e pesquisa</h3>
-                            <div class="gap-27px">
-                                <p>
-                                    Na parte superior da tela, existem caixas de entrada e seleção que permitem realizar
-                                    pesquisas automáticas na lista de objetos conforme as informações inseridas. Também
-                                    existe o botão <a class="mc-text-weight-400">“Limpar”</a>, responsável por remover os
-                                    filtros preenchidos no menu de pesquisa.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="gap-27px">
-                            <h3>Botões superiores</h3>
-                            <div class="gap-27px">
-                                <p>A página possui dois botões principais:</p>
-                                <ul>
-                                    <li>
-                                        <a class="mc-text-weight-400">- Atualizar Informações</a> - representado por uma
-                                        seta, utilizado para atualizar os dados exibidos na tela.
-                                    </li>
-                                    <li>
-                                        <a class="mc-text-weight-400">- Adicionar Objeto à Programação</a> - representado
-                                        pelo símbolo de adição (+).
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <div class="gap-27px">
-                            <h3>Listagem de objetos programados</h3>
-                            <div class="gap-27px">
-                                <p>
-                                    Na área central da página, existe uma listagem contendo todos os objetos de despesa da
-                                    SEDESE. Para cada objeto, são exibidas as seguintes informações:
-                                </p>
-                                <ul>
-                                    <li>- Ação;</li>
-                                    <li>- GIFP;</li>
-                                    <li>- Elemento Item;</li>
-                                    <li>- Replanejamento;</li>
-                                    <li>- Cota Aprovada;</li>
-                                    <li>- Valor Liquidado.</li>
-                                </ul>
-                                <p>Cada objeto possui três botões:</p>
-                                <ul>
-                                    <li>- Programação;</li>
-                                    <li>- Detalhamento;</li>
-                                    <li>- Transformar em Demanda.</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <div class="gap-27px">
-                            <h3>Opções da galeria de objetos</h3>
-                            <div class="gap-27px">
-                                <p>Na parte lateral direita da tela, existem duas opções de visualização:</p>
-                                <ul>
-                                    <li>- <a class="mc-text-weight-400">Objetos Programados</a> (tela inicial);</li>
-                                    <li>- <a class="mc-text-weight-400">Solicitações de Objetos</a>.</li>
-                                </ul>
-                                <p>As funcionalidades dessas opções serão detalhadas nas próximas seções.</p>
-                            </div>
-                        </div>
-
-                        <div class="gap-27px">
-                            <h3>Opções de páginas dentro de Programação Controle</h3>
-                            <div class="gap-27px">
-                                <ul>
-                                    <li>
-                                        - <a class="mc-text-weight-400">Adicionar Objeto à Programação</a> – botão
-                                        localizado na parte superior, representado pelo símbolo de adição (+);
-                                    </li>
-                                    <li>
-                                        - <a class="mc-text-weight-400">Programação</a> – botão localizado na galeria
-                                        central dentro de cada objeto;
-                                    </li>
-                                    <li>
-                                        - <a class="mc-text-weight-400">Detalhamento</a> – botão localizado na galeria
-                                        central dentro de cada objeto;
-                                    </li>
-                                    <li>
-                                        - <a class="mc-text-weight-400">Transformar em Demanda</a> – botão localizado na
-                                        galeria central dentro de cada objeto;
-                                    </li>
-                                    <li>
-                                        - <a class="mc-text-weight-400">Solicitações de Objetos</a> – opção da galeria de
-                                        objetos localizado na parte lateral direita;
-                                    </li>
-                                    <li>
-                                        - <a class="mc-text-weight-400">Empenhos</a> – botão localizado na parte lateral
-                                        direita;
-                                    </li>
-                                    <li>
-                                        - <a class="mc-text-weight-400">Alterações</a> – botão localizado na parte lateral
-                                        direita;
-                                    </li>
-                                    <li>
-                                        - <a class="mc-text-weight-400">Solicitações</a> – botão localizado na parte lateral
-                                        direita.
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="line-break"></div>
-
-                    <div class="gap-50px">
-                        <div class="gap-27px">
-                            <h3>Adicionar Objeto à Programação</h3>
-                            <div class="mc-text-howUse-content">
-                                <img decoding="async" width="768" height="433"
-                                    src="https://apmdsolucoes.social.mg.gov.br/wp-content/uploads/2026/05/pc.add_-768x433.png">
-
-                                <div class="gap-27px">
-                                    <p>Ao clicar no botão de adicionar programação, a tela ao lado é aberta.</p>
-                                    <p>Essa tela contém:</p>
-                                    <ul>
-                                        <li>- Seta de retorno à página anterior, localizada no canto superior esquerdo;</li>
-                                        <li>- Caixas de entrada;</li>
-                                        <li>- Caixas de seleção;</li>
-                                        <li>- Botão <a class="mc-text-weight-400">Salvar</a>, localizado no canto inferior
-                                            direito.</li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="line-break"></div>
-
-                    <div class="gap-50px">
-                        <div class="gap-27px">
-                            <h3>Programação</h3>
-                            <div class="mc-text-howUse-content">
-                                <img decoding="async" width="768" height="433"
-                                    src="https://apmdsolucoes.social.mg.gov.br/wp-content/uploads/2026/05/pc.add_-768x433.png">
-
-                                <div class="gap-27px">
-                                    <p>Ao clicar no botão de adicionar <a class="mc-text-weight-400">Programação</a>, a tela
-                                        ao lado é aberta.</p>
-                                    <p>Essa página apresenta diferentes interações por meio de botões e caixas de entrada.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="gap-27px">
-                            <h3>Menu Superior</h3>
-                            <div class="mc-text-howUse-content">
-                                <img loading="lazy" decoding="async" width="768" height="429"
-                                    src="https://apmdsolucoes.social.mg.gov.br/wp-content/uploads/2026/05/pc.prog_-3-768x429.png">
-
-                                <div class="gap-27px">
-                                    <p>O menu superior contém:</p>
-                                    <ul>
-                                        <li>- Uma seta para atualizar as informações;</li>
-                                        <li>- Uma seta de retorno à página anterior.</li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="gap-27px">
-                            <h3>Botão Solicitar Transferência</h3>
-                            <div class="mc-text-howUse-content">
-                                <img loading="lazy" decoding="async" width="768" height="432"
-                                    src="https://apmdsolucoes.social.mg.gov.br/wp-content/uploads/2026/05/pc.alt_.alt_.trans_-2-768x432.png">
-
-                                <div class="gap-27px">
-                                    <p>A tela contém:</p>
-                                    <ul>
-                                        <li>- Caminho de navegação no menu superior;</li>
-                                        <li>- Caixas de pesquisa;</li>
-                                        <li>- Botão <a class="mc-text-weight-400">Limpar</a>;</li>
-                                        <li>- Lista de objetos com caixa de seleção individual;</li>
-                                        <li>- Área de itens selecionados;</li>
-                                        <li>- Botão de exclusão para desmarcar objetos.</li>
-                                    </ul>
-                                </div>
-                            </div>
-
-                            <div class="mc-text-howUse-content">
-                                <img loading="lazy" decoding="async" width="768" height="432"
-                                    src="https://apmdsolucoes.social.mg.gov.br/wp-content/uploads/2026/05/pc.alt_.alt_.trans_.sol_-2-768x432.png">
-
-                                <div class="gap-27px">
-                                    <p>
-                                        Na parte inferior direita, existe o botão <a class="mc-text-weight-400">Solicitar
-                                            Transferência</a>, que abre o seguinte pop-up ao lado.
-                                    </p>
-                                    <p>O pop-up apresenta:</p>
-                                    <ul>
-                                        <li>- Caixas de seleção para escolha do tipo de operação: Limite, Cota e Crédito;
-                                        </li>
-                                        <li>- Cotas selecionadas;</li>
-                                        <li>- Botão para remover cotas;</li>
-                                        <li>- Botão <a class="mc-text-weight-400">Confirmar</a> para concluir a solicitação.
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="gap-27px">
-                            <h3>Botões Detalhamento e Alterações</h3>
-                            <div class="mc-text-howUse-content">
-                                <div class="gap-27px">
-                                    <p>
-                                        Na parte superior esquerda, existem os botões <a
-                                            class="mc-text-weight-400">Detalhamento</a>, que abre uma página detalhamento, e
-                                        <a class="mc-text-weight-400">Alterações</a>, que não está habilitado para essa
-                                        tela.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="gap-27px">
-                            <h3>Tabela P/R/E/L</h3>
-                            <div class="mc-text-howUse-content">
-                                <div class="gap-27px">
-                                    <p>
-                                        A tabela central apresenta os valores mensais relacionados à programação
-                                        orçamentária. Ela é composta por quatro linhas:
-                                    </p>
+                            <div class="gap-16px">
+                                <div class="mc-text-howUse-content gap-27px">
+                                    <img fetchpriority="high" decoding="async" alt=""
+                                        src="https://apmdsolucoes.social.mg.gov.br/wp-content/uploads/2026/05/pc-1-768x428.png">
 
                                     <div class="gap-27px">
+                                        <div class="gap-16px">
+                                            <p>A interface é composta por diferentes áreas e funcionalidades que
+                                                auxiliam no
+                                                gerenciamento das informações orçamentárias.</p>
+                                        </div>
+
+                                        <div class="gap-16px">
+                                            <h5>Menu Lateral</h5>
+
+                                            <p>O menu lateral contém:</p>
+                                            <ul>
+                                                <li>Acesso à página Programação Controle, iniciando automaticamente na
+                                                    visualização
+                                                    <b>Objetos Programados</b>;
+                                                </li>
+                                                <li>Caminhos para as demais funcionalidades do aplicativo, como:
+                                                    <ul>
+                                                        <li>Demandas Orçamentárias;</li>
+                                                        <li>Controle de DDOs;</li>
+                                                        <li>Cotas;</li>
+                                                        <li>Transferências;</li>
+                                                    </ul>
+                                                </li>
+                                                <li>GIF personalizado de acordo com a época do ano (na imagem
+                                                    apresentada, a
+                                                    temática é Copa do Mundo);</li>
+                                                <li>Botão de preferências do usuário;</li>
+                                                <li>Botão de parâmetros, representado por uma engrenagem.</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="gap-16px">
+                                <h5>Menu Superior</h5>
+
+                                <div class="mc-text-howUse-content gap-27px">
+                                    <div class="gap-16px">
+                                        <p>O menu superior contém o botão <b>“Menu Inicial”</b>, utilizado para retornar
+                                            à página inicial do aplicativo.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="gap-16px">
+                                <h5>Filtros e Pesquisa</h5>
+
+                                <div class="mc-text-howUse-content gap-27px">
+                                    <div class="gap-16px">
+                                        <p>Na parte superior da tela, existem caixas de entrada e seleção que permitem
+                                            realizar pesquisas automáticas na lista de objetos conforme as informações
+                                            inseridas. Também existe o botão <b>“Limpar”</b>, responsável por remover os
+                                            filtros preenchidos no menu de pesquisa.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="gap-16px">
+                                <h5>Botões Superiores</h5>
+
+                                <div class="mc-text-howUse-content gap-27px">
+                                    <div class="gap-16px">
+                                        <p>A página possui dois botões principais:</p>
                                         <ul>
-                                            <li>
-                                                <h3>P - Planejado</h3>
-                                            </li>
-                                            <li>
-                                                Linha preenchida após a publicação do Decreto de Programação Orçamentária,
-                                                responsável por delimitar os limites orçamentários do Estado. Representa o
-                                                planejamento inicial e fica bloqueada para edição após esse processo.
-                                            </li>
+                                            <li><b>Atualizar Informações</b> – representado por uma seta, utilizado para
+                                                atualizar os dados exibidos na tela.</li>
+                                            <li><b>Adicionar Objeto à Programação</b> – representado pelo símbolo de
+                                                adição (+).</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="gap-16px">
+                                <h5>Listagem de Objetos Programados</h5>
+
+                                <div class="mc-text-howUse-content gap-27px">
+                                    <div class="gap-16px">
+                                        <p>Na área central da página, existe uma listagem contendo todos os objetos de
+                                            despesa da SEDESE. Para cada objeto, são exibidas as seguintes informações:
+                                        </p>
+                                        <ul>
+                                            <li>Ação;</li>
+                                            <li>GIFP;</li>
+                                            <li>Elemento Item;</li>
+                                            <li>Replanejamento;</li>
+                                            <li>Cota Aprovada;</li>
+                                            <li>Valor Liquidado.</li>
                                         </ul>
 
+                                        <p>Cada objeto possui três botões:</p>
                                         <ul>
-                                            <li>
-                                                <h3>R - Replanejado</h3>
-                                            </li>
-                                            <li>
-                                                Representa replanejamentos eventuais, seja de prazo ou de valores. O valor
-                                                exibido em <a class="mc-text-weight-400">Replanejado</a>, na parte superior
-                                                da tela, considera:
-                                                <ul class="mc-text-list-list">
-                                                    <li>- A soma da linha P, quando a linha R estiver vazia;</li>
-                                                    <li>- Ou a soma da linha R, quando ela estiver preenchida.</li>
+                                            <li>Programação;</li>
+                                            <li>Detalhamento;</li>
+                                            <li>Transformar em Demanda.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="gap-16px">
+                                <h5>Objetos da Galeria de Objetos</h5>
+
+                                <div class="mc-text-howUse-content gap-27px">
+                                    <div class="gap-16px">
+                                        <p>Na parte lateral direita da tela, existem duas opções de visualização:</p>
+                                        <ul>
+                                            <li><b>Objetos Programados</b> (tela inicial);</li>
+                                            <li><b>Solicitações de Objetos</b>.</li>
+                                        </ul>
+                                        <p>As funcionalidades dessas opções serão detalhadas nas próximas seções.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="gap-16px">
+                                <h5>Opções de páginas dentro de Programação Controle</h5>
+
+                                <div class="mc-text-howUse-content gap-27px">
+
+                                    <div class="gap-16px">
+                                        <ul>
+                                            <li><b>Adicionar Objeto à Programação</b> – botão localizado na parte
+                                                superior,
+                                                representado pelo símbolo de adição (+);</li>
+                                            <li><b>Programação</b> – botão localizado na galeria central dentro de cada
+                                                objeto;</li>
+                                            <li><b>Detalhamento</b> – botão localizado na galeria central dentro de cada
+                                                objeto;</li>
+                                            <li><b>Transformar em Demanda</b> – botão localizado na galeria central
+                                                dentro de cada
+                                                objeto;</li>
+                                            <li><b>Solicitações de Objetos</b> – opção da galeria de objetos localizado
+                                                na parte
+                                                lateral direita;</li>
+                                            <li><b>Empenhos</b> – botão localizado na parte lateral direita;</li>
+                                            <li><b>Alterações</b> – botão localizado na parte lateral direita;</li>
+                                            <li><b>Solicitações</b> – botão localizado na parte lateral direita.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="gap-27px">
+                        <h4 class="line-break">Adicionar Objeto à Programação</h4>
+
+                        <div class="gap-27px">
+                            <div class="gap-16px">
+                                <div class="mc-text-howUse-content gap-27px">
+                                    <img decoding="async" alt="" height="433"
+                                        src="https://apmdsolucoes.social.mg.gov.br/wp-content/uploads/2026/05/pc.add_-768x433.png">
+
+                                    <div class="gap-16px">
+                                        <p>Ao clicar no botão de adicionar programação, a seguinte tela ao lado é
+                                            aberta:</p>
+                                        <p>Essa tela contém:</p>
+                                        <ul>
+                                            <li>Seta de retorno à página anterior, localizada no canto superior
+                                                esquerdo;</li>
+                                            <li>Caixas de entrada;</li>
+                                            <li>Caixas de seleção;</li>
+                                            <li>Botão <b>Salvar</b>, localizado no canto inferior direito.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gap-27px">
+                        <h4 class="line-break">Programação</h4>
+
+                        <div class="gap-27px">
+                            <div class="gap-16px">
+                                <div class="mc-text-howUse-content gap-27px">
+                                    <img loading="lazy" decoding="async" alt=""
+                                        src="https://apmdsolucoes.social.mg.gov.br/wp-content/uploads/2026/05/pc.prog_-3-768x429.png">
+
+                                    <div class="gap-27px">
+                                        <div class="gap-16px">
+                                            <p>Ao clicar no botão <b>Programação</b> de um objeto, a seguinte tela ao
+                                                lado é
+                                                aberta.</p>
+                                            <p>Essa página apresenta diferentes interações por meio de botões e caixas
+                                                de
+                                                entrada.</p>
+                                        </div>
+
+                                        <div class="gap-16px">
+                                            <h5>Menu Superior</h5>
+
+                                            <div class="mc-text-howUse-content gap-27px">
+                                                <div class="gap-16px">
+                                                    <p>O menu superior contém:</p>
+                                                    <ul>
+                                                        <li>Uma seta para atualizar as informações;</li>
+                                                        <li>Uma seta de retorno à página anterior.</li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="gap-16px">
+                                <h5>Botão Solicitar Transferência</h5>
+
+                                <div class="mc-text-howUse-content gap-27px">
+                                    <img loading="lazy" decoding="async" alt=""
+                                        src="https://apmdsolucoes.social.mg.gov.br/wp-content/uploads/2026/05/pc.alt_.alt_.trans_-2-768x432.png">
+
+                                    <div class="gap-16px">
+                                        <p>O botão ao lado de <b>Cota Aprovada</b> permite realizar remanejamento de
+                                            cotas
+                                            entre objetos. Esse botão é exibido apenas quando há uma cota aprovada para
+                                            o determinado objeto. Ao clicar nele, é aberta a tela Solicitar
+                                            Transferência dentro da página Transferências.</p>
+                                        <p>A tela contém:</p>
+                                        <ul>
+                                            <li>Caminho de navegação no menu superior;</li>
+                                            <li>Caixas de pesquisa;</li>
+                                            <li>Botão <b>Limpar</b>;</li>
+                                            <li>Lista de objetos com caixa de seleção individual;</li>
+                                            <li>Área de itens selecionados;</li>
+                                            <li>Botão de exclusão para desmarcar objetos.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="mc-text-howUse-content gap-27px">
+                                    <img loading="lazy" decoding="async" alt=""
+                                        src="https://apmdsolucoes.social.mg.gov.br/wp-content/uploads/2026/05/pc.alt_.alt_.trans_.sol_-2-768x432.png">
+
+                                    <div class="gap-16px">
+                                        <p>Na parte inferior direita, existe o botão <b>Solicitar Transferência</b>, que
+                                            abre o
+                                            seguinte pop-up ao lado:</p>
+                                        <p>O pop-up apresenta:</p>
+                                        <ul>
+                                            <li>Caixas de seleção para escolha do tipo de operação: Limite, Cota e
+                                                Crédito;</li>
+                                            <li>Cotas selecionadas;</li>
+                                            <li>Botão para remover cotas;</li>
+                                            <li>Botão <b>Confirmar</b> para concluir a solicitação.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="gap-16px">
+                                <h5>Botão Detalhamento e Alterações</h5>
+
+                                <div class="mc-text-howUse-content gap-27px">
+                                    <div class="gap-16px">
+                                        <p>Na parte superior esquerda, existem os botões <b>Detalhamento</b>, que abre
+                                            uma página detalhamento, e <b>Alterações</b>, que não está habilitado para
+                                            essa tela.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="gap-16px">
+                                <h5>Tabela P/R/E/L</h5>
+
+                                <div class="mc-text-howUse-content gap-27px">
+                                    <div class="gap-27px">
+                                        <p>A tabela central apresenta os valores mensais relacionados à programação
+                                            orçamentária. Ela é composta por quatro linhas:</p>
+
+                                        <div class="gap-16px">
+                                            <h3>P – Planejado</h3>
+                                            <div class="gap-16px">
+                                                <p>Linha preenchida após a publicação do Decreto de Programação
+                                                    Orçamentária, responsável por delimitar os limites orçamentários do
+                                                    Estado. Representa o planejamento inicial e fica bloqueada para
+                                                    edição
+                                                    após esse processo.</p>
+                                            </div>
+                                        </div>
+
+                                        <div class="gap-16px">
+                                            <h3>R – Replanejado</h3>
+                                            <div class="gap-16px">
+                                                <p>Representa replanejamentos eventuais, seja de prazo ou de valores. O
+                                                    valor exibido em <b>Replanejado</b>, na parte superior da tela,
+                                                    considera:
+                                                </p>
+                                                <ul>
+                                                    <li>A soma da linha P, quando a linha R estiver vazia;</li>
+                                                    <li>Ou a soma da linha R, quando ela estiver preenchida.</li>
                                                 </ul>
-                                                É comum que, após o encerramento do mês correspondente, os valores sejam
-                                                atualizados para corresponder à linha L.
-                                            </li>
-                                        </ul>
+                                                <p>É comum que, após o encerramento do mês correspondente, os valores
+                                                    sejam
+                                                    atualizados para corresponder à linha L.</p>
+                                            </div>
+                                        </div>
 
-                                        <ul>
-                                            <li>
-                                                <h3>E - Empenhado</h3>
-                                            </li>
-                                            <li>
-                                                No ciclo de execução da despesa, o empenho representa o primeiro estágio da
-                                                execução orçamentária. Corresponde à intenção formal de execução do gasto,
-                                                mediante assinatura do ordenador.
-                                            </li>
-                                        </ul>
+                                        <div class="gap-16px">
+                                            <h3>E – Empenhado</h3>
+                                            <div class="gap-16px">
+                                                <p>No ciclo de execução da despesa, o empenho representa o primeiro
+                                                    estágio da execução orçamentária. Corresponde à intenção formal de
+                                                    execução do gasto, mediante assinatura do ordenador.</p>
+                                            </div>
+                                        </div>
 
+                                        <div class="gap-16px">
+                                            <h3>L – Liquidado</h3>
+                                            <div class="gap-16px">
+                                                <p>Representa o último estágio orçamentário da execução da despesa,
+                                                    quando o valor fica disponível para pagamento efetivo.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="gap-16px">
+                                <h5>Reset e Salvar</h5>
+
+                                <div class="mc-text-howUse-content gap-27px">
+                                    <div class="gap-16px">
+                                        <p>Abaixo da tabela, existem dois botões:</p>
                                         <ul>
-                                            <li>
-                                                <h3>L - Liquidado</h3>
-                                            </li>
-                                            <li>
-                                                Representa o último estágio orçamentário da execução da despesa, quando o
-                                                valor fica disponível para pagamento efetivo.
-                                            </li>
+                                            <li><b>Reset</b> - remove informações inseridas e não salvas, principalmente
+                                                na linha R;</li>
+                                            <li><b>Salvar</b> - salva as alterações realizadas.</li>
                                         </ul>
                                     </div>
                                 </div>
                             </div>
-                        </div>
 
-                        <div class="gap-27px">
-                            <h3>Reset e Salvar</h3>
-                            <div class="mc-text-howUse-content">
-                                <div class="gap-27px">
-                                    <p>Abaixo da tabela, existem dois botões:</p>
-                                    <ul>
-                                        <li>- <a class="mc-text-weight-400">Reset</a> - remove informações inseridas e não
-                                            salvas, principalmente na linha R;</li>
-                                        <li>- <a class="mc-text-weight-400">Salvart</a> - salva as alterações realizadas.
-                                        </li>
-                                    </ul>
+                            <div class="gap-16px">
+                                <h5>Observações</h5>
+
+                                <div class="mc-text-howUse-content gap-27px">
+                                    <div class="gap-16px">
+                                        <p>Na parte inferior da tela, existe o quadro <b>Observações</b>. Esse quadro
+                                            possui:</p>
+                                        <ul>
+                                            <li>Botão para alterar a visualização das observações, representado pela
+                                                dupla seta, possibilitando visualizar os registros tanto da APMD, quanto
+                                                das áreas finalísticas;</li>
+                                            <li>Botão com símbolo de lixeira para excluir observações;</li>
+                                            <li>Caixa de entrada de texto para inserção de observações;</li>
+                                            <li>Botão de envio da mensagem.</li>
+                                        </ul>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
 
-                        <div class="gap-27px">
-                            <h3>Observações</h3>
-                            <div class="mc-text-howUse-content">
-                                <div class="gap-27px">
-                                    <p>Na parte inferior da tela, existe o quadro <a
-                                            class="mc-text-weight-400">Observações</a>. Esse quadro possui:</p>
-                                    <ul>
-                                        <li>
-                                            - Botão para alterar a visualização das observações, representado pela dupla
-                                            seta, possibilitando visualizar os registros tanto da APMD, quanto das áreas
-                                            finalísticas;
-                                        </li>
-                                        <li>
-                                            - Botão com símbolo de lixeira para excluir observações;
-                                        </li>
-                                        <li>
-                                            - Caixa de entrada de texto para inserção de observações;
-                                        </li>
-                                        <li>
-                                            - Botão de envio da mensagem.
-                                        </li>
-                                    </ul>
+                            <div class="gap-16px">
+                                <h5>Solicitações Área</h5>
+
+                                <div class="mc-text-howUse-content gap-27px">
+                                    <div class="gap-16px">
+                                        <p>Ao lado do quadro Observações, existe o quadro <b>Solicitações Área</b>. Esse
+                                            quadro contém:</p>
+                                        <ul>
+                                            <li>Botão para ocultar as solicitações;</li>
+                                            <li>Opção de habilitar <b>Tarefas APMD</b>;</li>
+                                            <li>Botão <b>Criar tarefa</b>.</li>
+                                        </ul>
+                                    </div>
                                 </div>
                             </div>
+
                         </div>
                     </div>
 
-                    <div class="line-break"></div>
+                    <div class="gap-27px">
+                        <h4 class="line-break">Detalhamento</h4>
 
-                    <div class="gap-50px">
                         <div class="gap-27px">
-                            <h3>Detalhamento</h3>
-                            <div class="mc-text-howUse-content">
-                                <img loading="lazy" decoding="async" width="768" height="427"
-                                    src="https://apmdsolucoes.social.mg.gov.br/wp-content/uploads/2026/05/pc.deta_-2-768x427.png">
+                            <div class="gap-16px">
+                                <div class="mc-text-howUse-content gap-27px">
+                                    <img loading="lazy" decoding="async" alt=""
+                                        src="https://apmdsolucoes.social.mg.gov.br/wp-content/uploads/2026/05/pc.deta_-2-768x427.png">
 
-                                <div class="gap-27px">
-                                    <p>A tela de detalhamento reúne todas as informações orçamentárias e de controle do
-                                        objeto selecionado.</p>
                                     <div class="gap-27px">
-                                        <h3>Informações do objeto</h3>
-                                        <ul>
-                                            <li class="mc-text-underline">A tela apresenta:</li>
-                                            <ul class="mc-text-list-list">
-                                                <li>- Caixas de entrada de texto;</li>
-                                                <li>- Caixas de seleção;</li>
-                                                <li>- Informações orçamentárias e de controle do objeto.</li>
-                                            </ul>
+                                        <p>A tela de detalhamento reúne todas as informações orçamentárias e de controle
+                                            do objeto selecionado.</p>
 
-                                            <li class="mc-text-underline">Também existem:</li>
-                                            <ul class="mc-text-list-list">
-                                                <li>- Seta de retorno à página anterior;</li>
-                                                <li>- Seta para atualização das informações.</li>
+                                        <div class="gap-16px">
+                                            <h5>Informações do Objeto​</h5>
+
+                                            <div class="gap-16px">
+                                                <p>A tela apresenta:</p>
+                                                <ul>
+                                                    <li>Caixas de entrada de texto;</li>
+                                                    <li>Caixas de seleção;</li>
+                                                    <li>Informações orçamentárias e de controle do objeto.</li>
+                                                </ul>
+                                                <p>Também existem:</p>
+                                                <ul>
+                                                    <li>Seta de retorno à página anterior;</li>
+                                                    <li>Seta para atualização das informações.</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="gap-16px">
+                                <h5>Botão Empenho</h5>
+
+                                <div class="mc-text-howUse-content gap-27px">
+                                    <img loading="lazy" decoding="async" alt=""
+                                        src="https://apmdsolucoes.social.mg.gov.br/wp-content/uploads/2026/05/pc.deta_.emp_-2-768x430.png">
+
+                                    <div class="gap-27px">
+                                        <div class="gap-16px">
+                                            <p>A tela contém o botão <b>Empenhos</b>, que abre o seguinte pop-up ao
+                                                lado:</p>
+                                            <p>O pop-up apresenta:</p>
+                                            <ul>
+                                                <li>Lista de empenhos disponíveis;</li>
+                                                <li>Caixas de seleção para cada empenho;</li>
+                                                <li>Botão <b>Todos</b>, utilizado para selecionar todos os empenhos
+                                                    disponíveis;</li>
+                                                <li>Botão para salvar alterações;</li>
+                                                <li>Botão <b>Fechar</b> para retornar à página de detalhamento.</li>
                                             </ul>
-                                        </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="gap-16px">
+                                <h5>Botão Excluir</h5>
+
+                                <div class="mc-text-howUse-content gap-27px">
+                                    <img loading="lazy" decoding="async" alt=""
+                                        src="https://apmdsolucoes.social.mg.gov.br/wp-content/uploads/2026/05/pc.deta_.exc_-3-768x430.png">
+
+                                    <div class="gap-27px">
+                                        <div class="gap-16px">
+                                            <p>Na parte inferior da tela, existe o botão <b>Excluir</b>, responsável por
+                                                abrir um pop-up de confirmação de exclusão do objeto.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="gap-16px">
+                                <h5>Botão Histórico</h5>
+
+                                <div class="mc-text-howUse-content gap-27px">
+                                    <div class="gap-27px">
+                                        <div class="gap-16px">
+                                            <p>O botão <b>Histórico</b> redireciona para o SharePoint, exibindo o
+                                                histórico de modificações realizadas no objeto.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="gap-16px">
+                                <h5>Botão Programação​</h5>
+
+                                <div class="mc-text-howUse-content gap-27px">
+                                    <div class="gap-27px">
+                                        <div class="gap-16px">
+                                            <p>O botão <b>Programação</b> retorna à tela de programação do objeto.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="gap-16px">
+                                <h5>Botão Salvar</h5>
+
+                                <div class="mc-text-howUse-content gap-27px">
+                                    <div class="gap-27px">
+                                        <div class="gap-16px">
+                                            <p>O botão <b>Salvar</b> registra as informações inseridas ou alteradas na
+                                                tela.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="gap-27px">
+                        <h4 class="line-break">Transformar em Demanda</h4>
+
+                        <div class="gap-27px">
+                            <div class="gap-16px">
+                                <div class="mc-text-howUse-content gap-27px">
+                                    <img loading="lazy" decoding="async" alt=""
+                                        src="https://apmdsolucoes.social.mg.gov.br/wp-content/uploads/2026/05/pc.transDO-2-768x433.png">
+
+                                    <div class="gap-27px">
+                                        <div class="gap-16px">
+                                            <p>O botão <b>Transformar em Demanda</b> está disponível na página principal
+                                                da Programação Controle, junto aos demais botões de interação dos
+                                                objetos programados.</p>
+                                            <p>Essa funcionalidade permite redirecionar um objeto previsto na
+                                                programação para a aba de demandas do aplicativo.</p>
+                                            <p>Ao clicar no botão, é exibido o pop-up de confirmação ao lado.</p>
+                                        </div>
+
+                                        <div class="gap-16px">
+                                            <h5>Botão Transformar</h5>
+                                            <p>Ao clicar em <b>“Transformar”</b>, o objeto deixa de permanecer apenas no
+                                                controle da programação e passa a integrar o fluxo de demandas
+                                                orçamentárias do aplicativo.</p>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
-
-                        <div class="gap-27px">
-                            <h3>Botão Empenho</h3>
-                            <div class="mc-text-howUse-content">
-                                <img loading="lazy" decoding="async" width="768" height="430"
-                                    src="https://apmdsolucoes.social.mg.gov.br/wp-content/uploads/2026/05/pc.deta_.emp_-2-768x430.png">
-
-                                <div class="gap-27px">
-                                    <p>A tela contém o botão <a class="mc-text-weight-400">Empenhos</a>, que abre o seguinte
-                                        pop-up ao lado.</p>
-                                    <p>O pop-up apresenta:</p>
-                                    <ul>
-                                        <li>- Lista de empenhos disponíveis;</li>
-                                        <li>- Caixas de seleção para cada empenho;</li>
-                                        <li>- Botão <a class="mc-text-weight-400">Todos</a>, utilizado para selecionar todos
-                                            os empenhos disponíveis;</li>
-                                        <li>- Botão para salvar alterações;</li>
-                                        <li>- Botão <a class="mc-text-weight-400">Fechar</a> para retornar à página de
-                                            detalhamento.</li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="gap-27px">
-                            <h3>Botão Excluir</h3>
-                            <div class="mc-text-howUse-content">
-                                <img loading="lazy" decoding="async" width="768" height="430"
-                                    src="https://apmdsolucoes.social.mg.gov.br/wp-content/uploads/2026/05/pc.deta_.exc_-3-768x430.png">
-
-                                <div class="gap-27px">
-                                    <p>
-                                        Na parte inferior da tela, existe o botão Excluir, responsável por abrir um pop-up
-                                        de confirmação de exclusão do objeto.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="gap-27px">
-                            <h3>Botão Histórico</h3>
-                            <p>
-                                O botão <a class="mc-text-weight-400">Histórico</a> redireciona para o SharePoint, exibindo
-                                o histórico de modificações realizadas no objeto.
-                            </p>
-                        </div>
-
-                        <div class="gap-27px">
-                            <h3>Botão Programação</h3>
-                            <p>
-                                O botão <a class="mc-text-weight-400">Programação</a> retorna à tela de programação do
-                                objeto.
-                            </p>
-                        </div>
-
-                        <div class="gap-27px">
-                            <h3>Botão Salvar</h3>
-                            <p>
-                                O botão <a class="mc-text-weight-400">Salvar</a> registra as informações inseridas ou
-                                alteradas na tela.
-                            </p>
-                        </div>
-
                     </div>
 
-                    <div class="line-break"></div>
+                    <div class="gap-27px">
+                        <h4 class="line-break">Solicitações de Objetos</h4>
 
-                    <div class="gap-50px">
                         <div class="gap-27px">
-                            <h3>Transformar em Demanda</h3>
-                            <div class="mc-text-howUse-content">
-                                <img loading="lazy" decoding="async" width="768" height="433"
-                                    src="https://apmdsolucoes.social.mg.gov.br/wp-content/uploads/2026/05/pc.transDO-2-768x433.png">
+                            <div class="gap-16px">
+                                <div class="mc-text-howUse-content gap-27px">
+                                    <img loading="lazy" decoding="async" alt=""
+                                        src="https://apmdsolucoes.social.mg.gov.br/wp-content/uploads/2026/05/psolObj-2-768x429.png">
 
-                                <div class="gap-27px">
-                                    <p>
-                                        O botão <a class="mc-text-weight-400">Transformar em Demanda</a> está disponível na
-                                        página principal da Programação Controle, junto aos demais botões de interação dos
-                                        objetos programados. Essa funcionalidade permite redirecionar um objeto previsto na
-                                        programação para a aba de demandas do aplicativo. Ao clicar no botão, é exibido um
-                                        pop-up de confirmação.
-                                    </p>
-                                    <p>
-                                        Ao clicar em “Transformar”, o objeto deixa de permanecer apenas no controle da
-                                        programação e passa a integrar o fluxo de demandas orçamentárias do aplicativo.
-                                    </p>
+                                    <div class="gap-27px">
+                                        <div class="gap-16px">
+                                            <p>Ao selecionar a opção <b>Solicitações de Objetos</b>, a galeria central é
+                                                alterada.</p>
+                                            <p>Cada objeto possui os botões:</p>
+                                            <ul>
+                                                <li>Programação;</li>
+                                                <li>Detalhamento.</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mc-text-howUse-content gap-27px">
+                                    <img loading="lazy" decoding="async" alt=""
+                                        src="https://apmdsolucoes.social.mg.gov.br/wp-content/uploads/2026/05/psolObj.prog_-2-768x429.png">
+
+                                    <div class="gap-27px">
+                                        <div class="gap-16px">
+                                            <p>Ao clicar em <b>Programação</b>, a seguinte tela ao lado é aberta:</p>
+                                            <p>Essa tela possui funcionamento semelhante à tela de Programação
+                                                apresentada anteriormente. A diferença é que:</p>
+                                            <ul>
+                                                <li>Os botões <b>Detalhamento</b> e <b>Alterações</b> não ficam
+                                                    habilitados;</li>
+                                                <li>Os botões <b>Reprovar</b> e <b>Aprovar</b> são exibidos no canto
+                                                    inferior direito.</li>
+                                            </ul>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
+
                         </div>
                     </div>
 
-                    <div class="line-break"></div>
+                    <div class="gap-27px">
+                        <h4 class="line-break">Empenhos</h4>
 
-                    <div class="gap-50px">
                         <div class="gap-27px">
-                            <h3>Solicitações de Objetos</h3>
-                            <div class="mc-text-howUse-content">
-                                <img loading="lazy" decoding="async" width="768" height="429"
-                                    src="https://apmdsolucoes.social.mg.gov.br/wp-content/uploads/2026/05/psolObj-2-768x429.png">
+                            <div class="gap-16px">
+                                <div class="mc-text-howUse-content gap-27px">
+                                    <img loading="lazy" decoding="async" alt=""
+                                        src="https://apmdsolucoes.social.mg.gov.br/wp-content/uploads/2026/05/pc.emp_-1-768x433.png">
 
-                                <div class="gap-27px">
-                                    <p>Cada objeto possui os botões:</p>
-                                    <ul>
-                                        <li>- Programação</li>
-                                        <li>- Detalhamento</li>
-                                    </ul>
+                                    <div class="gap-27px">
+                                        <div class="gap-16px">
+                                            <p>Na parte lateral direita da página principal, existe o botão
+                                                <b>Empenhos</b>. Ao clicar nele, o seguinte pop-up ao lado é aberto:
+                                            </p>
+                                        </div>
+
+                                        <div class="gap-16px">
+                                            <h5>Botão Atualizar Base</h5>
+
+                                            <div class="mc-text-howUse-content gap-27px">
+                                                <div class="gap-27px">
+                                                    <div class="gap-16px">
+                                                        <p>O botão <b>Atualizar Base</b>:</p>
+                                                        <ul>
+                                                            <li>Atualiza as bases de Valores Empenhados e Valores
+                                                                Liquidados;</li>
+                                                            <li>Envia mensagens no Teams informando o início e a
+                                                                finalização da
+                                                                atualização.</li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="gap-16px">
+                                            <h5>Seta Atualização​</h5>
+
+                                            <div class="mc-text-howUse-content gap-27px">
+                                                <div class="gap-27px">
+                                                    <div class="gap-16px">
+                                                        <p>O botão representado por uma seta realiza a atualização
+                                                            visual das
+                                                            informações exibidas.</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
 
-                            <div class="mc-text-howUse-content">
-                                <img loading="lazy" decoding="async" width="768" height="429"
-                                    src="https://apmdsolucoes.social.mg.gov.br/wp-content/uploads/2026/05/psolObj.prog_-2-768x429.png">
 
-                                <div class="gap-27px">
-                                    <p>Ao clicar em Programação, a tela ao lado é aberta.</p>
-                                    <p>Essa tela possui funcionamento semelhante à tela de Programação apresentada
-                                        anteriormente. A diferença é que:</p>
-                                    <ul>
-                                        <li>- Os botões <a class="mc-text-weight-400">Detalhamento</a> e <a
-                                                class="mc-text-weight-400">Alterações</a> não ficam habilitados;</li>
-                                        <li>- Os botões <a class="mc-text-weight-400">Reprovar</a> e <a
-                                                class="mc-text-weight-400">Aprovar</a> são exibidos no canto inferior
-                                            direito.</li>
-                                    </ul>
+
+                            <div class="gap-16px">
+                                <h5>Filtrar por empenho</h5>
+
+                                <div class="mc-text-howUse-content gap-27px">
+                                    <div class="gap-27px">
+                                        <div class="gap-16px">
+                                            <p>A seta ao lado do empenho:</p>
+                                            <ul>
+                                                <li>Fecha o pop-up;</li>
+                                                <li>Exibe os objetos compatíveis com aquele empenho;</li>
+                                                <li>Apresenta os objetos que podem ser vinculados a ele.</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="gap-27px">
+                        <h4 class="line-break">Alterações</h4>
+
+                        <div class="gap-27px">
+                            <div class="gap-16px">
+                                <div class="mc-text-howUse-content gap-27px">
+                                    <img loading="lazy" decoding="async" alt=""
+                                        src="https://apmdsolucoes.social.mg.gov.br/wp-content/uploads/2026/05/pc.alt_-1-768x433.png">
+
+                                    <div class="gap-27px">
+                                        <div class="gap-16px">
+                                            <p>Ao clicar no botão <b>Alterações</b>, o seguinte pop-up é exibido:</p>
+                                        </div>
+
+                                        <div class="gap-16px">
+                                            <h5>Seta Atualizada</h5>
+
+                                            <div class="mc-text-howUse-content gap-27px">
+                                                <div class="gap-27px">
+                                                    <div class="gap-16px">
+                                                        <p>O botão representado por seta atualiza as alterações
+                                                            exibidas.</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="gap-16px">
+                                <h5>Página da alteração</h5>
+
+                                <div class="mc-text-howUse-content gap-27px">
+                                    <img loading="lazy" decoding="async" alt=""
+                                        src="https://apmdsolucoes.social.mg.gov.br/wp-content/uploads/2026/05/pc.alt_.alt_-1-768x432.png">
+
+                                    <div class="gap-27px">
+                                        <div class="gap-16px">
+                                            <p>A seta ao lado do objeto abre a página ao lado, que corresponde à tela de
+                                                programação do objeto.</p>
+                                            <p>Os botões possuem funcionamento semelhante ao da tela Programação, com a
+                                                excessão do botão de <b>Alterações</b>.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="gap-16px">
+                                <h5>Aprovar ou recusar modificações</h5>
+
+                                <div class="mc-text-howUse-content gap-27px">
+                                    <img loading="lazy" decoding="async" alt=""
+                                        src="https://apmdsolucoes.social.mg.gov.br/wp-content/uploads/2026/05/pc.alt_.alt_.alt_-1-768x430.png">
+
+                                    <div class="gap-27px">
+                                        <div class="gap-16px">
+                                            <p>O botão <b>Alterações</b> abre o seguinte pop-up ao lado, que destaca na
+                                                linha
+                                                de cima o valor que estava preenchido, e na linha de baixo a alteração
+                                                solicitada, para ser aprovado ou recusado.</p>
+                                            <p>Esse pop-up contém:</p>
+                                            <ul>
+                                                <li>Botão <b>Aprovar modificações</b>;</li>
+                                                <li>Botão <b>Recusar modificações</b>.</li>
+                                            </ul>
+                                            <p>Ao clicar fora da área destacada, o pop-up é fechado automaticamente.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="gap-27px">
+                        <h4 class="line-break">Solicitações</h4>
+
+                        <div class="gap-27px">
+                            <div class="gap-16px">
+                                <div class="mc-text-howUse-content gap-27px">
+                                    <img loading="lazy" decoding="async" alt=""
+                                        src="https://apmdsolucoes.social.mg.gov.br/wp-content/uploads/2026/05/pc.sol_-2-768x429.png">
+
+                                    <div class="gap-27px">
+                                        <div class="gap-16px">
+                                            <p>Ao clicar no botão <b>Solicitações</b>, o seguinte pop-up ao lado é
+                                                aberto.</p>
+                                        </div>
+
+                                        <div class="gap-16px">
+                                            <h5>Seta Atualização</h5>
+
+                                            <div class="mc-text-howUse-content gap-27px">
+                                                <div class="gap-27px">
+                                                    <div class="gap-16px">
+                                                        <p>O botão representado por seta atualiza as solicitações exibidas.</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="gap-16px">
+                                <h5>Acessar solicitação​</h5>
+
+                                <div class="mc-text-howUse-content gap-27px">
+                                    <img loading="lazy" decoding="async" alt="" src="https://apmdsolucoes.social.mg.gov.br/wp-content/uploads/2026/05/pc.sol_.alt_-1-768x426.png">
+
+                                    <div class="gap-27px">
+                                        <div class="gap-16px">
+                                            <p>A seta ao lado da solicitação abre a seguinte tela à esquerda.</p>
+                                            <p>Essa tela possui funcionamento equivalente ao da tela Programação apresentada anteriormente.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="gap-27px">
+                        <h4 class="line-break"></h4>
+
+                        <div class="gap-27px">
+                            <div class="gap-16px">
+                                <div class="mc-text-howUse-content gap-27px">
+                                    <div class="gap-27px">
+                                        <div class="gap-16px">
+                                            <p>Com isso, foram apresentadas as principais funcionalidades, fluxos e ferramentas disponíveis na página Programação Controle, responsável pelo gerenciamento e acompanhamento da programação orçamentária da SEDESE dentro do aplicativo Gestão Orçamentária – SEDESE.</p>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <div class="line-break"></div>
+            </section>
 
-                    <div class="gap-50px">
-                        <div class="gap-27px">
-                            <h3>Empenhos</h3>
-                            <div class="mc-text-howUse-content">
-                                <img loading="lazy" decoding="async" width="768" height="433"
-                                    src="https://apmdsolucoes.social.mg.gov.br/wp-content/uploads/2026/05/pc.emp_-1-768x433.png">
-
-                                <div class="gap-27px">
-                                    <p>
-                                        Na parte lateral direita da página principal, existe o botão <a
-                                            class="mc-text-weight-400">Empenhos</a>. Ao clicar nele, o seguinte pop-up ao
-                                        lado é aberto:
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="gap-27px">
-                            <h3>Botão Atualizar Base</h3>
-                            <p>O botão <a class="mc-text-weight-400">Atualizar Base</a>:</p>
-                            <ul>
-                                <li>- Atualiza as bases de Valores Empenhados e Valores Liquidados;</li>
-                                <li>- Envia mensagens no Teams informando o início e a finalização da atualização.</li>
-                            </ul>
-                        </div>
-
-                        <div class="gap-27px">
-                            <h3>Seta Atualização</h3>
-                            <p>
-                                O botão representado por uma seta realiza a atualização visual das informações exibidas.
-                            </p>
-                        </div>
-
-                        <div class="gap-27px">
-                            <h3>Filtrar por empenho</h3>
-                            <p>A seta ao lado do empenho:</p>
-                            <ul>
-                                <li>- Fecha o pop-up;</li>
-                                <li>- Exibe os objetos compatíveis com aquele empenho;</li>
-                                <li>- Apresenta os objetos que podem ser vinculados a ele.</li>
-                            </ul>
-                        </div>
+            <section>
+                <div class="mc-btn-flex">
+                    <div class="mc-btn-flex-gap mc-btn-flex-justify">
+                        <a href="./howUseUnity2.html">
+                            <button type="button" class="btn btn-last-page">
+                                Unidade anterior
+                            </button>
+                        </a>
                     </div>
 
-                    <div class="line-break"></div>
-
-                    <div class="gap-50px">
-                        <div class="gap-27px">
-                            <h3>Alterações</h3>
-                            <div class="mc-text-howUse-content">
-                                <img loading="lazy" decoding="async" width="768" height="433"
-                                    src="https://apmdsolucoes.social.mg.gov.br/wp-content/uploads/2026/05/pc.emp_-1-768x433.png">
-
-                                <div class="gap-27px">
-                                    <p>Ao clicar no botão Alterações, o seguinte pop-up ao laod é exibido.</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="gap-27px">
-                            <h3>Seta Atualização</h3>
-                            <p>O botão representado por seta atualiza as alterações exibidas.</p>
-                        </div>
+                    <div class="mc-btn-flex-gap">
+                        <a href="./howUseUnity4.html">
+                            <button type="button" class="btn btn-next-page">
+                                Próxima unidade
+                            </button>
+                        </a>
                     </div>
-                -->
-            </div>
-
-            <div class="mc-btn-flex">
-                <div class="mc-btn-flex-gap mc-btn-flex-justify">
-                    <a href="./howUseUnity2.html">
-                        <button type="button" class="btn btn-last-page">
-                            Unidade anterior
-                        </button>
-                    </a>
                 </div>
-
-                <div class="mc-btn-flex-gap">
-                    <a href="./howUseUnity4.html">
-                        <button type="button" class="btn btn-next-page">
-                            Próxima unidade
-                        </button>
-                    </a>
-                </div>
-            </div>
-        </section>
+            </section>
+        </article>
     </main>
 
     <div id="foot_content"></div>
 
     <script type="text/javascript">
-        $("#head_content").load("/MockUp-APMD/src/public/assets/php/headernav.html");
-        $("#foot_content").load("/MockUp-APMD/src/public/assets/php/footer.html");
-        $("#outOfOrder_content").load("/MockUp-APMD/src/public/assets/php/outOfOrder.html");
+        $("#head_content").load("/src/public/assets/php/headernav.html");
+        $("#foot_content").load("/src/public/assets/php/footer.html");
+        $("#outOfOrder_content").load("/src/public/assets/php/outOfOrder.html");
     </script>
 </body>
 

@@ -17,10 +17,12 @@
     <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@100..900&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="/MockUp-APMD/src/public/assets/css/global.css" media="all">
-    <link rel="stylesheet" href="/MockUp-APMD/src/public/assets/css/headernav.css" media="all">
-    <link rel="stylesheet" href="/MockUp-APMD/src/public/assets/css/footer.css" media="all">
-    <link rel="stylesheet" href="/MockUp-APMD/src/public/assets/css/outOfOrder.css" media="all">
+    <link rel="stylesheet" href="/src/public/assets/css/global.css" media="all">
+    <link rel="stylesheet" href="/src/public/assets/css/headernav.css" media="all">
+    <link rel="stylesheet" href="/src/public/assets/css/footer.css" media="all">
+    <link rel="stylesheet" href="/src/public/assets/css/outOfOrder.css" media="all">
+
+    <script src="/src/public/assets/js/howUse.js" defer></script>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/4.1.0/jquery.min.js"
         integrity="sha512-LAwtVcZXPhBWVFQr9JK27ozsjKIZWJ6Y811gxInOV82L55pvK12upCcTye8dhlVJ5iIllnd4LO0zq9Ue80vxbQ=="
@@ -29,158 +31,96 @@
 
 <body>
     <div id="head_content"></div>
-    
-    <main class="main_content">
-        <article class="gap-81px">                                           <!-- gap: 81 -->
-            <section class="gap-27px">                       <!-- gap: 27 -->
-                <div>                                       <!-- gap: 0 -->
-                    <h1>Gestão Orçamentária</h1>
-                    <h2>Como Usar</h2>
-                </div>
 
-                <div class="mc-howUse-nav">                 <!-- mc-howUse-nav -->
-                    <a href="./howUseUnity1.html" class="active">Unidade 1</a>
-                    <a href="./howUseUnity2.html">Unidade 2</a>
-                    <a href="./howUseUnity3.html">Unidade 3</a>
-                    <a href="./howUseUnity4.html">Unidade 4</a>
-                    <a href="./howUseUnity5.html">Unidade 5</a>
-                    <a href="./howUseUnity6.html">Unidade 6</a>
-                    <a href="./howUseUnity7.html">Unidade 7</a>
-                </div>
-            </section>
+    <main class="main_content gap-81px">
+        <article class="gap-27px">
+            <div>
+                <h1>Gestão Orçamentária</h1>
+                <h2>Como Usar</h2>
+            </div>
 
-            <section class="gap-50px">              <!-- gap: 50 -->
-                <div class="gap-16px">                       <!-- gap: 16 -->
-                    <h2>Unidade 2 - Página Inicial</h2>
+            <mc-unity-nav value="0"></mc-unity-nav>
+        </article>
+
+        <article class="gap-50px">
+            <div class="gap-27px">
+                <h2>Unidade 1 - Níveis de Acesso</h2>
+                <div class="gap-16px">
                     <p>
-                        Nesta unidade serão abordadas as funcionalidades e os botões presentes na página inicial do aplicativo.
+                        Este guia apresenta como utilizar o aplicativo Gestão Orçamentária - SEDESE, detalhando suas
+                        páginas, janelas de interação, botões e funcionalidades disponíveis para os usuários. Nesta
+                        unidade, serão abordados os níveis de acesso e as permissões necessárias para utilização do
+                        aplicativo.
+                    </p>
+                    <p>
+                        O Gestão Orçamentária - SEDESE possui 3 níveis de acesso:
+                    </p>
+                    <p>
+                        <b>Usuário</b> - Possui acesso às telas e funcionalidades
+                        operacionais do aplicativo, com exceção das opções de manutenção.<br>
+                        <b>Gestor</b> - Possui acesso à visualização das informações, porém
+                        com os botões e funcionalidades de edição desabilitados.<br>
+                        <b>Desenvolvedor</b> - Possui acesso completo ao aplicativo,
+                        incluindo funcionalidades de manutenção e gerenciamento.
                     </p>
                 </div>
+            </div>
 
-                <div class="gap-50px">                                       <!-- gap: 50 -->
-                    <div class="gap-27px">                                   <!-- gap: 27 -->
-                        <h4 class="line-break">Página Principal</h4>
-
-                        <div class="gap-27px">                               <!-- gap: 27 -->
-                            <div class="gap-16px">                           <!-- gap: 16 -->
-                                <!-- <h5>...</h5> -->
-
-                                <div class="gap-27px">                       <!-- gap: 27 -->
-                                    <img src="" alt="">
-
-                                    <div>
-                                        <p>
-                                            A página Programação Controle tem como objetivo realizar o controle geral da programação orçamentária da SEDESE.<br>
-                                            A interface é composta por diferentes áreas e funcionalidades que auxiliam no gerenciamento das informações orçamentárias.
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="gap-27px">                                   <!-- gap: 27 -->
-                        <h4 class="line-break">Preferências do Usuário</h4>
-
-                        <div class="gap-27px">                               <!-- gap: 27 -->
-                            <div class="gap-16px">                           <!-- gap: 16 -->
-                                <!-- <h5>...</h5> -->
-
-                                <div class="gap-27px">                       <!-- gap: 27 -->
-                                    <img src="" alt="">
-
-                                    <div>
-                                        <p>
-                                            A página de preferências segue o mesmo padrão visual das demais páginas do aplicativo.
-                                        </p>
-                                        <p>
-                                            Nela, é possível:
-                                            <ul>
-                                                <li>Selecionar a cor de fundo do menu;</li>
-                                                <li>Alterar a cor do texto entre branco e preto;</li>
-                                                <li>Salvar as alterações realizadas.</li>
-                                            </ul>
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="gap-27px">                                   <!-- gap: 27 -->
-                        <h4 class="line-break">Parâmetros</h4>
-
-                        <div class="gap-27px">                               <!-- gap: 27 -->
-                            <div class="gap-27px">                           <!-- gap: 16 -->
-                                <!-- <h5>...</h5> -->
-
-                                <div class="gap-27px">                       <!-- gap: 27 -->
-                                    <img src="" alt="">
-
-                                    <div>
-                                        <p>
-                                            A página de parâmetros é utilizada para controle de variáveis do aplicativo.
-                                        </p>
-                                        <p>
-                                            Nela, é possível visualizar, adicionar e remover opções relacionadas a:
-                                            <ul>
-                                                <li>Unidades Administrativas;</li>
-                                                <li>Ações;</li>
-                                                <li>Acompanhamento e classificação.</li>
-                                            </ul>
-                                        </p>
-                                        <p>
-                                            Também existe a possibilidade de ocultar a caixa de seleção da coluna Acompanhamento e classificação.
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
+            <div class="gap-50px">
+                <div class="gap-27px">
+                    <div class="mc-box-attention">
+                        <div class="gap-16px">
+                            <h3>Atenção</h3>
+                            <p>
+                                Para os próximos passos deste guia, será utilizada a visão do perfil <b>USUÁRIO</b>.
+                            </p>
                         </div>
                     </div>
                 </div>
 
-                <div>
-                    <h3>Acesso às Páginas</h3>
-                    <p>A página inicial também permite acesso às principais funcionalidades do aplicativo:</p>
-                    <ul>
-                        <li>Programação – Controle geral da programação orçamentária da SEDESE.</li>
-                        <li>Demandas Orçamentárias – Controle de pleitos orçamentários.</li>
-                        <li>Controle de DDO – Geração de novas DDOs e controle dos documentos emitidos.</li>
-                        <li>Cotas Orçamentárias – Análise, solicitação e aprovação de cotas.</li>
-                        <li>Transferências – Remanejamentos de crédito orçamentário. Nas próximas unidades, cada uma dessas páginas será detalhada individualmente.</li>
-                    </ul>
+                <div class="gap-16px">
+                    <p>
+                        Por estar desenvolvido no Power Apps, o aplicativo já está integrado ao ecossistema Microsoft
+                        365. Dessa forma, não é necessário realizar login manualmente, pois o acesso é vinculado
+                        automaticamente ao e-mail institucional do usuário.
+
+                    </p>
+                    <p>
+                        <b>Observação</b>: Para atender diferentes setores com necessidades
+                        específicas de acesso e restrições operacionais, foram desenvolvidas versões segmentadas da
+                        solução, como o aplicativo Gestão Orçamentária - Finalísticas.
+                    </p>
+                </div>
+            </div>
+        </article>
+
+        <article>
+            <div class="mc-btn-flex">
+                <div class="mc-btn-flex-gap mc-btn-flex-justify">
+                    <a href="./howImplement.html">
+                        <button type="button" class="btn btn-last-page">
+                            Como implementar
+                        </button>
+                    </a>
                 </div>
 
-            </section>
-
-            <section>
-                <div class="mc-btn-flex">
-                    <div class="mc-btn-flex-gap mc-btn-flex-justify">
-                        <a href="./howImplement.html">
-                            <button type="button" class="btn btn-last-page">
-                                Como implementar
-                            </button>
-                        </a>
-                    </div>
-
-                    <div class="mc-btn-flex-gap">
-                        <a href="./howUseUnity2.html">
-                            <button type="button" class="btn btn-next-page">
-                                Próxima unidade
-                            </button>
-                        </a>
-                    </div>
+                <div class="mc-btn-flex-gap">
+                    <a href="./howUseUnity2.html">
+                        <button type="button" class="btn btn-next-page">
+                            Próxima unidade
+                        </button>
+                    </a>
                 </div>
-            </section>
+            </div>
         </article>
     </main>
 
     <div id="foot_content"></div>
 
     <script type="text/javascript">
-        $("#head_content").load("/MockUp-APMD/src/public/assets/php/headernav.html");
-        $("#foot_content").load("/MockUp-APMD/src/public/assets/php/footer.html");
-        $("#outOfOrder_content").load("/MockUp-APMD/src/public/assets/php/outOfOrder.html");
+        $("#head_content").load("/src/public/assets/php/headernav.html");
+        $("#foot_content").load("/src/public/assets/php/footer.html");
+        $("#outOfOrder_content").load("/src/public/assets/php/outOfOrder.html");
     </script>
 </body>
 

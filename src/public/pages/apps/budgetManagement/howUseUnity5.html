@@ -17,10 +17,12 @@
     <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@100..900&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="/MockUp-APMD/src/public/assets/css/global.css" media="all">
-    <link rel="stylesheet" href="/MockUp-APMD/src/public/assets/css/headernav.css" media="all">
-    <link rel="stylesheet" href="/MockUp-APMD/src/public/assets/css/footer.css" media="all">
-    <link rel="stylesheet" href="/MockUp-APMD/src/public/assets/css/outOfOrder.css" media="all">
+    <link rel="stylesheet" href="/src/public/assets/css/global.css" media="all">
+    <link rel="stylesheet" href="/src/public/assets/css/headernav.css" media="all">
+    <link rel="stylesheet" href="/src/public/assets/css/footer.css" media="all">
+    <link rel="stylesheet" href="/src/public/assets/css/outOfOrder.css" media="all">
+
+    <script src="/src/public/assets/js/howUse.js" defer></script>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/4.1.0/jquery.min.js"
         integrity="sha512-LAwtVcZXPhBWVFQr9JK27ozsjKIZWJ6Y811gxInOV82L55pvK12upCcTye8dhlVJ5iIllnd4LO0zq9Ue80vxbQ=="
@@ -38,15 +40,7 @@
                     <h2>Como Usar</h2>
                 </div>
 
-                <div class="mc-howUse-nav">
-                    <a href="./howUseUnity1.html">Unidade 1</a>
-                    <a href="./howUseUnity2.html">Unidade 2</a>
-                    <a href="./howUseUnity3.html">Unidade 3</a>
-                    <a href="./howUseUnity4.html">Unidade 4</a>
-                    <a href="./howUseUnity5.html" class="active">Unidade 5</a>
-                    <a href="./howUseUnity6.html">Unidade 6</a>
-                    <a href="./howUseUnity7.html">Unidade 7</a>
-                </div>
+                <mc-unity-nav value="4"></mc-unity-nav>
             </div>
 
             <div class="gap-50px">
@@ -79,9 +73,9 @@
     <div id="foot_content"></div>
 
     <script type="text/javascript">
-        $("#head_content").load("/MockUp-APMD/src/public/assets/php/headernav.html");
-        $("#foot_content").load("/MockUp-APMD/src/public/assets/php/footer.html");
-        $("#outOfOrder_content").load("/MockUp-APMD/src/public/assets/php/outOfOrder.html");
+        $("#head_content").load("/src/public/assets/php/headernav.html");
+        $("#foot_content").load("/src/public/assets/php/footer.html");
+        $("#outOfOrder_content").load("/src/public/assets/php/outOfOrder.html");
     </script>
 </body>
 
