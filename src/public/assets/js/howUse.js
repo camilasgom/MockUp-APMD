@@ -16,6 +16,12 @@ class McUnityNav extends HTMLElement {
                     <a href="./howUseUnity7.html" class="link">Unidade 7</a>
                 </div>
                 <style>
+                    a {
+                        color: var(--ast-global-color-text);
+                        font-size: var(--ast-global-size-text);
+                        font-weight: var(--ast-global-weight-text);
+                    }
+
                     .mc-howUse-nav {
                         display: grid;
                         grid-template-columns: repeat(auto-fit, 8ch);
