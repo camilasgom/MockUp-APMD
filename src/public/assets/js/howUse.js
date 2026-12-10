@@ -13,41 +13,39 @@ class McUnityNav extends HTMLElement {
                     <a href="./howUseUnity5.html" class="link">Unidade 5</a>
                     <a href="./howUseUnity6.html" class="link">Unidade 6</a>
                     <a href="./howUseUnity7.html" class="link">Unidade 7</a>
-                    <a href="./template_howUse.html" class="link">Template</a>
                 </div>
-            </template>
-
-            <style>
-                .mc-howUse-nav {
-                    display: grid;
-                    grid-template-columns: repeat(auto-fit, 8ch);
-                    gap: calc(100% - 98.5%);
-                    border-bottom: var(--ast-num-0_1em) solid var(--ast-global-color-11);
-                }
-
-                .mc-howUse-nav a {
-                    width: 100%;
-                    text-align: center;
-                    text-decoration: none;
-                    border-bottom: var(--ast-num-0_1em) solid var(--ast-global-color-06);
-                }
-
-                @media(max-width: 56em) {
+                <style>
                     .mc-howUse-nav {
-                        display: none;
+                        display: grid;
+                        grid-template-columns: repeat(auto-fit, 8ch);
+                        gap: calc(100% - 98.5%);
+                        border-bottom: var(--ast-num-0_1em) solid var(--ast-global-color-11);
                     }
-                }
 
-                .mc-howUse-nav a:hover {
-                    border-bottom: var(--ast-num-0_1em) solid var(--ast-global-color-secondary);
-                    color: var(--ast-global-color-secondary);
-                }
+                    .mc-howUse-nav a {
+                        width: 100%;
+                        text-align: center;
+                        text-decoration: none;
+                        border-bottom: var(--ast-num-0_1em) solid var(--ast-global-color-06);
+                    }
 
-                .active {
-                    border-bottom: var(--ast-num-0_1em) solid var(--ast-global-color-secondary);
-                    color: var(--ast-global-color-secondary);
-                }
-            </style>
+                    @media(max-width: 56em) {
+                        .mc-howUse-nav {
+                            display: none;
+                        }
+                    }
+
+                    .mc-howUse-nav a:hover {
+                        border-bottom: var(--ast-num-0_1em) solid var(--ast-global-color-secondary);
+                        color: var(--ast-global-color-secondary);
+                    }
+
+                    .active {
+                        border-bottom: var(--ast-num-0_1em) solid var(--ast-global-color-secondary);
+                        color: var(--ast-global-color-secondary);
+                    }
+                </style>
+            </template>
         `
         const t = document.getElementById("howUse-nav");
         const content = t.content.cloneNode(true);
