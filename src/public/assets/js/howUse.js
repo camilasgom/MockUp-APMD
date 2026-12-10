@@ -1,7 +1,8 @@
 class McUnityNav extends HTMLElement {
     constructor() {
         super();
-    }
+        this.root = this.attachShadow({mode: "open"});      // {mode open: css da página pode mudar o componente} {mode close: somente o css do componente é utulizado}
+    }                                                       // attachShadow: css do componente afeta SOMENTE o componente
     connectedCallback() {
         this.innerHTML = `
             <template id="howUse-nav">
@@ -49,12 +50,12 @@ class McUnityNav extends HTMLElement {
         `
         const t = document.getElementById("howUse-nav");
         const content = t.content.cloneNode(true);
-        this.appendChild(content);
+        this.root.appendChild(content);
         this.render();
     }
     render() {
         const value = parseInt(this.getAttribute("value")) ?? 0;
-        const link = this.querySelectorAll(".link");
+        const link = this.root.querySelectorAll(".link");
         for (let i=0; i<link.length; i++) {
             link[i].className = (i==value) ? "active" : "";
         }
