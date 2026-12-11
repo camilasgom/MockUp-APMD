@@ -109,7 +109,11 @@ body h3 {
 	font-weight: var(--ast-global-weight-h3);
 }
 
-body h4, body h5 {
+body h4 {
+	font-size: 1.4em;
+}
+
+body h5 {
 	font-size: 1.2em;
 }
 
