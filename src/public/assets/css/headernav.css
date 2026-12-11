@@ -43,8 +43,11 @@ nav ul li a {
 
 .fas {
 	margin-left: 0.6em;
-	margin-top: 0.2em;
 	float: right;
+}
+
+.fas-menu {
+	margin-top: 0.2em;
 }
 
 .dropdown-menu, .dropdown-menu-1 {
