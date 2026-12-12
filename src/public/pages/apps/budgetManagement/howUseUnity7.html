@@ -32,38 +32,260 @@
 <body>
     <div id="head_content"></div>
 
-    <main>
-        <article class="main_content gap-81px">
-            <div class="gap-27px">
-                <div>
-                    <h1>Gestão Orçamentária</h1>
-                    <h2>Como Usar</h2>
-                </div>
+    <main class="main_content gap-81px">
+        <article class="gap-27px">
+            <div>
+                <h1>Gestão Orçamentária</h1>
+                <h2>Como Usar</h2>
+            </div>
 
-                <mc-unity-nav
-                    value="6"
-                    link2="inline"
-                    link3="inline"
-                    link4="inline"
-                    link5="inline"
-                    link6="inline"
-                    link7="inline"
-                    link8="inline"
-                ></mc-unity-nav>
+            <mc-unity-nav value="6" link2="inline" link3="inline" link4="inline" link5="inline" link6="inline"
+                link7="inline" link8="inline"></mc-unity-nav>
+        </article>
+
+        <article class="gap-50px">
+            <div class="gap-27px">
+                <h2>Unidade 7 - Tranferências</h2>
+                <p>
+                    A página <b>Transferências</b> é responsável pelo remanejamento de crédito orçamentário, permitindo
+                    a transferência de Crédito e Limite e, ocasionalmente, de Cotas.
+                </p>
             </div>
 
             <div class="gap-50px">
                 <div class="gap-27px">
-                    <h2>Unidade 7 - Transferências</h2>
-                    <div id="outOfOrder_content"></div>
+                    <h4 class="line-break">Página Principal</h4>
+
+                    <div class="gap-27px">
+                        <div class="gap-16px">
+                            <div class="mc-text-howUse-content gap-27px">
+                                <img fetchpriority="high" decoding="async" alt=""
+                                    src="https://apmdsolucoes.social.mg.gov.br/wp-content/uploads/2026/05/trans-1-768x429.png">
+
+                                <div class="gap-27px">
+                                    <div class="gap-16px">
+                                        <p>A interface da página é composta por funcionalidades voltadas ao
+                                            gerenciamento, solicitação e acompanhamento das transferências
+                                            orçamentárias.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="gap-16px">
+                            <h5>Menu Lateral</h5>
+
+                            <div class="mc-text-howUse-content gap-27px">
+                                <div class="gap-27px">
+                                    <div class="gap-16px">
+                                        <p>O menu lateral contém:</p>
+                                        <ul>
+                                            <li>Acesso à página Transferências, iniciando automaticamente na visualização <b>Programação Pendente</b>;</li>
+                                            <li>Caminhos para as demais funcionalidades do aplicativo, como:
+                                                <ul>
+                                                    <li>Programação Controle;</li>
+                                                    <li>Demandas Orçamentárias;</li>
+                                                    <li>Controle de DDOs;</li>
+                                                    <li>Cotas;</li>
+                                                </ul>
+                                            </li>
+                                            <li>GIF personalizado de acordo com a época do ano (na imagem apresentada, a Temática é Copa do Mundo);</li>
+                                            <li>Botão de preferências do usuário;</li>
+                                            <li>Botão de parâmetros, representado por uma engrenagem.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="gap-16px">
+                            <h5>Menu Superior</h5>
+
+                            <div class="mc-text-howUse-content gap-27px">
+                                <div class="gap-27px">
+                                    <div class="gap-16px">
+                                        <p>O menu superior contém o botão <b>“Menu Inicial”</b>, localizado no canto superior esquerdo, utilizado para retornar à página inicial do aplicativo.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="gap-16px">
+                            <h5>Filtros e Pesquisa</h5>
+
+                            <div class="mc-text-howUse-content gap-27px">
+                                <div class="gap-27px">
+                                    <div class="gap-16px">
+                                        <p>Na parte superior da tela, existe uma caixa de pesquisa que realiza buscas automáticas conforme as informações inseridas nos campos de entrada e/ou seleção. Também existe:</p>
+                                        <ul>
+                                            <li>Botão <b>“Limpar”</b>, responsável por remover os filtros preenchidos;</li>
+                                            <li>Botão de atualização das informações, representado por uma seta;</li>
+                                            <li>Botão de nova transferência, representado pelo símbolo de adição (+).</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="gap-16px">
+                            <h5>Histórico de Transferências</h5>
+
+                            <div class="mc-text-howUse-content gap-27px">
+                                <div class="gap-27px">
+                                    <div class="gap-16px">
+                                        <p>Na parte central da página, existe um histórico de transferências. Cada item da lista possui:</p>
+                                        <ul>
+                                            <li>Botão <b>V</b>, utilizado para aprovação;</li>
+                                            <li>Botão <b>X</b>, utilizado para reprovação.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
                 </div>
+
+                <div class="gap-27px">
+                    <h4 class="line-break">Nova Transferência</h4>
+
+                    <div class="gap-27px">
+                        <div class="gap-16px">
+                            <div class="mc-text-howUse-content gap-27px">
+                                <img decoding="async" alt="" src="https://apmdsolucoes.social.mg.gov.br/wp-content/uploads/2026/05/trans.add_-1-768x431.png">
+
+                                <div class="gap-27px">
+                                    <div class="gap-16px">
+                                        <p>Ao clicar no botão de nova transferência, a seguinte tela ao lado é aberta.</p>
+                                        <p>A tela Nova Transferência é utilizada para iniciar solicitações de remanejamento orçamentário.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="gap-16px">
+                            <h5>Filtros e Pesquisa</h5>
+
+                            <div class="mc-text-howUse-content gap-27px">
+                                <div class="gap-27px">
+                                    <div class="gap-16px">
+                                        <p>Na parte superior da tela, existem caixas de entrada e seleção que permitem realizar pesquisas automáticas conforme as informações inseridas. Também existe o botão <b>“Limpar”</b>, responsável por remover os filtros aplicados.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="gap-16px">
+                            <h5>Galeria de Objetos</h5>
+
+                            <div class="mc-text-howUse-content gap-27px">
+                                <img loading="lazy" decoding="async" alt="" src="https://apmdsolucoes.social.mg.gov.br/wp-content/uploads/2026/05/trans.add_.ap_-1-768x432.png">
+
+                                <div class="gap-27px">
+                                    <div class="gap-16px">
+                                        <p>Na parte central da tela, existe uma galeria contendo objetos que possuem déficit financeiro. Ao lado de cada objeto, existe o botão Aportar Crédito, que abre o seguinte pop-up.</p>
+                                        <p>O pop-up Aportar Crédito apresenta três opções de transferência:</p>
+                                        <ul>
+                                            <li><b>Mesma Ação</b> – utilizada para realizar uma transferência dentro da mesma ação;</li>
+                                            <li><b>Ações Diferentes</b> – utilizada para realizar uma transferência entre ações diferentes;</li>
+                                            <li><b>Mesma Ação Grupo Diferente</b> – utilizada para realizar uma transferência dentro da mesma ação, porém entre grupos diferentes.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="gap-16px">
+                            <div class="mc-text-howUse-content gap-27px">
+                                <img loading="lazy" decoding="async" alt="" src="https://apmdsolucoes.social.mg.gov.br/wp-content/uploads/2026/05/pc.alt_.alt_.trans_-1-768x432.png">
+
+                                <div class="gap-27px">
+                                    <div class="gap-16px">
+                                        <p>As opções direcionam para tela com listagem de objeto(s) cadastrado(s) na programação orçamentária que possuem saldo a ser transferido, de acordo com os critérios da opção selecionada.</p>
+                                        <p>Esta tela possui as mesmas funcionalidades de Solicitar Transferência apresentada anteriormente na unidade Programação Controle.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                    </div>
+                </div>
+
+                <div class="gap-27px">
+                    <h4 class="line-break">Demandas Pendentes</h4>
+
+                    <div class="gap-27px">
+                        <div class="gap-16px">
+                            <div class="mc-text-howUse-content gap-27px">
+                                <img loading="lazy" decoding="async" alt="" src="https://apmdsolucoes.social.mg.gov.br/wp-content/uploads/2026/05/trans.dp_-1-768x432.png">
+
+                                <div class="gap-27px">
+                                    <div class="gap-16px">
+                                        <p>Clicando na opção Demandas Pendentes, na parte lateral superior direita, a galeria central se altera para essa:</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gap-27px">
+                    <h4 class="line-break">Concluídos</h4>
+
+                    <div class="gap-27px">
+                        <div class="gap-16px">
+                            <div class="mc-text-howUse-content gap-27px">
+                                <img loading="lazy" decoding="async" alt="" src="https://apmdsolucoes.social.mg.gov.br/wp-content/uploads/2026/05/trans.c-1-768x428.png">
+
+                                <div class="gap-27px">
+                                    <div class="gap-16px">
+                                        <p>Clicando na opção <b>Concluídos</b>, na parte lateral superior direita, a galeria central se altera para a seguinte página ao lado.</p>
+                                        <p>Nessa visualização:</p>
+                                        <ul>
+                                            <li>A área superior de pesquisa é reduzida;</li>
+                                            <li>O botão <b>“Limpar filtros”</b> deixa de ser exibido.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gap-27px">
+                    <h4 class="line-break"></h4>
+
+                    <div class="gap-27px">
+                        <div class="gap-16px">
+                            <div class="mc-text-howUse-content gap-27px">
+                                <div class="gap-27px">
+                                    <div class="gap-16px">
+                                        <p>Com isso, foram apresentadas as principais funcionalidades e fluxos disponíveis na página Transferências, responsável pelo gerenciamento, solicitação e acompanhamento dos remanejamentos orçamentários dentro do aplicativo Gestão Orçamentária – SEDESE.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
             </div>
 
+        </article>
+
+        <article>
             <div class="mc-btn-flex">
                 <div class="mc-btn-flex-gap mc-btn-flex-justify">
                     <a href="./howUseUnity6.html">
                         <button type="button" class="btn btn-last-page">
                             Unidade anterior
+                        </button>
+                    </a>
+                </div>
+
+                <div class="mc-btn-flex-gap">
+                    <a href="../contractsManagement/overview.html">
+                        <button type="button" class="btn btn-next-page">
+                            Gestão de Contratos
                         </button>
                     </a>
                 </div>
