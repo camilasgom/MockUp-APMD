@@ -136,17 +136,14 @@ pre code {
 }
 
 ul {
-	list-style: inside;
-}
-
-ul li ul {
-	list-style: circle inside;
-}
-
-ul li {
+	display: block;
+	list-style: disc;
+	margin-inline-start: var(--ast-num-1_25em);
 	padding-left: var(--ast-num-1_25em);
-	display: list-item;
-	unicode-bidi: isolate;
+}
+
+li ul {
+	list-style: circle;
 }
 
 .gap-8px {
