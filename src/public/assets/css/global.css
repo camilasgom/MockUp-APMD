@@ -350,7 +350,7 @@ p a, ul li a {
 }
 
 .btn {
-	width: var(--ast-num-25em);
+	width: 20em;
 	padding: var(--ast-padding-1em-0);
 	border: none;
 	outline: none;
