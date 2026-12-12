@@ -513,6 +513,7 @@ p a, ul li a {
 	display: none;
 }
 
+.active,
 .btn-preview:hover {
 	border-bottom: var(--ast-num-0_1em) solid var(--ast-global-color-secondary);
 	color: var(--ast-global-color-secondary);
