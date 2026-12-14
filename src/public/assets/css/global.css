@@ -402,7 +402,8 @@ p a, ul li a {
 
 .mc-text-howUse-content {
 	display: grid;
-	justify-content: center;
+	grid-template-columns: auto 1fr;
+	align-items: flex-start;
 }
 
 .mc-text-howUse-content img {

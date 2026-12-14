@@ -103,11 +103,11 @@ class McUnityNav extends HTMLElement {
         this.render();
     }
     render() {
-        const value = parseInt(this.getAttribute("value")) || 0;
+        const unity = parseInt(this.getAttribute("unity")) || 0;
         const link = this.root.querySelectorAll(".link");
 
         for (let i=0; i<link.length; i++) {
-            link[i].classList.toggle("active", i === value );
+            link[i].classList.toggle("active", i === unity -1 );
         }
     }
 }
