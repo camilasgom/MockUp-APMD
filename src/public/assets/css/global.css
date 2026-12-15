@@ -88,6 +88,10 @@ body p,a,h1,h2,h3,h4,h5,ul,li,button {
 	color: var(--ast-global-color-text);
 }
 
+body h1,h2,h3,h4,h5, button {
+	text-transform: capitalize;
+}
+
 body p,a,h3,ul,li,button {
 	font-size: var(--ast-global-size-text);
 }
@@ -144,6 +148,10 @@ ul {
 
 li ul {
 	list-style: circle;
+}
+
+li::first-letter {
+	text-transform: uppercase;
 }
 
 .gap-8px {
