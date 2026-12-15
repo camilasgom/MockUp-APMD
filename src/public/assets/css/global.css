@@ -407,13 +407,14 @@ p a, ul li a {
 }
 
 .mc-text-howUse-content img {
+	grid-column: 1 / 2;
 	max-width: 100%;
   	height: auto;
 	box-shadow: var(--ast-global-box-shadow-0-0-1);
 }
 
-.mc-howUse-divider {
-	border-bottom: var(--ast-num-0_1em) solid var(--ast-global-color-11);
+.mc-text-howUse-content:first-child {
+	grid-column: 2 / 3;
 }
 
 .preview-text {
@@ -482,7 +483,7 @@ p a, ul li a {
 	text-decoration: none;
 }
 
-@media(max-width: 80em) {
+@media(max-width: 95em) {
 	.mc-text-howUse-content {
 		grid-template-columns: auto;
 	}
