@@ -174,7 +174,7 @@
             <div class="line-break"></div>
 
             <div style="display: flex; justify-content: center;">
-                <p>Última atualização: Maio de 2026 | Versão do site: 2.0 | Contato: apmd@social.mg.gov.br</p>
+                <p>Última atualização: <span id="ultimaAtualizacao"></span> | Versão do site: 3.0 | Contato: apmd@social.mg.gov.br</p>
             </div>
         </section>
     </main>
@@ -184,6 +184,20 @@
     <script type="text/javascript">
         $("#head_content").load("/src/public/assets//php/headernav.html");
         $("#foot_content").load("/src/public/assets//php/footer.html");
+    </script>
+
+    <script>
+        const dataAtualizacao = "2026-12-01";
+
+        const dataFormatada = new Date(
+            dataAtualizacao + "T12:00:00"
+        ).toLocaleDateString("pt-BR", {
+            month: "long",
+            year: "numeric"
+        });
+
+        document.getElementById("ultimaAtualizacao").textContent =
+            dataFormatada.charAt(0).toUpperCase() + dataFormatada.slice(1);
     </script>
 </body>
 
