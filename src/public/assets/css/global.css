@@ -4,10 +4,6 @@
 	--ast-global-color-background: var(--ast-global-color-06);
 	--ast-global-color-subtle-background: var(--ast-global-color-03);
 
-	--ast-global-color-dropdown-hover: var(--ast-global-color-07);
-	--ast-global-color-dropdown-background-1: var(--ast-global-color-08);
-	--ast-global-color-dropdown-background-2: var(--ast-global-color-09);
-
 	--ast-global-color-text: var(--ast-global-color-05);
 	--ast-global-color-text-alternative: var(--ast-global-color-06);
 
@@ -84,41 +80,41 @@
 	line-height: 1.5;
 }
 
-body p,a,h1,h2,h3,h4,h5,ul,li,button {
+p,a,h1,h2,h3,h4,h5,ul,li,button {
 	color: var(--ast-global-color-text);
 }
 
-body h1,h2,h3,h4,h5, button {
+h1,h2,h3,h4,h5,button {
 	text-transform: capitalize;
 }
 
-body p,a,h3,ul,li,button {
+p,a,h3,ul,li,button {
 	font-size: var(--ast-global-size-text);
 }
 
-body p,a,ul,li,button {
+p,a,ul,li,button {
 	font-weight: var(--ast-global-weight-text);
 }
 
-body h1 {
+h1 {
 	font-size: var(--ast-global-size-h1);
 	font-weight: var(--ast-global-weight-h1-h2);
 }
 
-body h2 {
+h2 {
 	font-size: var(--ast-global-size-h2);
 	font-weight: var(--ast-global-weight-h1-h2);
 }
 
-body h3 {
+h3 {
 	font-weight: var(--ast-global-weight-h3);
 }
 
-body h4 {
+h4 {
 	font-size: 1.4em;
 }
 
-body h5 {
+h5 {
 	font-size: 1.2em;
 }
 
@@ -235,10 +231,6 @@ li::first-letter {
 	text-decoration: underline;
 }
 
-p a, ul li a {
-	font-weight: var(--ast-global-weight-text-alternative);
-}
-
 .mc-card-grid {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, 350px);
@@ -308,11 +300,6 @@ p a, ul li a {
 
 .mc-text-green p {
 	color: var(--ast-global-color-secondary);
-}
-
-.mc-text-list-list {
-	display: grid;
-	padding: 0.5em 0;
 }
 
 .mc-search-bar {

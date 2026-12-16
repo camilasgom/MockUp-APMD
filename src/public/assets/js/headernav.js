@@ -1,22 +1,47 @@
 class HeaderNav extends HTMLElement {
     constructor() {
         super();
-        this.root = this.attachShadow({ mode: "open" });
-    }                                                     
-    connectedCallback() {
-        this.root.innerHTML = `
+        this.innerHTML = `
             <style>
-                header {
+                :root {
+                    --ast-global-color-01: #d6f2ee;
+                    --ast-global-color-02: #11a28e;
+                    --ast-global-color-06: #ffffff;
+                    --ast-global-color-07: #0d8d7c;
+                    --ast-global-color-08: #0e9987;
+                    --ast-global-color-09: #0a9482;
+                    
+                    --ast-global-weight-text: 300;
+                    
+                    --ast-global-color-primary: var(--ast-global-color-01);
+                    --ast-global-color-secondary: var(--ast-global-color-02);
+                    
+                    --ast-global-color-dropdown-hover: var(--ast-global-color-07);
+                    --ast-global-color-dropdown-background-1: var(--ast-global-color-08);
+                    --ast-global-color-dropdown-background-2: var(--ast-global-color-09);
+                    
+                    --ast-global-color-text-alternative: var(--ast-global-color-06);
+                }
+
+                * {
+                    font-family: "Alexandria", sans-serif;
+                    margin: 0;
+                    padding: 0;
+                    box-sizing: border-box;
+                    line-height: 1.5;
+                }
+
+                .headerImg {
                     background-color: var(--ast-global-color-primary);
                     display: flex;
-                    height: var(--ast-num-6em);
+                    height: 6em;
                     width: 100%;
                     justify-content: center;
                     align-items: center;
                 }
 
                 nav {
-                    height: var(--ast-num-5em);
+                    height: 5em;
                     justify-content: center;
                     background-color: var(--ast-global-color-secondary);
                     top: 0;
@@ -30,14 +55,14 @@ class HeaderNav extends HTMLElement {
                 nav ul {
                     list-style: none;
                     display: flex;
-                    gap: var(--ast-num-3em);
+                    gap: 3em;
                     margin-inline-start: 0;
                     padding-left: 0;
                 }
 
                 nav ul li {
                     display: flex;
-                    height: var(--ast-num-5em);
+                    height: 5em;
                     width: max-content;
                     align-items: center;
                     justify-content: center;
@@ -62,7 +87,7 @@ class HeaderNav extends HTMLElement {
 
                 .dropdown-menu, .dropdown-menu-1 {
                     display: block;
-                    width: var(--ast-num-17em);
+                    width: 17em;
                     position: absolute;
                     background-color: var(--ast-global-color-dropdown-background-1);
                 }
@@ -77,16 +102,16 @@ class HeaderNav extends HTMLElement {
 
                 .dropdown-menu ul li {
                     display: flex;
-                    min-height: var(--ast-num-3em);
-                    width: var(--ast-num-17em);
-                    height: var(--ast-num-3em);
+                    min-height: 3em;
+                    width: 17em;
+                    height: 3em;
                     align-items: center;
                 }
 
                 .dropdown-menu ul li a {
                     display: flex;
-                    width: var(--ast-num-14em);
-                    height: var(--ast-num-3em);
+                    width: 14em;
+                    height: 3em;
                     align-items: center;
                     justify-content: space-between;
                 }
@@ -98,7 +123,7 @@ class HeaderNav extends HTMLElement {
 
                 .budget, .contracts, .people {
                     top: 0;
-                    left: var(--ast-num-17em);
+                    left: 17em;
                 }
 
                 .dropdown-menu, .budget, .contracts, .people {
@@ -117,14 +142,14 @@ class HeaderNav extends HTMLElement {
                 }
             </style>
 
-            <div id="headernavHTML">
-                <header>
+            <header id="headernavHTML">
+                <div class="headerImg">
                     <img width="172" height="68"
                         src="https://apmdsolucoes.social.mg.gov.br/wp-content/uploads/2026/05/cropped-logoof-172x68.png"
                         class="custom-logo" alt="" decoding="async"
                         srcset="https://apmdsolucoes.social.mg.gov.br/wp-content/uploads/2026/05/cropped-logoof-172x68.png 172w, https://apmdsolucoes.social.mg.gov.br/wp-content/uploads/2026/05/cropped-logoof-300x119.png 300w, https://apmdsolucoes.social.mg.gov.br/wp-content/uploads/2026/05/cropped-logoof-768x304.png 768w, https://apmdsolucoes.social.mg.gov.br/wp-content/uploads/2026/05/cropped-logoof.png 1022w"
                         sizes="(max-width: 172px) 100vw, 172px">
-                </header>
+                </div>
 
                 <nav>
                     <ul>
@@ -176,9 +201,9 @@ class HeaderNav extends HTMLElement {
                         <li><a href="/src/public/pages/about.html">Sobre</a></li>
                     </ul>
                 </nav>
-            </div>
+            </header>
         `;
     }
 };
 
-customElements.define("headernav", HeaderNav);
+customElements.define('headernav-component', HeaderNav);
