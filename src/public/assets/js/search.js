@@ -10,7 +10,9 @@ searchInput.addEventListener('input', (event) => {
     let hasResults = false;
 
     cards.forEach(card => {
-        if(formatString(card.textContent).indexOf(value) !== -1) {
+        const cardTittle = card.querySelector('h3').textContent;
+
+        if(formatString(cardTittle).indexOf(value) !== -1) {
             card.style.display = 'grid';
 
             hasResults = true;
@@ -31,5 +33,7 @@ searchInput.addEventListener('input', (event) => {
 function formatString(value) {
     return value
         .toLowerCase()
-        .trim();
+        .trim()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
 }
