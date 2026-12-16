@@ -302,3 +302,47 @@ class Footer extends HTMLElement {
 }
 
 customElements.define('footer-component', Footer);
+
+class OutOfOrder extends HTMLElement {
+    constructor() {
+        super();
+        this.innerHTML = `
+            <style>
+                .mc-page-out-grid img {
+                    width: 100%;
+                }
+
+                .mc-page-out-grid {
+                    display: grid;
+                    grid-template-columns: auto auto;
+                    align-items: center;
+                    justify-content: center;
+                    gap: var(--ast-num-3em);
+                    padding: 10em 0;
+                }
+
+                .mc-page-out-text-grid {
+                    display: grid;
+                }
+
+                @media(max-width: 56em) {
+                    .mc-page-out-grid {
+                        grid-template-columns: auto;
+                    }
+                }
+            </style>
+            <div class="mc-page-out-grid">
+                <img src="/src/public/assets/img/img_pc_out_of_order.svg">
+                <div class="mc-page-out-text-grid">
+                    <div>
+                        <h3>Página em</h3>
+                        <h2>Construção!</h2>
+                    </div>
+                    <p>Estamos providenciando o conteúdo. <a>AGUARDE!</a></p>
+                </div>
+            </div>
+        `
+    }
+}
+
+customElements.define('out-of-order', OutOfOrder);
