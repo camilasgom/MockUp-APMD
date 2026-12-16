@@ -20,7 +20,7 @@
 	<link rel="stylesheet" href="/src/public/assets/css/global.css" media="all">
 
 	<script src="/src/public/assets/components/headernav-footer-outOfOrder.js" defer></script>
-	<script src="/src/public/assets/components/cmpLoading.js" defer></script>
+	<script src="/src/public/assets/js/search.js" defer></script>
 </head>
 
 <body>
@@ -47,7 +47,13 @@
 			</div>
 
 			<div class="mc-card-grid">
-				<a href="./comp_preview/preview_cmpChat.html" class="mc-card mc-card-relative">
+				<a id="no_results">
+					<div>
+						<p>Nenhum resultado encontrado.</p>
+					</div>
+				</a>
+
+				<a href="./comp_preview/preview_cmpChat.html" class="mc-card">
 					<div class="mc-card-img">
 						<img src="/src/public/assets/img/icon_cmpChat.svg" alt="">
 					</div>

@@ -257,6 +257,16 @@ li::first-letter {
 	padding: var(--ast-padding-2em-0);
 }
 
+#no_results {
+	display: none;
+	height: var(--ast-num-16em);
+}
+
+#no_results div {
+	display: flex;
+	align-items: center;
+}
+
 .mc-card-img {
 	min-width: 100%;
 	min-height: 256px;
@@ -305,7 +315,6 @@ li::first-letter {
 .mc-search-bar {
 	width: 100%;
 	display: flex;
-	height: var(--ast-num-3em);
 	border: 1px solid var(--ast-global-color-11);
 	border-radius: var(--ast-num-0_5em);
 	padding: var(--ast-padding-1em-2em);
