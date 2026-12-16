@@ -326,6 +326,10 @@ class CmpChat extends HTMLElement {
                 min-width: 100px;
             }
 
+            #removeLink {
+                color: #C4C4C4;
+            }
+
             .separator {
                 width: 1px;
                 height: 29px;
@@ -452,7 +456,12 @@ class CmpChat extends HTMLElement {
                         <span class="separator"></span>
 
                         <button data-command="createLink"
-                            title="Inserir link">↗</button>
+                            title="Inserir link">⫘</button>
+
+                        <button data-command="removeLink" id="removeLink"
+                            title="Remover link">⫘</button>
+
+                        <span class="separator"></span>
 
                         <button data-command="removeFormat"
                             title="Remover formatação">Tₓ</button>
@@ -464,6 +473,11 @@ class CmpChat extends HTMLElement {
 
                         <button data-command="insertOrderedList"
                             title="Lista numerada">☷₁</button>
+
+                        <span class="separator"></span>
+
+                        <button data-command=""
+                            title="Lista">⋯</button>
                     </div>
 
                     <div class="writing-area"
@@ -568,6 +582,11 @@ class CmpChat extends HTMLElement {
                     document.execCommand("createLink", false, url);
                 }
 
+                return;
+            }
+
+            if (command === "removeLink") {
+                document.execCommand("unlink", false, null);
                 return;
             }
 
