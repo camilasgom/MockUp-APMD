@@ -114,6 +114,7 @@ class CmpChat extends HTMLElement {
 
     render() {
         this.shadowRoot.innerHTML = `
+        <head><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"></head>
         <style>
             :host {
                 display: block;
@@ -478,11 +479,23 @@ class CmpChat extends HTMLElement {
 
                         <span class="separator"></span>
 
+                        <button data-command="left" value="left" class="textAlign"
+                            title=""><i class="fa-solid fa-align-left"></i></button>
+                        
+                        <button data-command="center" value="center" class="textAlign"
+                            title=""><i class="fa-solid fa-align-center"></i></button>
+
+                        <button data-command="right" value="right" class="textAlign"
+                            title=""><i class="fa-solid fa-align-right"></i></button>
+
+                        <button data-command="justify" value="justify" class="textAlign"
+                            title=""><i class="fa-solid fa-align-justify"></i></button>
+
                         <button data-command="insertUnorderedList"
-                            title="Lista">☷</button>
+                            title="Lista"><i class="fa-solid fa-list-ul"></i></button>
 
                         <button data-command="insertOrderedList"
-                            title="Lista numerada">☷₁</button>
+                            title="Lista numerada"><i class="fa-solid fa-list-ol"></i></button>
 
                         <span class="separator"></span>
 
