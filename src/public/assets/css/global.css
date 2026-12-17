@@ -80,13 +80,12 @@
 	line-height: 1.5;
 }
 
-b {
-	font-weight: 400;
-	color: inherit;
-}
-
 p,a,h1,h2,h3,h4,h5,ul,li,button {
 	color: var(--ast-global-color-text);
+}
+
+b, span {
+	color: inherit;
 }
 
 h1,h2,h3,h4,h5,button {

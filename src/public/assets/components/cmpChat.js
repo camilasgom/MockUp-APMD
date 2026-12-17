@@ -434,12 +434,13 @@ class CmpChat extends HTMLElement {
                 <div class="editor">
 
                     <div class="toolbar">
-                        <select data-command="formatBlock"
+                        <select
                             aria-label="Formatação"
                             title="Escolher formatação">
-                            <option value="p" selected>Formatação</option>
-                            <option value="h3">Título</option>
-                            <option value="p">Parágrafo</option>
+                            <option value="p" data-command="p" selected>Normal</option>
+                            <option value="h1" data-command="h1">Título 1</option>
+                            <option value="h2" data-command="h2">Título 2</option>
+                            <option value="h3" data-command="h3">Título 3</option>
                         </select>
 
                         <span class="separator"></span>
@@ -452,6 +453,15 @@ class CmpChat extends HTMLElement {
 
                         <button data-command="underline"
                             title="Sublinhado"><u>U</u></button>
+
+                        <button data-command="strikethrough"
+                            title="Taxado"><s>S</s></button>
+
+                        <button data-command="subscript"
+                            title="Subscrito">X<sub>2</sub></button>
+
+                        <button data-command="superscript"
+                            title="Subescrito">X<sup>2</sup></button>
 
                         <span class="separator"></span>
 
