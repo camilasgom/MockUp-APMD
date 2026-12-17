@@ -29,6 +29,7 @@ class HeaderNav extends HTMLElement {
                     padding: 0;
                     box-sizing: border-box;
                     line-height: 1.5;
+                    color: var(--ast-global-color-text-alternative);
                 }
 
                 .headerImg {
@@ -60,7 +61,7 @@ class HeaderNav extends HTMLElement {
                     padding-left: 0;
                 }
 
-                nav ul li {
+                nav ul li, .side-bar-ul li a {
                     display: flex;
                     height: 5em;
                     width: max-content;
@@ -126,32 +127,82 @@ class HeaderNav extends HTMLElement {
                     left: 17em;
                 }
 
-                .dropdown-menu, .budget, .contracts, .people {
+                #side-bar {
+                    display: none;
+                    width: 100%;
+                }
+
+                .side-bar-ul {
+                    width: 100%;
+                    height: 100%;
+                    align-items: center;
+                    padding: 0 5em;
+                }
+
+                .side-bar-dropdown {
+                    position: absolute;
+                    display: block;
+                    top: auto;
+                    top: 100%;
+                    left: -5em;
+                    background-color: var(--ast-global-color-dropdown-background-1);
+                    padding: 0;
+                }
+
+                .side-bar-dropdown ul {
+                    display: grid;
+                    gap: 0;
+                }
+
+                .side-bar-dropdown ul li {
+                    height: 5em;
+                    width: 100%;
+                }
+
+                .side-bar-dropdown ul li a {
+                    height: 100%;
+                    width: 100%;
+                    justify-content: left;
+                    padding: 0 5em;
+                }
+
+                #side-bar-btn {
+                    padding-right: 1em;
+                }
+
+                .dropdown-menu, .budget, .contracts, .people, .side-bar-dropdown {
                     display: none;
                 }
 
-                #dropdown-apps:hover .dropdown-menu ,
+                #dropdown-apps:hover .dropdown-menu,
                 #dropdown-budget:hover .budget,
                 #dropdown-contracts:hover .contracts,
-                #dropdown-people:hover .people {
+                #dropdown-people:hover .people,
+                #side-bar-btn:hover .side-bar-dropdown {
                     display: block;
                 }
 
-                .dropdown-menu ul li:hover {
+                .dropdown-menu ul li:hover, .side-bar-dropdown ul li:hover {
                     background-color: var(--ast-global-color-dropdown-hover);
+                }
+
+                @media(max-width: 56em) {
+                    #navbar-normal {
+                        display: none;
+                    }
+
+                    #side-bar {
+                        display: flex;
+                    }
                 }
             </style>
 
             <header id="headernavHTML">
                 <div class="headerImg">
-                    <img width="172" height="68"
-                        src="https://apmdsolucoes.social.mg.gov.br/wp-content/uploads/2026/05/cropped-logoof-172x68.png"
-                        class="custom-logo" alt="" decoding="async"
-                        srcset="https://apmdsolucoes.social.mg.gov.br/wp-content/uploads/2026/05/cropped-logoof-172x68.png 172w, https://apmdsolucoes.social.mg.gov.br/wp-content/uploads/2026/05/cropped-logoof-300x119.png 300w, https://apmdsolucoes.social.mg.gov.br/wp-content/uploads/2026/05/cropped-logoof-768x304.png 768w, https://apmdsolucoes.social.mg.gov.br/wp-content/uploads/2026/05/cropped-logoof.png 1022w"
-                        sizes="(max-width: 172px) 100vw, 172px">
+                    <img src="https://apmdsolucoes.social.mg.gov.br/wp-content/uploads/2026/05/cropped-logoof-172x68.png" alt="" decoding="async">
                 </div>
 
-                <nav>
+                <nav id="navbar-normal">
                     <ul>
                         <li><a href="/src/public/index.html" id="home">Início</a></li>
                         <li id="dropdown-apps">
@@ -162,12 +213,8 @@ class HeaderNav extends HTMLElement {
                                         <a>Gestão Orçamentária<i class="fas fa-solid fa-caret-right"></i></a>
                                         <div class="dropdown-menu-1 budget">
                                             <ul>
-                                                <li>
-                                                    <a href="/src/public/pages/apps/budgetManagement/overview.html">Visão geral</a>
-                                                </li>
-                                                <li>
-                                                    <a href="/src/public/pages/apps/budgetManagement/howImplement.html">Como implementar</a>
-                                                </li>
+                                                <li><a href="/src/public/pages/apps/budgetManagement/overview.html">Visão geral</a></li>
+                                                <li><a href="/src/public/pages/apps/budgetManagement/howImplement.html">Como implementar</a></li>
                                                 <li><a href="/src/public/pages/apps/budgetManagement/howUse.html">Como usar</a></li>
                                             </ul>
                                         </div>
@@ -199,6 +246,22 @@ class HeaderNav extends HTMLElement {
                         </li>
                         <li><a href="/src/public/pages/components/components.html">Componentes</a></li>
                         <li><a href="/src/public/pages/about.html">Sobre</a></li>
+                    </ul>
+                </nav>
+
+                <nav id="side-bar">
+                    <ul class="side-bar-ul">
+                        <li id="side-bar-btn">
+                            <i class="fa-solid fa-bars"></i>
+                            <div class="side-bar-dropdown">
+                                <ul>
+                                    <li><a href="/src/public/index.html" id="home">Início</a></li>
+                                    <li><a href="/src/public/pages/apps/apps.html" id="aplicativos">Aplicativos</a></li>
+                                    <li><a href="/src/public/pages/components/components.html">Componentes</a></li>
+                                    <li><a href="/src/public/pages/about.html">Sobre</a></li>
+                                </ul>
+                            </div>
+                        </li>
                     </ul>
                 </nav>
             </header>
