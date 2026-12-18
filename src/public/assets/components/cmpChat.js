@@ -319,7 +319,8 @@ class CmpChat extends HTMLElement {
                 font-size: 13px;
             }
 
-            .toolbar button:hover {
+            .toolbar button:hover,
+            .toolbar button.active {
                 background: #eee;
             }
 
@@ -348,6 +349,11 @@ class CmpChat extends HTMLElement {
                 overflow-y: auto;
                 color: #222;
                 line-height: 1.5;
+                text-align: left;
+            }
+
+            .writing-area p {
+                text-align: inherit;
             }
 
             .writing-area:empty::before {
@@ -479,17 +485,17 @@ class CmpChat extends HTMLElement {
 
                         <span class="separator"></span>
 
-                        <button data-command="left" value="left" class="textAlign"
-                            title=""><i class="fa-solid fa-align-left"></i></button>
+                        <button data-command="left" value="left"
+                            title="Alinhar à esquerda"><i class="fa-solid fa-align-left"></i></button>
                         
-                        <button data-command="center" value="center" class="textAlign"
-                            title=""><i class="fa-solid fa-align-center"></i></button>
+                        <button data-command="center" value="center"
+                            title="Alinhar ao centro"><i class="fa-solid fa-align-center"></i></button>
 
-                        <button data-command="right" value="right" class="textAlign"
-                            title=""><i class="fa-solid fa-align-right"></i></button>
+                        <button data-command="right" value="right"
+                            title="Alinhar à direita"><i class="fa-solid fa-align-right"></i></button>
 
-                        <button data-command="justify" value="justify" class="textAlign"
-                            title=""><i class="fa-solid fa-align-justify"></i></button>
+                        <button data-command="justify" value="justify"
+                            title="Justificar"><i class="fa-solid fa-align-justify"></i></button>
 
                         <button data-command="insertUnorderedList"
                             title="Lista"><i class="fa-solid fa-list-ul"></i></button>
@@ -605,15 +611,40 @@ class CmpChat extends HTMLElement {
                     document.execCommand("createLink", false, url);
                 }
 
+                this.updateToolbar();
                 return;
             }
 
             if (command === "removeLink") {
                 document.execCommand("unlink", false, null);
+                this.updateToolbar();
                 return;
             }
 
+            const alignCommands = {
+                left: "justifyLeft",
+                center: "justifyCenter",
+                right: "justifyRight",
+                justify: "justifyFull"
+            };
+
+            if (alignCommands[command]) {
+                document.execCommand(alignCommands[command], false, null);
+                this.updateToolbar();
+                return;
+            }
+
+            document.addEventListener("selectionchange", () => {
+                const selection = this.shadowRoot.getSelection();
+
+                if (selection && editor.contains(selection.anchorNode)) {
+                    this.updateToolbar();
+                }
+            });
+
             document.execCommand(command, false, null);
+
+            this.updateToolbar();
         });
 
         root.querySelector(".toolbar select").addEventListener(
@@ -721,6 +752,39 @@ class CmpChat extends HTMLElement {
         );
 
         this.updateMessages();
+    }
+
+    updateToolbar() {
+        const root = this.shadowRoot;
+        const editor = root.querySelector(".writing-area");
+
+        const commands = {
+            bold: "bold",
+            italic: "italic",
+            underline: "underline",
+            strikethrough: "strikeThrough",
+            subscript: "subscript",
+            superscript: "superscript",
+            left: "justifyLeft",
+            center: "justifyCenter",
+            right: "justifyRight",
+            justify: "justifyFull",
+            insertUnorderedList: "insertUnorderedList",
+            insertOrderedList: "insertOrderedList"
+        };
+
+        Object.entries(commands).forEach(([buttonCommand, execCommand]) => {
+            const button = root.querySelector(
+                `.toolbar button[data-command="${buttonCommand}"]`
+            );
+
+            if (button) {
+                button.classList.toggle(
+                    "active",
+                    document.queryCommandState(execCommand)
+                );
+            }
+        });
     }
 
     async copyComment(id) {
