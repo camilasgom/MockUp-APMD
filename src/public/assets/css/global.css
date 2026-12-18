@@ -442,27 +442,19 @@ li::first-letter {
 }
 
 .component-card {
-	min-width: 100%;
+	min-width: max-content;
 	min-height: var(--ast-num-35em);
 	background-color: var(--ast-global-color-14);
 	border-radius: var(--ast-num-1em);
-	position: relative;
 }
 
 .component {
-	position: absolute;
-	width: 90%;
-	max-height: 90%;
+	position: relative;
+	min-width: max-content;
+	padding: 5em;
 	top: 50%;
 	left: 50%;
 	translate: -50% -50%;
-	box-shadow: var(--ast-global-box-shadow-0-0-1);
-}
-
-.component iframe {
-	display: block;
-	min-width: 100%;
-	min-height: 500px;
 }
 
 #btnCopy {

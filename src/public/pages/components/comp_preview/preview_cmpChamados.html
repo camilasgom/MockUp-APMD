@@ -20,6 +20,7 @@
     <link rel="stylesheet" href="/src/public/assets/css/global.css" media="all">
 
 	<script src="/src/public/assets/components/headernav-footer-outOfOrder.js" defer></script>
+    <script src="/src/public/assets/components/cmpChamados.js" defer></script>
 </head>
 
 <body>
@@ -53,7 +54,12 @@
                 </div>
 
                 <div class="component-card componentPreview">
-                    <out-of-order></out-of-order>
+                    <cmp-chamados class="component"
+                        titulo-app="Título Aplicativo"
+                        nome-usuario="Nome Completo"
+                        minimo-assunto="25"
+                        minimo-descricao="100">
+                    </cmp-chamados>
                 </div>
 
                 <div class="componentYaml gap-8px display-none">
