@@ -92,7 +92,7 @@ class CmpChamados extends HTMLElement {
           border:0; 
           background:transparent; 
           color:${c.corFonte}; 
-          font-size:22px; 
+          font-size:13px; 
           line-height:1;
         }
         
@@ -142,7 +142,7 @@ class CmpChamados extends HTMLElement {
           position:absolute;
           z-index:2;
           left:16px;
-          top:-1px;
+          top:-13px;
           width:163px;
           height:26px;
           background:${c.corBase};
@@ -156,18 +156,8 @@ class CmpChamados extends HTMLElement {
         }
         
         .large-close {
-          position:absolute;
-          top:10px;
-          right:12px;
-          border:1.5px solid #555;
-          border-radius:50%;
-          background:white;
           color:#555;
-          width:19px;
-          height:19px;
-          padding:0;
-          font-size:14px;
-          line-height:15px;
+          font-size: 12px;
         }
         
         .form-content {
@@ -380,7 +370,7 @@ class CmpChamados extends HTMLElement {
         
         .request-label {
           position:absolute;
-          top:160px;
+          top:180px;
           right:43px;
           font-size:10px;
         }
@@ -492,7 +482,7 @@ class CmpChamados extends HTMLElement {
           Chamados ${this.escape(this.config.titulo)}
         </header>
 
-        <button class="close" aria-label="Fechar" title="Fechar">×</button>
+        <button class="close" aria-label="Fechar" title="Fechar"><i class="fa-regular fa-circle-xmark"></i></button>
 
         <div class="home-actions">
           <button class="home-btn" data-action="novo">
@@ -524,7 +514,7 @@ class CmpChamados extends HTMLElement {
           Novo Chamado
         </div>
 
-        <button class="large-close" aria-label="Fechar"><i class="fa-solid fa-xmark"></i></button>
+        <button class="close large-close" aria-label="Fechar" title="Fechar"><i class="fa-regular fa-circle-xmark"></i></button>
 
         <div class="form-content">
           <input class="field" id="assunto" maxlength="75" 
@@ -561,9 +551,8 @@ class CmpChamados extends HTMLElement {
         </div>
       </section>`;
 
-    stage.querySelector('.large-close').addEventListener('click', () => { 
-      this.tela = 'inicial'; this.renderScreen(); 
-    });
+    stage.querySelector('.close').addEventListener('click', () => { 
+      this.tela = 'inicial'; this.renderScreen(); });
 
     stage.querySelector('.attach-trigger').addEventListener('click', () => 
       this.shadowRoot.querySelector('#filePicker').click()
@@ -645,7 +634,7 @@ class CmpChamados extends HTMLElement {
       <section class="large-panel" aria-label="Todos Chamados">
         <div class="tab-title">Todos Chamado</div>
 
-        <button class="large-close" aria-label="Fechar"><i class="fa-solid fa-xmark"></i></button>
+        <button class="close large-close" aria-label="Fechar" title="Fechar"><i class="fa-regular fa-circle-xmark"></i></button>
 
         <div class="list-content">
           <div class="filters">
@@ -724,9 +713,8 @@ class CmpChamados extends HTMLElement {
         </div>
       </section>`;
 
-    stage.querySelector('.large-close').addEventListener('click', () => { 
-      this.tela = 'inicial'; this.renderScreen(); 
-    });
+    stage.querySelector('.close').addEventListener('click', () => { 
+      this.tela = 'inicial'; this.renderScreen(); });
     
     stage.querySelector('#fStatus').value = this.filtros.status;
     
