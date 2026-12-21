@@ -67,7 +67,7 @@ class CmpChamados extends HTMLElement {
           width:min(465px, calc(100vw - 24px));
           height:200px;
           background:${c.fundo};
-          border-radius:0 0 15px 15px;
+          border-radius:15px;
           overflow:visible;
         }
         
@@ -80,6 +80,7 @@ class CmpChamados extends HTMLElement {
           justify-content:center;
           font-size:15px;
           font-weight:600;
+          border-radius:15px 15px 0 0;
         }
         
         .close {
@@ -216,6 +217,7 @@ class CmpChamados extends HTMLElement {
         .attach-empty {
           margin-bottom:20px;
           font-size:12px;
+          color:black:
         }
         
         .attach-trigger {
@@ -535,7 +537,7 @@ class CmpChamados extends HTMLElement {
               <span>
                 <i class="fa-solid fa-paperclip"></i>
               </span> 
-                Anexar arquivo
+                <input id="filePicker" type="file" multiple hidden>Anexar arquivo
             </button>
           </div>
         </div>
@@ -632,7 +634,7 @@ class CmpChamados extends HTMLElement {
 
     stage.innerHTML = `
       <section class="large-panel" aria-label="Todos Chamados">
-        <div class="tab-title">Todos Chamado</div>
+        <div class="tab-title">Todos Chamados</div>
 
         <button class="close large-close" aria-label="Fechar" title="Fechar"><i class="fa-regular fa-circle-xmark"></i></button>
 
