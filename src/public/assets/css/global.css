@@ -9,10 +9,10 @@
 
 	--ast-global-color-search-bar: var(--ast-global-color-11);
 
-	--ast-global-box-shadow-0-0-0_5: 0 0 0.5em var(--ast-global-color-10);
-	--ast-global-box-shadow-0-0-1: 0 0 1em var(--ast-global-color-10);
-	--ast-global-box-shadow-btn: 0 0 0.3em 0.01em var(--ast-global-color-10);
-	--ast-global-box-shadow-card-img: 0 0 .5em var(--ast-global-color-14);
+	--ast-global-box-shadow-0-0-0_5: 0 0 var(--ast-num-0_5em) var(--ast-global-color-10);
+	--ast-global-box-shadow-0-0-1: 0 0 var(--ast-num-1em) var(--ast-global-color-10);
+	--ast-global-box-shadow-btn: 0 0 var(--ast-num-0_3em) var(--ast-num-0_01em) var(--ast-global-color-10);
+	--ast-global-box-shadow-card-img: 0 0 var(--ast-num-0_5em) var(--ast-global-color-14);
 
 	--ast-global-color-01: #d6f2ee;
 	--ast-global-color-02: #11a28e;
@@ -36,8 +36,11 @@
 	--ast-global-size-text-card: var(--ast-num-0_8em);
 	--ast-global-size-icon: var(--ast-num-1_5em);
 
+	--ast-num-0_01em: 0.01em;
+	--ast-num-0_05em: 0.05em;
 	--ast-num-0_1em: 0.1em;
 	--ast-num-0_25em: 0.25em;
+	--ast-num-0_3em: 0.3em;
 	--ast-num-0_5em: 0.5em;
 	--ast-num-0_8em: 0.8em;
 	--ast-num-1_25em: 1.25em;
@@ -58,18 +61,18 @@
 	--ast-global-weight-text: 300;
 	--ast-global-weight-text-alternative: 400;
 
-	--ast-border-bottom-welcome: 0.05em solid #B2B2B2;
+	--ast-border-bottom-welcome: var(--ast-num-0_05em) solid #B2B2B2;
 
 	--ast-margin-95-95: calc(100% - 95%) calc(100% - 95%);
 	--ast-padding-95: calc(100% - 95%);
-	--ast-padding-1em-0: 1em 0;
-	--ast-padding-2em: 2em;
-	--ast-padding-2em-0: 2em 0;
-	--ast-padding-1em-2em: 1em 2em;
-	--ast-padding-5em-90: 5em calc(100% - 90%);
+	--ast-padding-1em-0: var(--ast-num-1em) 0;
+	--ast-padding-2em: var(--ast-num-2em);
+	--ast-padding-2em-0: var(--ast-num-2em) 0;
+	--ast-padding-1em-2em: var(--ast-num-1em) var(--ast-num-2em);
+	--ast-padding-5em-90: var(--ast-num-5em) calc(100% - 90%);
 
-	--ast-border-radius-0_5-0: 0.5em 0;
-	--ast-border-radius-0_5-0_5-0: 0.5em 0.5em 0 0;
+	--ast-border-radius-0_5-0: var(--ast-num-0_5em) 0;
+	--ast-border-radius-0_5-0_5-0: var(--ast-num-0_5em) var(--ast-num-0_5em) 0 0;
 }
 
 * {
@@ -125,7 +128,7 @@ h5 {
 pre {
 	position: absolute;
 	width: 100%;
-	min-height: 560px;
+	min-height: var(--ast-num-35em);
 	max-height: 100%;
 	background-color: var(--ast-global-color-15);
 	color: var(--ast-global-color-06);
@@ -237,7 +240,7 @@ li::first-letter {
 
 .mc-card-grid {
 	display: grid;
-	grid-template-columns: repeat(auto-fit, 350px);
+	grid-template-columns: repeat(auto-fit, 21.5em);
 	grid-auto-rows: auto;
 	justify-content: center;
 	gap: var(--ast-num-2em);
@@ -253,7 +256,7 @@ li::first-letter {
 
 .mc-card:hover {
 	box-shadow: var(--ast-global-box-shadow-0-0-1);
-	transform: translateY(5px);
+	transform: translateY(var(--ast-num-0_5em));
 	transition: 0.5s;
 }
 
@@ -273,7 +276,7 @@ li::first-letter {
 
 .mc-card-img {
 	min-width: 100%;
-	min-height: 256px;
+	min-height: var(--ast-num-16em);
 	position: relative;
 }
 
@@ -288,7 +291,7 @@ li::first-letter {
 
 .mc-card-text {
 	display: block;
-	min-height: 127px;
+	min-height: 8em;
 	background-color: var(--ast-global-color-secondary);
 	padding: var(--ast-padding-1em-2em);
 }
@@ -319,7 +322,7 @@ li::first-letter {
 .mc-search-bar {
 	width: 100%;
 	display: flex;
-	border: 1px solid var(--ast-global-color-11);
+	border: var(--ast-num-0_01em) solid var(--ast-global-color-11);
 	border-radius: var(--ast-num-0_5em);
 	padding: var(--ast-padding-1em-2em);
 }
@@ -451,7 +454,7 @@ li::first-letter {
 .component {
 	position: relative;
 	min-width: max-content;
-	padding: 5em;
+	padding: var(--ast-num-5em);
 	top: 50%;
 	left: 50%;
 	translate: -50% -50%;
@@ -470,8 +473,8 @@ li::first-letter {
 	transition: 0.5s;
 	background-size: 200% auto;
 	color: var(--ast-global-color-06);
-	box-shadow: 0 0 20px #eee;
-	border-radius: 10px;
+	box-shadow: 0 0 var(--ast-num-1_25em) #eee;
+	border-radius: var(--ast-num-0_8em);
 	display: block;
 	outline: none;
 	border: none;
