@@ -771,42 +771,40 @@ class CmpChamados extends HTMLElement {
 
           <div class="request-label">Solicitação:</div>
 
-          <div class="tickets">
-            ${lista.length ? lista.map(item => `
-              <article class="ticket" data-id="${this.escape(item.id)}">
-                <div class="avatar">
-                  <i class="fa-solid fa-image"></i>
-                </div>
-                
-                <div>
-                  ${this.escape(item.resolutor || 'Resolutor não definido')}
-                  <div style="font-size:11px;color:#777;margin-top:3px">${this.escape(item.assunto)}</div>
-                </div>
+          ${this.chamados.length > 0 ? `
+            <div class="tickets">
+              ${lista.map(item => `
+                <article class="ticket" data-id="${this.escape(item.id)}">
 
-                <button class="ticket-chat" title="Informações do chamado">
-                  <i class="fa-solid fa-comment"></i>
-                </button>
-
-                <button class="ticket-status" title="${this.escape(item.status)}"></button>
-
-              </article>`).join('') : `
-                <article class="ticket">
                   <div class="avatar">
-                    <i class="fa-solid fa-image"></i>
+                    <i class="fa-solid fa-circle-user"></i>
                   </div>
 
                   <div>
-                    Resolutor não definido
+                    ${this.escape(item.resolutor || 'Resolutor não definido')}
+
+                    <div
+                      title="${this.escape(item.assunto)}"
+                      style="font-size:11px;color:#777;margin-top:3px"
+                    >
+                      ${this.escape(
+                        Array.from(item.assunto).length > 27
+                          ? Array.from(item.assunto).slice(0, 27).join('') + '...'
+                          : item.assunto
+                      )}
+                    </div>
                   </div>
-                  
-                  <button class="ticket-chat" title="Chat">
+
+                  <button class="ticket-chat" title="Informações do chamado">
                     <i class="fa-solid fa-comment"></i>
                   </button>
-                  
-                  <button class="ticket-status" aria-label="Sem status"></button>
+
+                  <button class="ticket-status" title="${this.escape(item.status)}"></button>
+
                 </article>
-              `}
-          </div>
+              `).join('')}
+            </div>
+          ` : ''}
         </div>
       </section>`;
 
