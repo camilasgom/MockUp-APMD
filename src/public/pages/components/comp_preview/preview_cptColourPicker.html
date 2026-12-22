@@ -57,416 +57,146 @@
                     <cptColourPicker class="component"></cptColourPicker>
                 </div>
 
-                <div class="componentYaml gap-8px display-none">
-                    <button id="btnCopy">Copiar</button>
-                    <div class="component-card">
-                        <pre>
-                            <code id="code">
-                                ComponentDefinitions:
-                                cptColourPicker:
-                                    DefinitionType: CanvasComponent
-                                    AllowCustomization: true
-                                    CustomProperties:
-                                    ChosenColour:
-                                        PropertyKind: Output
-                                        DisplayName: Chosen Colour
-                                        Description: The currently selected colour in the colour picker component
-                                        DataType: Color
-                                    ColorA:
-                                        PropertyKind: Output
-                                        DisplayName: ColorA
-                                        Description: Uma propriedade personalizada
-                                        DataType: Text
-                                    ColorB:
-                                        PropertyKind: Output
-                                        DisplayName: ColorB
-                                        Description: Uma propriedade personalizada
-                                        DataType: Text
-                                    ColorG:
-                                        PropertyKind: Output
-                                        DisplayName: ColorG
-                                        Description: Uma propriedade personalizada
-                                        DataType: Text
-                                    ColorR:
-                                        PropertyKind: Output
-                                        DisplayName: ColorR
-                                        Description: Uma propriedade personalizada
-                                        DataType: Text
-                                    ColourTable:
-                                        PropertyKind: Output
-                                        DisplayName: ColourTable
-                                        Description: A table of hue, saturation and lightness values.
-                                        DataType: Table
-                                    DefaultColour:
-                                        PropertyKind: Input
-                                        DisplayName: Default Colour
-                                        Description: The colour that the component will start on (or the closest available)
-                                        RaiseOnReset: true
-                                        DataType: Color
-                                        Default: =RGBA(40, 112, 134, 1)
-                                    HSLtoRGB:
-                                        PropertyKind: OutputFunction
-                                        DisplayName: HSLtoRGB
-                                        Description: Converts HSL to an RGB Colour.
-                                        DataType: Record
-                                        Parameters:
-                                        - h:
-                                            Description: h
-                                            DataType: Number
-                                            Default: =100
-                                        - s:
-                                            Description: s
-                                            DataType: Number
-                                            Default: =100
-                                        - l:
-                                            Description: l
-                                            DataType: Number
-                                            Default: =100
-                                    HUEtoRGB:
-                                        PropertyKind: OutputFunction
-                                        DisplayName: HUEtoRGB
-                                        Description: Helper function to convert hue to RGB.
-                                        DataType: Number
-                                        Parameters:
-                                        - p:
-                                            Description: p
-                                            DataType: Number
-                                            Default: =100
-                                        - q:
-                                            Description: q
-                                            DataType: Number
-                                            Default: =100
-                                        - t:
-                                            Description: t
-                                            DataType: Number
-                                            Default: =100
-                                    NearestNumber:
-                                        PropertyKind: OutputFunction
-                                        DisplayName: Nearest Number
-                                        Description: Finds the nearest number in the number table to the target number
-                                        DataType: Number
-                                        Parameters:
-                                        - NumberTable:
-                                            Description: NumberTable
+                <div class="componentYaml gap-27px display-none">
+                    <div class="gap-8px">
+                        <button id="btnCopy">Copiar</button>
+                        <div class="component-card">
+                            <pre>
+                                <code id="code">
+                                    ComponentDefinitions:
+                                    cptColourPicker:
+                                        DefinitionType: CanvasComponent
+                                        AllowCustomization: true
+                                        CustomProperties:
+                                        ChosenColour:
+                                            PropertyKind: Output
+                                            DisplayName: Chosen Colour
+                                            Description: The currently selected colour in the colour picker component
+                                            DataType: Color
+                                        ColorA:
+                                            PropertyKind: Output
+                                            DisplayName: ColorA
+                                            Description: Uma propriedade personalizada
+                                            DataType: Text
+                                        ColorB:
+                                            PropertyKind: Output
+                                            DisplayName: ColorB
+                                            Description: Uma propriedade personalizada
+                                            DataType: Text
+                                        ColorG:
+                                            PropertyKind: Output
+                                            DisplayName: ColorG
+                                            Description: Uma propriedade personalizada
+                                            DataType: Text
+                                        ColorR:
+                                            PropertyKind: Output
+                                            DisplayName: ColorR
+                                            Description: Uma propriedade personalizada
+                                            DataType: Text
+                                        ColourTable:
+                                            PropertyKind: Output
+                                            DisplayName: ColourTable
+                                            Description: A table of hue, saturation and lightness values.
                                             DataType: Table
-                                            Default: =[1,2,3,4]
-                                        - TargetNumber:
-                                            Description: TargetNumber
+                                        DefaultColour:
+                                            PropertyKind: Input
+                                            DisplayName: Default Colour
+                                            Description: The colour that the component will start on (or the closest available)
+                                            RaiseOnReset: true
+                                            DataType: Color
+                                            Default: =RGBA(40, 112, 134, 1)
+                                        HSLtoRGB:
+                                            PropertyKind: OutputFunction
+                                            DisplayName: HSLtoRGB
+                                            Description: Converts HSL to an RGB Colour.
+                                            DataType: Record
+                                            Parameters:
+                                            - h:
+                                                Description: h
+                                                DataType: Number
+                                                Default: =100
+                                            - s:
+                                                Description: s
+                                                DataType: Number
+                                                Default: =100
+                                            - l:
+                                                Description: l
+                                                DataType: Number
+                                                Default: =100
+                                        HUEtoRGB:
+                                            PropertyKind: OutputFunction
+                                            DisplayName: HUEtoRGB
+                                            Description: Helper function to convert hue to RGB.
                                             DataType: Number
-                                            Default: =100
-                                    RGBtoHSL:
-                                        PropertyKind: OutputFunction
-                                        DisplayName: RGBtoHSL
-                                        Description: Converts RGB to an HSL Colour.
-                                        DataType: Record
-                                        Parameters:
-                                        - r:
-                                            Description: Red
+                                            Parameters:
+                                            - p:
+                                                Description: p
+                                                DataType: Number
+                                                Default: =100
+                                            - q:
+                                                Description: q
+                                                DataType: Number
+                                                Default: =100
+                                            - t:
+                                                Description: t
+                                                DataType: Number
+                                                Default: =100
+                                        NearestNumber:
+                                            PropertyKind: OutputFunction
+                                            DisplayName: Nearest Number
+                                            Description: Finds the nearest number in the number table to the target number
                                             DataType: Number
-                                            Default: =100
-                                        - g:
-                                            Description: Green
+                                            Parameters:
+                                            - NumberTable:
+                                                Description: NumberTable
+                                                DataType: Table
+                                                Default: =[1,2,3,4]
+                                            - TargetNumber:
+                                                Description: TargetNumber
+                                                DataType: Number
+                                                Default: =100
+                                        RGBtoHSL:
+                                            PropertyKind: OutputFunction
+                                            DisplayName: RGBtoHSL
+                                            Description: Converts RGB to an HSL Colour.
+                                            DataType: Record
+                                            Parameters:
+                                            - r:
+                                                Description: Red
+                                                DataType: Number
+                                                Default: =100
+                                            - g:
+                                                Description: Green
+                                                DataType: Number
+                                                Default: =100
+                                            - b:
+                                                Description: Blue
+                                                DataType: Number
+                                                Default: =100
+                                        Rows:
+                                            PropertyKind: Input
+                                            DisplayName: Rows
+                                            Description: Rows/Columns in picker
+                                            RaiseOnReset: true
                                             DataType: Number
-                                            Default: =100
-                                        - b:
-                                            Description: Blue
-                                            DataType: Number
-                                            Default: =100
-                                    Rows:
-                                        PropertyKind: Input
-                                        DisplayName: Rows
-                                        Description: Rows/Columns in picker
-                                        RaiseOnReset: true
-                                        DataType: Number
-                                        Default: =9
-                                    botaoSalvar:
-                                        PropertyKind: Event
-                                        DisplayName: botaoSalvar
-                                        Description: Uma propriedade personalizada
-                                        ReturnType: None
-                                        Default: =
-                                    toggleCor:
-                                        PropertyKind: Output
-                                        DisplayName: toggleCor
-                                        Description: Uma propriedade personalizada
-                                        DataType: Boolean
-                                    Properties:
-                                    ChosenColour: |-
-                                        =With({RGB:cptColourPicker.HSLtoRGB(varSelected.H,varSelected.S,galLightness.Selected.Value)},
-                                        RGBA(RGB.R,RGB.G,RGB.B,RGB.A)
-                                        )
-                                    ColorA: |-
-                                        =With(
-                                            {
-                                                RGB: cptColourPicker.HSLtoRGB(
-                                                    varSelected.H,
-                                                    varSelected.S,
-                                                    galLightness.Selected.Value
-                                                )
-                                            },
-                                            RGB.A
-                                        )
-                                    ColorB: |-
-                                        =With(
-                                            {
-                                                RGB: cptColourPicker.HSLtoRGB(
-                                                    varSelected.H,
-                                                    varSelected.S,
-                                                    galLightness.Selected.Value
-                                                )
-                                            },
-                                            RGB.B
-                                        )
-                                    ColorG: |-
-                                        =With(
-                                            {
-                                                RGB: cptColourPicker.HSLtoRGB(
-                                                    varSelected.H,
-                                                    varSelected.S,
-                                                    galLightness.Selected.Value
-                                                )
-                                            },
-                                            RGB.G
-                                        )
-                                    ColorR: |-
-                                        =With(
-                                            {
-                                                RGB: cptColourPicker.HSLtoRGB(
-                                                    varSelected.H,
-                                                    varSelected.S,
-                                                    galLightness.Selected.Value
-                                                )
-                                            },
-                                            $"#{Dec2Hex(
-                                                RGB.R,
-                                                2
-                                            )}{Dec2Hex(
-                                                RGB.G,
-                                                2
-                                            )}{Dec2Hex(
-                                                RGB.B,
-                                                2
-                                            )}"
-                                        )
-                                    ColourTable: |-
-                                        =ForAll(Sequence(cptColourPicker.Rows,cptColourPicker.Rows,-1) As S,
-                                            ForAll(Sequence(cptColourPicker.Rows,0) As H,
-                                                {
-                                                    H:H.Value/(cptColourPicker.Rows),
-                                                    S:(S.Value-1)/(cptColourPicker.Rows-1),
-                                                    L:0.5
-                                                }
-                                            )
-                                        )
-                                    HSLtoRGB: |-
-                                        =//Adapted to PowerFx from https://stackoverflow.com/questions/2353211/hsl-to-rgb-color-conversion
-                                        If(
-                                            s = 0,
-                                            With(
-                                                {
-                                                    x: Round(
-                                                        l * 255,
-                                                        0
-                                                    )
-                                                },
-                                                {
-                                                    R: x,
-                                                    G: x,
-                                                    B: x,
-                                                    A: 1
-                                                }
-                                            ),
-                                            With(
-                                                {
-                                                    q: If(
-                                                        l < 0.5,
-                                                        l * (1 + s),
-                                                        l + s - l * s
-                                                    )
-                                                },
-                                                With(
-                                                    {p: 2 * l - q},
-                                                    {
-                                                        R: Round(
-                                                            cptColourPicker.HUEtoRGB(
-                                                                p,
-                                                                q,
-                                                                h + 1 / 3
-                                                            ) * 255,
-                                                            0
-                                                        ),
-                                                        G: Round(
-                                                            cptColourPicker.HUEtoRGB(
-                                                                p,
-                                                                q,
-                                                                h
-                                                            ) * 255,
-                                                            0
-                                                        ),
-                                                        B: Round(
-                                                            cptColourPicker.HUEtoRGB(
-                                                                p,
-                                                                q,
-                                                                h - 1/3
-                                                            ) * 255,
-                                                            0
-                                                        ),
-                                                        A: 1
-                                                    }
-                                                )
-                                            )
-                                        )
-                                    HUEtoRGB: |-
-                                        =With({T:
-                                            If(
-                                                t < 0, t + 1,
-                                                t > 1, t - 1,
-                                                t
-                                            )},
-                                            If(
-                                                T < 1/6, p + (q - p) * 6 * T,
-                                                T < 1/2, q,
-                                                T < 2/3, p + (q - p) * (2/3 - T) * 6,
-                                                p
-                                            )
-                                        )
-                                    NearestNumber: |-
-                                        =First(
-                                            SortByColumns(
-                                                AddColumns(
-                                                    NumberTable,
-                                                    Difference,
-                                                    Abs(ThisRecord.Value - TargetNumber)
-                                                ),
-                                                "Difference"
-                                            )
-                                        ).Value
-                                    OnReset: |-
-                                        =Set(varDefaultColourRGB,With({ColourText:Text(ParseJSON(JSON(cptColourPicker.DefaultColour)))},{R:Hex2Dec(Mid(ColourText,2,2)),G:Hex2Dec(Mid(ColourText,4,2)),B:Hex2Dec(Mid(ColourText,6,2))}));
-                                        Set(varDefaultColourHSL,cptColourPicker.RGBtoHSL(varDefaultColourRGB.R,varDefaultColourRGB.G,varDefaultColourRGB.B));
-                                        Set(SL_Values,ForAll(Sequence(cptColourPicker.Rows,cptColourPicker.Rows,-1) As S,
-                                            (S.Value-1)/(cptColourPicker.Rows-1)
-                                        ));
-                                        Set(H_Values,ForAll(Sequence(cptColourPicker.Rows,0) As H,
-                                            H.Value/(cptColourPicker.Rows)
-                                        ));
-                                        Set(varSelected,
-                                            {
-                                                H:cptColourPicker.NearestNumber(H_Values,varDefaultColourHSL.H),
-                                                S:cptColourPicker.NearestNumber(SL_Values,varDefaultColourHSL.S),
-                                                L:0.5
-                                            }
-                                        );
-                                        Set(varDefaultL,
-                                            {Value:cptColourPicker.NearestNumber(SL_Values,varDefaultColourHSL.L)}
-                                        );
-                                        Set(varHasSelected,false);
-                                    RGBtoHSL: |-
-                                        =//Adapted to PowerFx from https://stackoverflow.com/questions/2353211/hsl-to-rgb-color-conversion
-                                        With({r1 : r/255, g1 : g/255, b1 : b/255},
-                                        With({vmax: Max(r1, g1, b1), vmin: Min(r1, g1, b1)},
-                                        With({a:(vmax + vmin) / 2, d: vmax-vmin},
-                                            If(vmax=vmin,
-                                                {H:0,S:0,L:a},
-                                                {
-                                                    H:With({h1:If(vmax = r1,(g1 - b1) / d + (If(g1 < b1,6,0)),vmax = g1,(b1 - r1) / d + 2,vmax = b1,(r1 - g1) / d + 4)},h1/6),
-                                                    S:If(a > 0.5, d/(2-vmax-vmin), d/(vmax+vmin)),
-                                                    L:a
-                                                }
-                                            )
-                                        )))
-                                    toggleCor: =Toggle2.Checked
-                                    Children:
-                                    - galLightness:
-                                        Control: Gallery@2.15.0
-                                        Variant: Vertical
+                                            Default: =9
+                                        botaoSalvar:
+                                            PropertyKind: Event
+                                            DisplayName: botaoSalvar
+                                            Description: Uma propriedade personalizada
+                                            ReturnType: None
+                                            Default: =
+                                        toggleCor:
+                                            PropertyKind: Output
+                                            DisplayName: toggleCor
+                                            Description: Uma propriedade personalizada
+                                            DataType: Boolean
                                         Properties:
-                                            BorderColor: =RGBA(0, 18, 107, 1)
-                                            Default: |-
-                                            =If(varHasSelected, 
-                                            Index(ShowColumns(Self.AllItems,Value),Round(Self.AllItemsCount/2,0)),
-                                            varDefaultL
+                                        ChosenColour: |-
+                                            =With({RGB:cptColourPicker.HSLtoRGB(varSelected.H,varSelected.S,galLightness.Selected.Value)},
+                                            RGBA(RGB.R,RGB.G,RGB.B,RGB.A)
                                             )
-                                            Height: =RoundDown(Parent.Height*.9/cptColourPicker.Rows,0)*cptColourPicker.Rows
-                                            Items: |-
-                                            =ForAll(Sequence(cptColourPicker.Rows,cptColourPicker.Rows,-1),
-                                            (ThisRecord.Value-1)/(cptColourPicker.Rows-1)
-                                            )
-                                            ShowScrollbar: =false
-                                            TemplatePadding: =0
-                                            TemplateSize: =RoundDown(Self.Height/cptColourPicker.Rows,0)
-                                            Width: =Parent.Width*.1
-                                            X: =Parent.Width*0.9
-                                        Children:
-                                            - recColourChosenLightness:
-                                                Control: Rectangle@2.3.0
-                                                Properties:
-                                                BorderColor: =With({i:Min(255*(1.5-ThisItem.Value),255)},RGBA(i, i, i, 1))
-                                                BorderThickness: =RoundUp(If(ThisItem.IsSelected,Self.Width*0.2,0),0)
-                                                Fill: |-
-                                                    =With({RGB:cptColourPicker.HSLtoRGB(varSelected.H,varSelected.S,ThisItem.Value)},
-                                                        RGBA(RGB.R,RGB.G,RGB.B,RGB.A)
-                                                    )
-                                                Height: =Parent.TemplateHeight
-                                                TabIndex: =0
-                                                Width: =Parent.Width
-                                    - galSaturation:
-                                        Control: Gallery@2.15.0
-                                        Variant: Vertical
-                                        Properties:
-                                            BorderColor: =RGBA(0, 18, 107, 1)
-                                            Default: =LookUp(cptColourPicker.ColourTable,varSelected in ThisRecord.Value)
-                                            Height: =Parent.Height*.9
-                                            Items: =cptColourPicker.ColourTable
-                                            ShowScrollbar: =false
-                                            TemplatePadding: =0
-                                            TemplateSize: =RoundDown(Self.Height/cptColourPicker.Rows,0)
-                                            Width: =Parent.Width*.9
-                                        Children:
-                                            - galHue:
-                                                Control: Gallery@2.15.0
-                                                Variant: Horizontal
-                                                Properties:
-                                                BorderColor: =RGBA(0, 18, 107, 1)
-                                                Default: =varSelected
-                                                Height: =Parent.TemplateHeight
-                                                Items: =ThisItem.Value
-                                                ShowScrollbar: =false
-                                                TemplatePadding: =0
-                                                TemplateSize: =RoundDown(Self.Width/cptColourPicker.Rows,0)
-                                                Width: =Parent.Width
-                                                Children:
-                                                - recColourFixedLightness:
-                                                    Control: Rectangle@2.3.0
-                                                    Properties:
-                                                        BorderColor: =RGBA(255, 255, 255, 1)
-                                                        BorderThickness: =RoundUp(If(ThisItem.H=varSelected.H&&ThisItem.S=varSelected.S,Self.Width*0.2,0),0)
-                                                        Fill: |-
-                                                        =With({RGB:cptColourPicker.HSLtoRGB(ThisItem.H,ThisItem.S,ThisItem.L)},
-                                                            RGBA(RGB.R,RGB.G,RGB.B,RGB.A)
-                                                        )
-                                                        Height: =Parent.Height
-                                                        OnSelect: =Set(varSelected,ThisItem);Set(varHasSelected,true);Reset(galLightness);
-                                                        TabIndex: =0
-                                                        Width: =Parent.TemplateWidth
-                                    - recColourChosen:
-                                        Control: Rectangle@2.3.0
-                                        Properties:
-                                            BorderColor: =RGBA(0, 18, 107, 1)
-                                            Fill: =cptColourPicker.ChosenColour
-                                            Height: =Parent.Height*.1
-                                            Width: =Parent.Width*.4
-                                            X: =Parent.Width-Self.Width
-                                            Y: =Parent.Height-Self.Height
-                                    - lblColourChosen:
-                                        Control: Label@2.5.1
-                                        Properties:
-                                            BorderColor: =RGBA(0, 18, 107, 1)
-                                            Font: =Font.'Open Sans'
-                                            FontWeight: =FontWeight.Semibold
-                                            Height: =Parent.Height*.1
-                                            Size: =If(Self.Width<100,6,Self.Width<200,8,Self.Width<300,12,Self.Width<400,16,Self.Width<500,20,24)
-                                            Text: |-
+                                        ColorA: |-
                                             =With(
                                                 {
                                                     RGB: cptColourPicker.HSLtoRGB(
@@ -475,7 +205,40 @@
                                                         galLightness.Selected.Value
                                                     )
                                                 },
-                                                $"R:{RGB.R} G:{RGB.G} B:{RGB.B}{Char(10)}#{Dec2Hex(
+                                                RGB.A
+                                            )
+                                        ColorB: |-
+                                            =With(
+                                                {
+                                                    RGB: cptColourPicker.HSLtoRGB(
+                                                        varSelected.H,
+                                                        varSelected.S,
+                                                        galLightness.Selected.Value
+                                                    )
+                                                },
+                                                RGB.B
+                                            )
+                                        ColorG: |-
+                                            =With(
+                                                {
+                                                    RGB: cptColourPicker.HSLtoRGB(
+                                                        varSelected.H,
+                                                        varSelected.S,
+                                                        galLightness.Selected.Value
+                                                    )
+                                                },
+                                                RGB.G
+                                            )
+                                        ColorR: |-
+                                            =With(
+                                                {
+                                                    RGB: cptColourPicker.HSLtoRGB(
+                                                        varSelected.H,
+                                                        varSelected.S,
+                                                        galLightness.Selected.Value
+                                                    )
+                                                },
+                                                $"#{Dec2Hex(
                                                     RGB.R,
                                                     2
                                                 )}{Dec2Hex(
@@ -486,67 +249,309 @@
                                                     2
                                                 )}"
                                             )
-                                            Width: |-
-                                            =//Parent.Width*,5
-                                            recColourChosen.X - Button5.Width - 6
-                                            Y: =Parent.Height-Self.Height
-                                    - Toggle2:
-                                        Control: ModernToggle@1.0.1
-                                        Properties:
-                                            BasePaletteColor: =App.Theme.Colors.Primary
-                                            Color: =If(Toggle2.Checked = false,Color.White,Color.Black)
-                                            FontWeight: =""
-                                            Height: =recColourChosen.Height
-                                            Label: =If(Toggle2.Checked = false,"Branco","Preto")
-                                            LabelPosition: ="After"
-                                            OnCheck: =
-                                            OnUncheck: =
-                                            Size: =0
-                                            Width: =recColourChosen.Width/2
-                                            X: |-
-                                            =//recColourChosen.X + Self.Width
-                                            Parent.Width - Self.Width
-                                            Y: =recColourChosen.Y
-                                    - TextCanvas7:
-                                        Control: ModernText@1.0.2
-                                        Properties:
-                                            Align: =Align.Right
-                                            Color: =If(Toggle2.Checked = false,Color.White,Color.Black)
-                                            Height: =recColourChosen.Height
-                                            PaddingBottom: =0
-                                            PaddingLeft: =0
-                                            PaddingRight: =0
-                                            PaddingTop: =0
-                                            RadiusBottomLeft: =0
-                                            RadiusBottomRight: =0
-                                            RadiusTopLeft: =0
-                                            RadiusTopRight: =0
-                                            Size: =14
-                                            Text: ="Texto:"
-                                            Width: |-
-                                            =//recColourChosen.Width/2
-                                            Toggle2.X - recColourChosen.X
-                                            X: =recColourChosen.X
-                                            Y: =recColourChosen.Y
-                                    - Button5:
-                                        Control: ModernButton@1.0.0
-                                        Properties:
-                                            BasePaletteColor: =RGBA(156, 220, 79, 1)
-                                            Height: =lblColourChosen.Height -14
-                                            Icon: ="Save"
-                                            OnSelect: =cptColourPicker.botaoSalvar()
-                                            RadiusBottomLeft: =10
-                                            RadiusBottomRight: =10
-                                            RadiusTopLeft: =10
-                                            RadiusTopRight: =10
-                                            Size: =If(Self.Width<100,14,Self.Width<200,18,Self.Width<300,22,Self.Width<400,26,Self.Width<500,30,34)
-                                            Text: ="Salvar"
-                                            Width: =Parent.Width / 5
-                                            X: =recColourChosen.X - Self.Width - 6
-                                            Y: =lblColourChosen.Y+ lblColourChosen.Height/2 - Self.Height/2
-                                >
-                            </code>
-                        </pre>
+                                        ColourTable: |-
+                                            =ForAll(Sequence(cptColourPicker.Rows,cptColourPicker.Rows,-1) As S,
+                                                ForAll(Sequence(cptColourPicker.Rows,0) As H,
+                                                    {
+                                                        H:H.Value/(cptColourPicker.Rows),
+                                                        S:(S.Value-1)/(cptColourPicker.Rows-1),
+                                                        L:0.5
+                                                    }
+                                                )
+                                            )
+                                        HSLtoRGB: |-
+                                            =//Adapted to PowerFx from https://stackoverflow.com/questions/2353211/hsl-to-rgb-color-conversion
+                                            If(
+                                                s = 0,
+                                                With(
+                                                    {
+                                                        x: Round(
+                                                            l * 255,
+                                                            0
+                                                        )
+                                                    },
+                                                    {
+                                                        R: x,
+                                                        G: x,
+                                                        B: x,
+                                                        A: 1
+                                                    }
+                                                ),
+                                                With(
+                                                    {
+                                                        q: If(
+                                                            l < 0.5,
+                                                            l * (1 + s),
+                                                            l + s - l * s
+                                                        )
+                                                    },
+                                                    With(
+                                                        {p: 2 * l - q},
+                                                        {
+                                                            R: Round(
+                                                                cptColourPicker.HUEtoRGB(
+                                                                    p,
+                                                                    q,
+                                                                    h + 1 / 3
+                                                                ) * 255,
+                                                                0
+                                                            ),
+                                                            G: Round(
+                                                                cptColourPicker.HUEtoRGB(
+                                                                    p,
+                                                                    q,
+                                                                    h
+                                                                ) * 255,
+                                                                0
+                                                            ),
+                                                            B: Round(
+                                                                cptColourPicker.HUEtoRGB(
+                                                                    p,
+                                                                    q,
+                                                                    h - 1/3
+                                                                ) * 255,
+                                                                0
+                                                            ),
+                                                            A: 1
+                                                        }
+                                                    )
+                                                )
+                                            )
+                                        HUEtoRGB: |-
+                                            =With({T:
+                                                If(
+                                                    t < 0, t + 1,
+                                                    t > 1, t - 1,
+                                                    t
+                                                )},
+                                                If(
+                                                    T < 1/6, p + (q - p) * 6 * T,
+                                                    T < 1/2, q,
+                                                    T < 2/3, p + (q - p) * (2/3 - T) * 6,
+                                                    p
+                                                )
+                                            )
+                                        NearestNumber: |-
+                                            =First(
+                                                SortByColumns(
+                                                    AddColumns(
+                                                        NumberTable,
+                                                        Difference,
+                                                        Abs(ThisRecord.Value - TargetNumber)
+                                                    ),
+                                                    "Difference"
+                                                )
+                                            ).Value
+                                        OnReset: |-
+                                            =Set(varDefaultColourRGB,With({ColourText:Text(ParseJSON(JSON(cptColourPicker.DefaultColour)))},{R:Hex2Dec(Mid(ColourText,2,2)),G:Hex2Dec(Mid(ColourText,4,2)),B:Hex2Dec(Mid(ColourText,6,2))}));
+                                            Set(varDefaultColourHSL,cptColourPicker.RGBtoHSL(varDefaultColourRGB.R,varDefaultColourRGB.G,varDefaultColourRGB.B));
+                                            Set(SL_Values,ForAll(Sequence(cptColourPicker.Rows,cptColourPicker.Rows,-1) As S,
+                                                (S.Value-1)/(cptColourPicker.Rows-1)
+                                            ));
+                                            Set(H_Values,ForAll(Sequence(cptColourPicker.Rows,0) As H,
+                                                H.Value/(cptColourPicker.Rows)
+                                            ));
+                                            Set(varSelected,
+                                                {
+                                                    H:cptColourPicker.NearestNumber(H_Values,varDefaultColourHSL.H),
+                                                    S:cptColourPicker.NearestNumber(SL_Values,varDefaultColourHSL.S),
+                                                    L:0.5
+                                                }
+                                            );
+                                            Set(varDefaultL,
+                                                {Value:cptColourPicker.NearestNumber(SL_Values,varDefaultColourHSL.L)}
+                                            );
+                                            Set(varHasSelected,false);
+                                        RGBtoHSL: |-
+                                            =//Adapted to PowerFx from https://stackoverflow.com/questions/2353211/hsl-to-rgb-color-conversion
+                                            With({r1 : r/255, g1 : g/255, b1 : b/255},
+                                            With({vmax: Max(r1, g1, b1), vmin: Min(r1, g1, b1)},
+                                            With({a:(vmax + vmin) / 2, d: vmax-vmin},
+                                                If(vmax=vmin,
+                                                    {H:0,S:0,L:a},
+                                                    {
+                                                        H:With({h1:If(vmax = r1,(g1 - b1) / d + (If(g1 < b1,6,0)),vmax = g1,(b1 - r1) / d + 2,vmax = b1,(r1 - g1) / d + 4)},h1/6),
+                                                        S:If(a > 0.5, d/(2-vmax-vmin), d/(vmax+vmin)),
+                                                        L:a
+                                                    }
+                                                )
+                                            )))
+                                        toggleCor: =Toggle2.Checked
+                                        Children:
+                                        - galLightness:
+                                            Control: Gallery@2.15.0
+                                            Variant: Vertical
+                                            Properties:
+                                                BorderColor: =RGBA(0, 18, 107, 1)
+                                                Default: |-
+                                                =If(varHasSelected, 
+                                                Index(ShowColumns(Self.AllItems,Value),Round(Self.AllItemsCount/2,0)),
+                                                varDefaultL
+                                                )
+                                                Height: =RoundDown(Parent.Height*.9/cptColourPicker.Rows,0)*cptColourPicker.Rows
+                                                Items: |-
+                                                =ForAll(Sequence(cptColourPicker.Rows,cptColourPicker.Rows,-1),
+                                                (ThisRecord.Value-1)/(cptColourPicker.Rows-1)
+                                                )
+                                                ShowScrollbar: =false
+                                                TemplatePadding: =0
+                                                TemplateSize: =RoundDown(Self.Height/cptColourPicker.Rows,0)
+                                                Width: =Parent.Width*.1
+                                                X: =Parent.Width*0.9
+                                            Children:
+                                                - recColourChosenLightness:
+                                                    Control: Rectangle@2.3.0
+                                                    Properties:
+                                                    BorderColor: =With({i:Min(255*(1.5-ThisItem.Value),255)},RGBA(i, i, i, 1))
+                                                    BorderThickness: =RoundUp(If(ThisItem.IsSelected,Self.Width*0.2,0),0)
+                                                    Fill: |-
+                                                        =With({RGB:cptColourPicker.HSLtoRGB(varSelected.H,varSelected.S,ThisItem.Value)},
+                                                            RGBA(RGB.R,RGB.G,RGB.B,RGB.A)
+                                                        )
+                                                    Height: =Parent.TemplateHeight
+                                                    TabIndex: =0
+                                                    Width: =Parent.Width
+                                        - galSaturation:
+                                            Control: Gallery@2.15.0
+                                            Variant: Vertical
+                                            Properties:
+                                                BorderColor: =RGBA(0, 18, 107, 1)
+                                                Default: =LookUp(cptColourPicker.ColourTable,varSelected in ThisRecord.Value)
+                                                Height: =Parent.Height*.9
+                                                Items: =cptColourPicker.ColourTable
+                                                ShowScrollbar: =false
+                                                TemplatePadding: =0
+                                                TemplateSize: =RoundDown(Self.Height/cptColourPicker.Rows,0)
+                                                Width: =Parent.Width*.9
+                                            Children:
+                                                - galHue:
+                                                    Control: Gallery@2.15.0
+                                                    Variant: Horizontal
+                                                    Properties:
+                                                    BorderColor: =RGBA(0, 18, 107, 1)
+                                                    Default: =varSelected
+                                                    Height: =Parent.TemplateHeight
+                                                    Items: =ThisItem.Value
+                                                    ShowScrollbar: =false
+                                                    TemplatePadding: =0
+                                                    TemplateSize: =RoundDown(Self.Width/cptColourPicker.Rows,0)
+                                                    Width: =Parent.Width
+                                                    Children:
+                                                    - recColourFixedLightness:
+                                                        Control: Rectangle@2.3.0
+                                                        Properties:
+                                                            BorderColor: =RGBA(255, 255, 255, 1)
+                                                            BorderThickness: =RoundUp(If(ThisItem.H=varSelected.H&&ThisItem.S=varSelected.S,Self.Width*0.2,0),0)
+                                                            Fill: |-
+                                                            =With({RGB:cptColourPicker.HSLtoRGB(ThisItem.H,ThisItem.S,ThisItem.L)},
+                                                                RGBA(RGB.R,RGB.G,RGB.B,RGB.A)
+                                                            )
+                                                            Height: =Parent.Height
+                                                            OnSelect: =Set(varSelected,ThisItem);Set(varHasSelected,true);Reset(galLightness);
+                                                            TabIndex: =0
+                                                            Width: =Parent.TemplateWidth
+                                        - recColourChosen:
+                                            Control: Rectangle@2.3.0
+                                            Properties:
+                                                BorderColor: =RGBA(0, 18, 107, 1)
+                                                Fill: =cptColourPicker.ChosenColour
+                                                Height: =Parent.Height*.1
+                                                Width: =Parent.Width*.4
+                                                X: =Parent.Width-Self.Width
+                                                Y: =Parent.Height-Self.Height
+                                        - lblColourChosen:
+                                            Control: Label@2.5.1
+                                            Properties:
+                                                BorderColor: =RGBA(0, 18, 107, 1)
+                                                Font: =Font.'Open Sans'
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =Parent.Height*.1
+                                                Size: =If(Self.Width<100,6,Self.Width<200,8,Self.Width<300,12,Self.Width<400,16,Self.Width<500,20,24)
+                                                Text: |-
+                                                =With(
+                                                    {
+                                                        RGB: cptColourPicker.HSLtoRGB(
+                                                            varSelected.H,
+                                                            varSelected.S,
+                                                            galLightness.Selected.Value
+                                                        )
+                                                    },
+                                                    $"R:{RGB.R} G:{RGB.G} B:{RGB.B}{Char(10)}#{Dec2Hex(
+                                                        RGB.R,
+                                                        2
+                                                    )}{Dec2Hex(
+                                                        RGB.G,
+                                                        2
+                                                    )}{Dec2Hex(
+                                                        RGB.B,
+                                                        2
+                                                    )}"
+                                                )
+                                                Width: |-
+                                                =//Parent.Width*,5
+                                                recColourChosen.X - Button5.Width - 6
+                                                Y: =Parent.Height-Self.Height
+                                        - Toggle2:
+                                            Control: ModernToggle@1.0.1
+                                            Properties:
+                                                BasePaletteColor: =App.Theme.Colors.Primary
+                                                Color: =If(Toggle2.Checked = false,Color.White,Color.Black)
+                                                FontWeight: =""
+                                                Height: =recColourChosen.Height
+                                                Label: =If(Toggle2.Checked = false,"Branco","Preto")
+                                                LabelPosition: ="After"
+                                                OnCheck: =
+                                                OnUncheck: =
+                                                Size: =0
+                                                Width: =recColourChosen.Width/2
+                                                X: |-
+                                                =//recColourChosen.X + Self.Width
+                                                Parent.Width - Self.Width
+                                                Y: =recColourChosen.Y
+                                        - TextCanvas7:
+                                            Control: ModernText@1.0.2
+                                            Properties:
+                                                Align: =Align.Right
+                                                Color: =If(Toggle2.Checked = false,Color.White,Color.Black)
+                                                Height: =recColourChosen.Height
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                RadiusBottomLeft: =0
+                                                RadiusBottomRight: =0
+                                                RadiusTopLeft: =0
+                                                RadiusTopRight: =0
+                                                Size: =14
+                                                Text: ="Texto:"
+                                                Width: |-
+                                                =//recColourChosen.Width/2
+                                                Toggle2.X - recColourChosen.X
+                                                X: =recColourChosen.X
+                                                Y: =recColourChosen.Y
+                                        - Button5:
+                                            Control: ModernButton@1.0.0
+                                            Properties:
+                                                BasePaletteColor: =RGBA(156, 220, 79, 1)
+                                                Height: =lblColourChosen.Height -14
+                                                Icon: ="Save"
+                                                OnSelect: =cptColourPicker.botaoSalvar()
+                                                RadiusBottomLeft: =10
+                                                RadiusBottomRight: =10
+                                                RadiusTopLeft: =10
+                                                RadiusTopRight: =10
+                                                Size: =If(Self.Width<100,14,Self.Width<200,18,Self.Width<300,22,Self.Width<400,26,Self.Width<500,30,34)
+                                                Text: ="Salvar"
+                                                Width: =Parent.Width / 5
+                                                X: =recColourChosen.X - Self.Width - 6
+                                                Y: =lblColourChosen.Y+ lblColourChosen.Height/2 - Self.Height/2
+                                    >
+                                </code>
+                            </pre>
+                        </div>
+                    </div>
+                    <div class="gap-27px">
+                        <p>O componente completo, <code class="cmpName">cptColourPicker</code>, consiste em um único arquivo YAML. Copie-o aqui e, em seguida, cole-o no Power Apps Studio.</p>
                     </div>
                 </div>
             </section>

@@ -488,6 +488,17 @@ li::first-letter {
 	cursor: pointer;
 }
 
+.cmpName {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace;
+	color:inherit;
+	padding-left: .375rem;
+	padding-right: .375rem;
+	--tw-bg-opacity: 1;
+	background-color: rgb(243 244 246 / var(--tw-bg-opacity, 1));
+	border-radius: .25rem;
+
+}
+
 @media(max-width: 95em) {
 	.mc-text-howUse-content {
 		grid-template-columns: auto;

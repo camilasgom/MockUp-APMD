@@ -1,4 +1,3 @@
-
 class CmpChamados extends HTMLElement {
   constructor() {
     super();
@@ -240,6 +239,22 @@ class CmpChamados extends HTMLElement {
           font-size:12px;
           margin:8px 0;
           padding-left:18px;
+          list-style:none;
+        }
+
+        .file-list li {
+          display:flex;
+          align-items:center;
+          gap:7px;
+          margin-bottom:8px;
+          color:#444;
+          overflow-wrap:anywhere;
+        }
+
+        .file-list li i {
+          color:#4A6B75;
+          font-size:13px;
+          flex-shrink:0;
         }
         
         .form-actions {
@@ -460,8 +475,18 @@ class CmpChamados extends HTMLElement {
     `;
 
     this.shadowRoot.querySelector('#filePicker').addEventListener('change', e => {
-      this.anexos = [...this.anexos, ...Array.from(e.target.files || [])];
-      this.renderForm();
+
+      // Capturar os arquivos selecionados
+      const novosArquivos = Array.from(e.target.files || []);
+
+      // Adicionar à lista existente
+      this.anexos.push(...novosArquivos);
+
+      // Atualizar somente a área de anexos
+      this.atualizarAnexos();
+
+      // Permitir selecionar novamente o mesmo arquivo
+      e.target.value = '';
     });
 
     this.renderScreen();
@@ -527,17 +552,26 @@ class CmpChamados extends HTMLElement {
           </textarea>
 
           <div class="attach-box">
-            <div class="attach-empty">
-              ${this.anexos.length ? 'Arquivos anexados:' : 'Não há nada em anexo.'}
+            <div class="attach-empty" id="anexosStatus">
+              ${this.anexos.length
+                ? `${this.anexos.length} arquivo(s) anexado(s):`
+                : 'Não há nada em anexo.'}
             </div>
 
-            ${this.anexos.length ? `<ul class="file-list">${this.anexos.map(f => `<li>${this.escape(f.name)}</li>`).join('')}</ul>` : ''}
+            <ul class="file-list" id="anexosLista">
+              ${this.anexos.map((f, index) => `
+                <li>
+                  <i class="fa-regular fa-file"></i>
+                  ${this.escape(f.name)}
+                </li>
+              `).join('')}
+            </ul>
             
             <button class="attach-trigger" type="button">
               <span>
                 <i class="fa-solid fa-paperclip"></i>
-              </span> 
-                <input id="filePicker" type="file" multiple hidden>Anexar arquivo
+              </span>
+              Anexar arquivo
             </button>
           </div>
         </div>
@@ -564,6 +598,8 @@ class CmpChamados extends HTMLElement {
       stage.querySelector('#assunto').value = '';
       stage.querySelector('#descricao').value = '';
       this.anexos = [];
+      this.shadowRoot.querySelector('#filePicker').value = '';
+
       this.renderForm(stage);
       this.notify('Campos do formulário redefinidos.');
     });
@@ -571,46 +607,105 @@ class CmpChamados extends HTMLElement {
     stage.querySelector('[data-action="send"]').addEventListener('click', () => this.enviar(stage));
   }
 
+  atualizarAnexos() {
+
+    const status = this.shadowRoot.querySelector('#anexosStatus');
+    const lista = this.shadowRoot.querySelector('#anexosLista');
+
+    if (!status || !lista) return;
+
+    // Atualizar quantidade de arquivos
+    status.textContent = this.anexos.length
+      ? `${this.anexos.length} arquivo(s) anexado(s):`
+      : 'Não há nada em anexo.';
+
+    // Atualizar nomes dos arquivos
+    lista.innerHTML = this.anexos.map((arquivo, index) => `
+      <li>
+        <i class="fa-regular fa-file"></i>
+        ${this.escape(arquivo.name)}
+      </li>
+    `).join('');
+
+  }
+
   enviar(stage) {
     const assunto = stage.querySelector('#assunto').value.trim();
     const descricao = stage.querySelector('#descricao').value.trim();
+
     const minA = this.config.minimoAssunto;
     const minD = this.config.minimoDescricao;
 
-    if (assunto.length < minA) return 
-      this.notify(`O Assunto deve conter entre ${minA} e 75 caracteres! Quantidade atual: ${assunto.length}.`);
+    // Validar assunto
+    if (assunto.length < minA) {
+      this.notify(
+        `O Assunto deve conter entre ${minA} e 75 caracteres! Quantidade atual: ${assunto.length}.`
+      );
+      return;
+    }
 
-    if (descricao.length < minD) return 
-      this.notify(`A Descrição deve conter entre ${minD} e 1000 caracteres! Quantidade atual: ${descricao.length}.`);
+    // Validar descrição
+    if (descricao.length < minD) {
+      this.notify(
+        `A Descrição deve conter entre ${minD} e 1000 caracteres! Quantidade atual: ${descricao.length}.`
+      );
+      return;
+    }
 
+    // Verificar chamados semelhantes
     const palavras = assunto.toLocaleLowerCase().split(/\s+/).filter(Boolean);
 
     const duplicado = this.chamados.find(item => {
-      const iguais = palavras.filter(p => item.assunto.toLocaleLowerCase().includes(p)).length;
-      return palavras.length && (iguais / palavras.length) > .7;
+      const iguais = palavras.filter(p =>
+        item.assunto.toLocaleLowerCase().includes(p)
+      ).length;
+
+      return palavras.length && (iguais / palavras.length) > 0.7;
     });
 
     if (duplicado && !confirm(
       `Assunto do chamado encontrado: ${duplicado.assunto}\nHá um chamado com assunto semelhante. Deseja criar outro mesmo assim?`
-    )) return;
+    )) {
+      return;
+    }
 
-    if (!confirm(this.anexos.length ? 
-      `Tem certeza que deseja enviar o chamado de assunto '${assunto}'?` : `Tem certeza que deseja enviar o chamado de assunto '${assunto}' sem nenhum anexo?\nPrints relacionados ajudam na resolução.`
-    )) return;
+    // Confirmar envio
+    const mensagem = this.anexos.length
+      ? `Tem certeza que deseja enviar o chamado de assunto '${assunto}'?`
+      : `Tem certeza que deseja enviar o chamado de assunto '${assunto}' sem nenhum anexo?\nPrints relacionados ajudam na resolução.`;
 
-    this.chamados.unshift({
-      id: (globalThis.crypto?.randomUUID?.() || String(Date.now())),
-      assunto, descricao, status: 'Em Andamento',
+    if (!confirm(mensagem)) {
+      return;
+    }
+
+    // Criar chamado
+    const novoChamado = {
+      id: globalThis.crypto?.randomUUID?.() || String(Date.now()),
+      assunto,
+      descricao,
+      status: 'Em Andamento',
       solicitante: this.getAttribute('nome-usuario') || 'Nome Completo',
       resolutor: 'Resolutor não definido',
-      dataSolicitacao: new Date(), anexos: [...this.anexos]
-    });
+      dataSolicitacao: new Date(),
+      anexos: [...this.anexos]
+    };
+
+    this.chamados.unshift(novoChamado);
 
     this.anexos = [];
     this.tela = 'lista';
+
     this.renderScreen();
-    this.notify('Chamado criado com sucesso! Você pode conferir o status na área de Acessar Chamados.');
-    this.dispatchEvent(new CustomEvent('cmp-chamado-criado', { detail: this.chamados[0], bubbles: true, composed: true }));
+
+    this.notify(
+      'Chamado criado com sucesso! Você pode conferir o status na área de Acessar Chamados.'
+    );
+
+    this.dispatchEvent(new CustomEvent('cmp-chamado-criado', {
+      detail: novoChamado,
+      bubbles: true,
+      composed: true
+    }));
   }
 
   renderList(stage) {
