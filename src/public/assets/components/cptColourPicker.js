@@ -4,16 +4,13 @@ class CptColourPicker extends HTMLElement {
 
         this.attachShadow({ mode: "open" });
 
-        // Propriedades equivalentes às entradas do Power Apps
         this.rows = 9;
-        this.defaultColour = "#287086";
+        this.defaultColour = "#FFFFFF";
 
-        // Estado do componente
         this.selectedColour = this.defaultColour;
         this.textColour = "white";
         this.toastTimer = null;
 
-        // Cores-base da paleta
         this.hues = [
             0, 30, 60, 120, 180,
             200, 240, 280, 320
@@ -41,7 +38,7 @@ class CptColourPicker extends HTMLElement {
 
     connectedCallback() {
         this.defaultColour =
-            this.getAttribute("default-colour") || "#287086";
+            this.getAttribute("default-colour") || "#FFFFFF";
 
         this.rows = Math.max(
             2,
@@ -54,7 +51,6 @@ class CptColourPicker extends HTMLElement {
         this.updateSelectedColour();
     }
 
-    // Converte HSL para RGB
     hslToRgb(h, s, l) {
         let r, g, b;
 
@@ -91,7 +87,6 @@ class CptColourPicker extends HTMLElement {
         };
     }
 
-    // Converte RGB para HSL
     rgbToHsl(r, g, b) {
         r /= 255;
         g /= 255;
@@ -131,7 +126,6 @@ class CptColourPicker extends HTMLElement {
         return { H: h, S: s, L: l };
     }
 
-    // Converte hexadecimal para RGB
     hexToRgb(hex) {
         hex = hex.replace("#", "");
 
@@ -150,7 +144,6 @@ class CptColourPicker extends HTMLElement {
         };
     }
 
-    // Converte RGB para hexadecimal
     rgbToHex(r, g, b) {
         return "#" + [r, g, b]
             .map(value => value.toString(16).padStart(2, "0"))
@@ -158,7 +151,6 @@ class CptColourPicker extends HTMLElement {
             .toUpperCase();
     }
 
-    // Localiza a cor mais próxima na paleta
     findNearestColour(target) {
         let nearest = null;
         let smallestDifference = Infinity;
@@ -186,7 +178,6 @@ class CptColourPicker extends HTMLElement {
         return nearest;
     }
 
-    // Gera a tabela de cores
     getPalette() {
         const palette = [];
 
@@ -202,7 +193,6 @@ class CptColourPicker extends HTMLElement {
             }
         });
 
-        // Coluna monocromática
         for (let i = 0; i < this.rows; i++) {
             palette.push({
                 h: 0,
@@ -214,7 +204,6 @@ class CptColourPicker extends HTMLElement {
         return palette;
     }
 
-    // Estrutura e CSS
     render() {
         this.shadowRoot.innerHTML = `
             <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -241,7 +230,7 @@ class CptColourPicker extends HTMLElement {
                     --color-blue: #0000FF;
                     --color-purple: #AA00FF;
                     --color-pink: #FF00AA;
-                    --color-black-white: #FFFF;
+                    --color-black-white: #FFFFFF;
                 }
 
                 * {
@@ -567,7 +556,7 @@ class CptColourPicker extends HTMLElement {
                     height: 64px;
                     width: 640px;
                     gap: 105px;
-                    padding-left: 10px;
+                    padding: 0 10px;
                     align-items: center;
                     background-color: #FAFAFA;
                 }
@@ -611,6 +600,12 @@ class CptColourPicker extends HTMLElement {
                     filter: brightness(1.1);
                 }
 
+                #input-flex {
+                    display: flex;
+                    gap: 5px;
+                    align-items: center;
+                }
+
                 .toggle {
                     display: none;
                 }
@@ -625,6 +620,15 @@ class CptColourPicker extends HTMLElement {
                     cursor: pointer;
                     transition: background .3s ease;
                     position: relative;
+                }
+
+                .toggle-text {
+                    color: transparent;
+                }
+
+                #input-flex:has(.toggle:checked) .toggle-text {
+                    display: block;
+                    color: black;
                 }
 
                 .toggle-label::before {
@@ -746,9 +750,15 @@ class CptColourPicker extends HTMLElement {
                         Salvar
                     </button>
 
-                    <div>
-                        <input type="checkbox" id="toggle" class="toggle">
-                        <label for="toggle" class="toggle-label" title="Alternar cor do texto"></label>
+                    <div id="input-flex">
+                        <p class="toggle-text">Texto:</p>
+
+                        <div>
+                            <input type="checkbox" id="toggle" class="toggle">
+                            <label for="toggle" class="toggle-label" title="Alternar cor do texto"></label>
+                        </div>
+
+                        <p class="toggle-text">Preto</p>
                     </div>
                 </footer>
 
@@ -759,6 +769,7 @@ class CptColourPicker extends HTMLElement {
                         <strong>Cor salva com sucesso!</strong>
                         <span id="toast-hex"></span>
                         <span id="toast-rgb"></span>
+                        <span id="toast-text-colour"></span>
                     </div>
 
                     <i class="fa-solid fa-circle-check"></i>
@@ -770,7 +781,6 @@ class CptColourPicker extends HTMLElement {
         this.addEvents();
     }
 
-    // Monta as 10 colunas da paleta
     renderGrid() {
         const grid = this.shadowRoot.querySelector("#colourpicker-grid");
 
@@ -827,7 +837,6 @@ class CptColourPicker extends HTMLElement {
         this.updateSelectedColour();
     }
 
-    // Seleciona a cor correspondente à célula clicada
     selectCellColour(cell) {
         const backgroundColour = getComputedStyle(cell).backgroundColor;
 
@@ -844,13 +853,11 @@ class CptColourPicker extends HTMLElement {
         this.updateSelectedColour();
     }
 
-    // Seleciona uma cor
     selectColour(hex) {
         this.selectedColour = hex.toUpperCase();
         this.updateSelectedColour();
     }
 
-    // Atualiza RGB, hexadecimal e seleção visual
     updateSelectedColour() {
         const rgb = this.hexToRgb(this.selectedColour);
 
@@ -883,7 +890,6 @@ class CptColourPicker extends HTMLElement {
         });
     }
 
-    // Eventos do componente
     addEvents() {
         this.shadowRoot.querySelector("#btn-save")
             .addEventListener("click", () => this.saveColour());
@@ -903,7 +909,6 @@ class CptColourPicker extends HTMLElement {
             });
     }
 
-    // Salva a cor e mostra a notificação
     saveColour() {
         const rgb = this.hexToRgb(this.selectedColour);
 
@@ -920,14 +925,12 @@ class CptColourPicker extends HTMLElement {
 
         this.showToast(detail);
 
-        // Evento equivalente ao botaoSalvar do Power Apps
         this.dispatchEvent(new CustomEvent("botaoSalvar", {
             detail,
             bubbles: true,
             composed: true
         }));
 
-        // Evento com nome mais descritivo
         this.dispatchEvent(new CustomEvent("colour-save", {
             detail,
             bubbles: true,
@@ -935,16 +938,22 @@ class CptColourPicker extends HTMLElement {
         }));
     }
 
-    // Notificação temporária
     showToast(detail) {
         const toast = this.shadowRoot.querySelector("#save-toast");
         const swatch = this.shadowRoot.querySelector("#toast-swatch");
         const hex = this.shadowRoot.querySelector("#toast-hex");
         const rgb = this.shadowRoot.querySelector("#toast-rgb");
+        const textColour = this.shadowRoot.querySelector("#toast-text-colour");
 
         swatch.style.backgroundColor = detail.chosenColour;
         hex.textContent = detail.chosenColour;
-        rgb.textContent = `R: ${detail.colorR} · G: ${detail.colorG} · B: ${detail.colorB}`;
+
+        rgb.textContent =
+            `R: ${detail.colorR} · G: ${detail.colorG} · B: ${detail.colorB}`;
+
+        textColour.textContent = detail.toggleCor
+            ? "Texto: Preto"
+            : "Texto: Branco";
 
         clearTimeout(this.toastTimer);
 
@@ -955,7 +964,6 @@ class CptColourPicker extends HTMLElement {
         }, 2500);
     }
 
-    // Propriedades de saída equivalentes ao Power Apps
     get chosenColour() {
         return this.selectedColour;
     }
