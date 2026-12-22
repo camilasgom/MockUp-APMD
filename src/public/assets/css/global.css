@@ -449,6 +449,7 @@ li::first-letter {
 	min-height: var(--ast-num-35em);
 	background-color: var(--ast-global-color-14);
 	border-radius: var(--ast-num-1em);
+	position: relative;
 }
 
 .component {
