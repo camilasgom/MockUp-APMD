@@ -118,6 +118,7 @@ class CmpLoading extends HTMLElement {
           background: ${this.config.colorPrimary}22;
           backdrop-filter: blur(${this.config.blurRadius}px);
           -webkit-backdrop-filter: blur(${this.config.blurRadius}px);
+          border-radius: 10px;
         }
 
         .content {

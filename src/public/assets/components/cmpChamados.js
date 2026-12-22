@@ -24,7 +24,7 @@ class CmpChamados extends HTMLElement {
       fundo: this.getAttribute('fundo') || '#FFFFFF',
       fonte: this.getAttribute('fonte') || 'Segoe UI, Arial, sans-serif',
       minimoAssunto: Math.min(Number(this.getAttribute('minimo-assunto') || 25), 75),
-      minimoDescricao: Math.min(Number(this.getAttribute('minimo-descricao') || 100), 150)
+      minimoDescricao: Math.min(Number(this.getAttribute('minimo-descricao') || 100), 1000)
     };
   }
 
