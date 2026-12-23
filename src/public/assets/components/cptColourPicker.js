@@ -558,7 +558,7 @@ class CptColourPicker extends HTMLElement {
                     gap: 105px;
                     padding-left: 10px;
                     align-items: center;
-                    background-color: #FAFAFA;
+                    background-color: #ffffff;
                 }
 
                 #RGB-flex {
