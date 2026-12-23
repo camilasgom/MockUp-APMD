@@ -504,9 +504,6 @@ class CmpChat extends HTMLElement {
                             title="Lista numerada"><i class="fa-solid fa-list-ol"></i></button>
 
                         <span class="separator"></span>
-
-                        <button data-command=""
-                            title="Lista">⋯</button>
                     </div>
 
                     <div class="writing-area"
