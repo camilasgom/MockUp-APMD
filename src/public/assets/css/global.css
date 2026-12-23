@@ -540,3 +540,7 @@ li::first-letter {
 	border-bottom: var(--ast-num-0_1em) solid var(--ast-global-color-secondary);
 	color: var(--ast-global-color-secondary);
 }
+
+#apmd-email:hover  {
+	color: var(--ast-global-color-secondary);
+}

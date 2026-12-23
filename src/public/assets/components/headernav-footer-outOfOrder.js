@@ -350,8 +350,8 @@ class Footer extends HTMLElement {
                         </div>
 
                         <div class="footer-info-links">
-                            <a href="#"><i class="fa-brands fa-github footer-info-links-icon"></i></a>
-                            <a href="#"><i class="fa-regular fa-envelope footer-info-links-icon"></i></a>
+                            <a href="https://github.com/apmdsedese" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github footer-info-links-icon"></i></a>
+                            <a href="mailto:apmd@social.mg.gov.br" aria-label="E-mail" target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-envelope footer-info-links-icon"></i></a>
                         </div>
                     </div>
                 </section>
