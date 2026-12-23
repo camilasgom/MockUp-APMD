@@ -556,7 +556,7 @@ class CptColourPicker extends HTMLElement {
                     height: 64px;
                     width: 640px;
                     gap: 105px;
-                    padding: 0 10px;
+                    padding-left: 10px;
                     align-items: center;
                     background-color: #FAFAFA;
                 }
@@ -600,10 +600,28 @@ class CptColourPicker extends HTMLElement {
                     filter: brightness(1.1);
                 }
 
+                #input-container {
+                    display: flex;
+                    height: 64px;
+                    position: relative;
+                    flex-shrink: 0;
+                }
+
                 #input-flex {
                     display: flex;
                     gap: 5px;
                     align-items: center;
+                    padding-right: 10px;
+                    z-index: 6;
+                }
+
+                #color-selected {
+                    position: absolute;
+                    right: 0;
+                    top: 0;
+                    width: 230px;
+                    height: 64px;
+                    z-index: 1;
                 }
 
                 .toggle {
@@ -623,7 +641,7 @@ class CptColourPicker extends HTMLElement {
                 }
 
                 .toggle-text {
-                    color: transparent;
+                    color: white;
                 }
 
                 #input-flex:has(.toggle:checked) .toggle-text {
@@ -705,30 +723,6 @@ class CptColourPicker extends HTMLElement {
                     color: #447500;
                     margin-left: auto;
                 }
-
-                @media (max-width: 650px) {
-                    :host {
-                        --colours_dimension: min(9vw, 64px);
-                    }
-
-                    #footer-grid {
-                        width: 90vw;
-                        gap: 4vw;
-                    }
-
-                    #RGB {
-                        width: auto;
-                        gap: 5px;
-                    }
-
-                    #RGB-flex {
-                        font-size: 12px;
-                    }
-
-                    #btn-save {
-                        width: 100px;
-                    }
-                }
             </style>
 
             <main>
@@ -750,15 +744,19 @@ class CptColourPicker extends HTMLElement {
                         Salvar
                     </button>
 
-                    <div id="input-flex">
-                        <p class="toggle-text">Texto:</p>
+                    <div id="input-container">
+                        <div id="input-flex">
+                            <p class="toggle-text">Texto:</p>
 
-                        <div>
-                            <input type="checkbox" id="toggle" class="toggle">
-                            <label for="toggle" class="toggle-label" title="Alternar cor do texto"></label>
+                            <div>
+                                <input type="checkbox" id="toggle" class="toggle">
+                                <label for="toggle" class="toggle-label" title="Alternar cor do texto"></label>
+                            </div>
+
+                            <p class="toggle-text">Preto</p>
                         </div>
 
-                        <p class="toggle-text">Preto</p>
+                        <div id="color-selected"></div>
                     </div>
                 </footer>
 
@@ -867,11 +865,17 @@ class CptColourPicker extends HTMLElement {
         const greenValue = this.shadowRoot.querySelector("#green-value");
         const blueValue = this.shadowRoot.querySelector("#blue-value");
         const hexValue = this.shadowRoot.querySelector("#hex-value");
+        const colorSelected = this.shadowRoot.querySelector("#color-selected");
 
         if (redValue) redValue.textContent = rgb.R;
         if (greenValue) greenValue.textContent = rgb.G;
         if (blueValue) blueValue.textContent = rgb.B;
         if (hexValue) hexValue.textContent = this.selectedColour;
+
+        // Atualiza a cor de fundo do elemento color-selected
+        if (colorSelected) {
+            colorSelected.style.backgroundColor = this.selectedColour;
+        }
 
         this.shadowRoot.querySelectorAll(".monochromatic").forEach(cell => {
             const values = getComputedStyle(cell)
