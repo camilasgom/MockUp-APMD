@@ -204,18 +204,18 @@ class HeaderNav extends HTMLElement {
 
                 <nav id="navbar-normal">
                     <ul>
-                        <li><a href="/index.html" id="home">Início</a></li>
+                        <li><a href="/MockUp-APMD/index.html" id="home">Início</a></li>
                         <li id="dropdown-apps">
-                            <a href="/src/public/pages/apps/apps.html" id="aplicativos">Aplicativos<i class="fas fa-solid fa-caret-down"></i></a>
+                            <a href="/MockUp-APMD/src/public/pages/apps/apps.html" id="aplicativos">Aplicativos<i class="fas fa-solid fa-caret-down"></i></a>
                             <div class="dropdown-menu">
                                 <ul>
                                     <li id="dropdown-budget">
                                         <a>Gestão Orçamentária<i class="fas fa-solid fa-caret-right"></i></a>
                                         <div class="dropdown-menu-1 budget">
                                             <ul>
-                                                <li><a href="/src/public/pages/apps/budgetManagement/overview.html">Visão geral</a></li>
-                                                <li><a href="/src/public/pages/apps/budgetManagement/howImplement.html">Como implementar</a></li>
-                                                <li><a href="/src/public/pages/apps/budgetManagement/howUse.html">Como usar</a></li>
+                                                <li><a href="/MockUp-APMD/src/public/pages/apps/budgetManagement/overview.html">Visão geral</a></li>
+                                                <li><a href="/MockUp-APMD/src/public/pages/apps/budgetManagement/howImplement.html">Como implementar</a></li>
+                                                <li><a href="/MockUp-APMD/src/public/pages/apps/budgetManagement/howUse.html">Como usar</a></li>
                                             </ul>
                                         </div>
                                     </li>
@@ -224,9 +224,9 @@ class HeaderNav extends HTMLElement {
 
                                         <div class="dropdown-menu-1 contracts">
                                             <ul>
-                                                <li><a href="/src/public/pages/apps/contractsManagement/overview.html">Visão geral</a></li>
-                                                <li><a href="/src/public/pages/apps/contractsManagement/howImplement.html">Como implementar</a></li>
-                                                <li><a href="/src/public/pages/apps/contractsManagement/howUse.html">Como usar</a></li>
+                                                <li><a href="/MockUp-APMD/src/public/pages/apps/contractsManagement/overview.html">Visão geral</a></li>
+                                                <li><a href="/MockUp-APMD/src/public/pages/apps/contractsManagement/howImplement.html">Como implementar</a></li>
+                                                <li><a href="/MockUp-APMD/src/public/pages/apps/contractsManagement/howUse.html">Como usar</a></li>
                                             </ul>
                                         </div>
                                     </li>
@@ -235,17 +235,17 @@ class HeaderNav extends HTMLElement {
 
                                         <div class="dropdown-menu-1 people">
                                             <ul>
-                                                <li><a href="/src/public/pages/apps/peopleManagement/overview.html">Visão geral</a></li>
-                                                <li><a href="/src/public/pages/apps/peopleManagement/howImplement.html">Como implementar</a></li>
-                                                <li><a href="/src/public/pages/apps/peopleManagement/howUse.html">Como usar</a></li>
+                                                <li><a href="/MockUp-APMD/src/public/pages/apps/peopleManagement/overview.html">Visão geral</a></li>
+                                                <li><a href="/MockUp-APMD/src/public/pages/apps/peopleManagement/howImplement.html">Como implementar</a></li>
+                                                <li><a href="/MockUp-APMD/src/public/pages/apps/peopleManagement/howUse.html">Como usar</a></li>
                                             </ul>
                                         </div>
                                     </li>
                                 </ul>
                             </div>
                         </li>
-                        <li><a href="/src/public/pages/components/components.html">Componentes</a></li>
-                        <li><a href="/src/public/pages/about.html">Sobre</a></li>
+                        <li><a href="/MockUp-APMD/src/public/pages/components/components.html">Componentes</a></li>
+                        <li><a href="/MockUp-APMD/src/public/pages/about.html">Sobre</a></li>
                     </ul>
                 </nav>
 
@@ -255,10 +255,10 @@ class HeaderNav extends HTMLElement {
                             <i class="fa-solid fa-bars"></i>
                             <div class="side-bar-dropdown">
                                 <ul>
-                                    <li><a href="/index.html" id="home">Início</a></li>
-                                    <li><a href="/src/public/pages/apps/apps.html" id="aplicativos">Aplicativos</a></li>
-                                    <li><a href="/src/public/pages/components/components.html">Componentes</a></li>
-                                    <li><a href="/src/public/pages/about.html">Sobre</a></li>
+                                    <li><a href="/MockUp-APMD/index.html" id="home">Início</a></li>
+                                    <li><a href="/MockUp-APMD/src/public/pages/apps/apps.html" id="aplicativos">Aplicativos</a></li>
+                                    <li><a href="/MockUp-APMD/src/public/pages/components/components.html">Componentes</a></li>
+                                    <li><a href="/MockUp-APMD/src/public/pages/about.html">Sobre</a></li>
                                 </ul>
                             </div>
                         </li>
@@ -395,7 +395,7 @@ class OutOfOrder extends HTMLElement {
                 }
             </style>
             <div class="mc-page-out-grid">
-                <img src="/src/public/assets/img/img_pc_out_of_order.svg">
+                <img src="/MockUp-APMD/src/public/assets/img/img_pc_out_of_order.svg">
                 <div class="mc-page-out-text-grid">
                     <div>
                         <h3>Página em</h3>
