@@ -204,7 +204,7 @@ class HeaderNav extends HTMLElement {
 
                 <nav id="navbar-normal">
                     <ul>
-                        <li><a href="/src/public/index.html" id="home">Início</a></li>
+                        <li><a href="/index.html" id="home">Início</a></li>
                         <li id="dropdown-apps">
                             <a href="/src/public/pages/apps/apps.html" id="aplicativos">Aplicativos<i class="fas fa-solid fa-caret-down"></i></a>
                             <div class="dropdown-menu">
@@ -255,7 +255,7 @@ class HeaderNav extends HTMLElement {
                             <i class="fa-solid fa-bars"></i>
                             <div class="side-bar-dropdown">
                                 <ul>
-                                    <li><a href="/src/public/index.html" id="home">Início</a></li>
+                                    <li><a href="/index.html" id="home">Início</a></li>
                                     <li><a href="/src/public/pages/apps/apps.html" id="aplicativos">Aplicativos</a></li>
                                     <li><a href="/src/public/pages/components/components.html">Componentes</a></li>
                                     <li><a href="/src/public/pages/about.html">Sobre</a></li>
