@@ -8,6 +8,7 @@ class CptColourPicker extends HTMLElement {
         this.defaultColour = "#FFFFFF";
 
         this.selectedColour = this.defaultColour;
+        this.selectedCell = null;
         this.textColour = "white";
         this.toastTimer = null;
 
@@ -27,6 +28,7 @@ class CptColourPicker extends HTMLElement {
         if (name === "default-colour") {
             this.defaultColour = newValue;
             this.selectedColour = newValue;
+            this.selectedCell = null;
             this.updateSelectedColour();
         }
 
@@ -48,6 +50,20 @@ class CptColourPicker extends HTMLElement {
         this.selectedColour = this.defaultColour;
 
         this.render();
+
+        const rgb = this.hexToRgb(this.selectedColour);
+
+        this.selectedCell = [...this.shadowRoot.querySelectorAll(".monochromatic")]
+            .find(cell => {
+                const values = getComputedStyle(cell)
+                    .backgroundColor.match(/[\d.]+/g)?.map(Number);
+
+                return values &&
+                    values[0] === rgb.R &&
+                    values[1] === rgb.G &&
+                    values[2] === rgb.B;
+            }) || null;
+
         this.updateSelectedColour();
     }
 
@@ -850,11 +866,15 @@ class CptColourPicker extends HTMLElement {
             values[2]
         );
 
+        this.selectedCell = cell;
+
         this.updateSelectedColour();
     }
 
     selectColour(hex) {
         this.selectedColour = hex.toUpperCase();
+        this.selectedCell = null;
+
         this.updateSelectedColour();
     }
 
@@ -874,25 +894,12 @@ class CptColourPicker extends HTMLElement {
         if (blueValue) blueValue.textContent = rgb.B;
         if (hexValue) hexValue.textContent = this.selectedColour;
 
-        // Atualiza a cor de fundo do elemento color-selected
         if (colorSelected) {
             colorSelected.style.backgroundColor = this.selectedColour;
         }
 
         this.shadowRoot.querySelectorAll(".monochromatic").forEach(cell => {
-            const values = getComputedStyle(cell)
-                .backgroundColor
-                .match(/[\d.]+/g)
-                ?.map(Number);
-
-            const selected =
-                values &&
-                values.length >= 3 &&
-                values[0] === rgb.R &&
-                values[1] === rgb.G &&
-                values[2] === rgb.B;
-
-            cell.classList.toggle("selected", Boolean(selected));
+            cell.classList.toggle("selected", cell === this.selectedCell);
         });
     }
 
