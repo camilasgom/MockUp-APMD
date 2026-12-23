@@ -583,7 +583,7 @@ class CptColourPicker extends HTMLElement {
 
                 #btn-save {
                     display: flex;
-                    width: 128px;
+                    min-width: 128px;
                     height: 50px;
                     gap: 11px;
                     justify-content: center;
@@ -603,7 +603,9 @@ class CptColourPicker extends HTMLElement {
                 #input-container {
                     display: flex;
                     height: 64px;
-                    position: relative;
+                    position: absolute;
+                    right: 0;
+                    bottom: 0;
                     flex-shrink: 0;
                 }
 
@@ -619,7 +621,7 @@ class CptColourPicker extends HTMLElement {
                     position: absolute;
                     right: 0;
                     top: 0;
-                    width: 230px;
+                    width: 215px;
                     height: 64px;
                     z-index: 1;
                 }
@@ -753,7 +755,7 @@ class CptColourPicker extends HTMLElement {
                                 <label for="toggle" class="toggle-label" title="Alternar cor do texto"></label>
                             </div>
 
-                            <p class="toggle-text">Preto</p>
+                            <p class="toggle-text">Branco</p>
                         </div>
 
                         <div id="color-selected"></div>
@@ -901,6 +903,16 @@ class CptColourPicker extends HTMLElement {
         this.shadowRoot.querySelector("#toggle")
             .addEventListener("change", event => {
                 this.textColour = event.target.checked ? "black" : "white";
+
+                const toggleText = this.shadowRoot.querySelector(
+                    "#input-flex .toggle-text:last-child"
+                );
+
+                if (toggleText) {
+                    toggleText.textContent = this.textColour === "black"
+                        ? "Preto"
+                        : "Branco";
+                }
 
                 this.dispatchEvent(new CustomEvent("colour-text-toggle", {
                     detail: {
