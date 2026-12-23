@@ -199,7 +199,7 @@ class HeaderNav extends HTMLElement {
 
             <header id="headernavHTML">
                 <div class="headerImg">
-                    <img src="https://apmdsolucoes.social.mg.gov.br/wp-content/uploads/2026/05/cropped-logoof-172x68.png" alt="" decoding="async">
+                    <img src="/MockUp-APMD/src/public/assets/img/logoAPMD.svg" alt="Logo da APMD" decoding="async">
                 </div>
 
                 <nav id="navbar-normal">
