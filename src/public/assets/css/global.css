@@ -91,10 +91,6 @@ b, span {
 	color: inherit;
 }
 
-h3,h4,h5,button {
-	text-transform: capitalize;
-}
-
 p,a,h3,ul,li,button {
 	font-size: var(--ast-global-size-text);
 }

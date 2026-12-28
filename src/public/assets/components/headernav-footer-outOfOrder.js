@@ -1,3 +1,4 @@
+// HeaderNav component
 class HeaderNav extends HTMLElement {
     constructor() {
         super();
@@ -268,9 +269,9 @@ class HeaderNav extends HTMLElement {
         `;
     }
 };
-
 customElements.define('headernav-component', HeaderNav);
 
+// Footer component
 class Footer extends HTMLElement {
     constructor() {
         super();
@@ -363,9 +364,9 @@ class Footer extends HTMLElement {
         `
     }
 }
-
 customElements.define('footer-component', Footer);
 
+// Out of Order component
 class OutOfOrder extends HTMLElement {
     constructor() {
         super();
@@ -407,5 +408,28 @@ class OutOfOrder extends HTMLElement {
         `
     }
 }
-
 customElements.define('out-of-order', OutOfOrder);
+
+// Capitalize only words bigger than 2 letters
+function capitalizarPalavrasLongas(texto) {
+  return texto.replace(/\S+/g, (palavra) => {
+    const limpa = palavra.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
+    if (limpa.length <= 2) return palavra;
+    return palavra.replace(/\p{L}/u, (letra) => letra.toUpperCase());
+  });
+}
+ 
+function aplicarNosElementos(seletor = 'h1, h2, h3, h4, h5, button') {
+  document.querySelectorAll(seletor).forEach((elemento) => {
+    const walker = document.createTreeWalker(elemento, NodeFilter.SHOW_TEXT);
+    let noTexto;
+ 
+    while ((noTexto = walker.nextNode())) {
+      noTexto.nodeValue = capitalizarPalavrasLongas(noTexto.nodeValue);
+    }
+  });
+}
+ 
+document.addEventListener('DOMContentLoaded', () => {
+  aplicarNosElementos();
+});
