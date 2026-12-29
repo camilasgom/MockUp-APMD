@@ -200,7 +200,9 @@ class HeaderNav extends HTMLElement {
 
             <header id="headernavHTML">
                 <div class="headerImg">
-                    <img src="/MockUp-APMD/src/public/assets/img/logoAPMD.svg" alt="Logo da APMD" decoding="async">
+                    <a href="/MockUp-APMD/index.html">
+                        <img src="/MockUp-APMD/src/public/assets/img/logoAPMD.svg" alt="Logo da APMD" decoding="async">
+                    </a>
                 </div>
 
                 <nav id="navbar-normal">
